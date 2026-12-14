@@ -91,6 +91,7 @@ function home(){
      </div>
      <div class="cc-screen-bottom"><span>ONE ACCOUNT · EVERY ROLE CONNECTED</span><span id="cc-screen-foot">DISCOVER / CONNECT / GROW</span></div>
     </div>
+    <div class="cc-demo-cursor" aria-hidden="true"><i></i></div>
     <div class="cc-module-dock-wrap"><div class="cc-dock-heading"><span>EXPLORE WORKSPACES</span><span>01 — 06</span></div><div class="cc-module-dock" role="tablist" aria-label="CONNECTCS workspaces">
      <button class="cc-module-spine active" type="button" data-module="discover" role="tab" aria-selected="true"><i>01</i><b>DISCOVER</b><small>PEOPLE</small></button>
      <button class="cc-module-spine" type="button" data-module="creator" role="tab" aria-selected="false"><i>02</i><b>CREATOR</b><small>STUDIO</small></button>
@@ -129,6 +130,18 @@ function home(){
  };
  const stage=document.querySelector(".cc-record-stage");
  if(stage)stage.querySelectorAll(".cc-module-spine").forEach(btn=>btn.addEventListener("click",()=>{const d=moduleData[btn.dataset.module];if(!d)return;stage.querySelectorAll(".cc-module-spine").forEach(b=>{b.classList.toggle("active",b===btn);b.setAttribute("aria-selected",String(b===btn))});const screen=stage.querySelector(".cc-product-screen");screen?.classList.add("is-changing");stage.classList.add("is-pulling");setTimeout(()=>{const ids=["cc-screen-index","cc-screen-category","cc-screen-title"];const vals=[`${d[0]} / ${d[1]}`,d[1],d[2]];ids.forEach((id,i)=>{const el=stage.querySelector("#"+id);if(el)el.innerHTML=vals[i]});stage.querySelector("#cc-screen-foot").textContent=d[6];const ui=stage.querySelector("#cc-screen-ui");ui.querySelector(".cc-mini-head b").textContent=d[6];ui.querySelector(".cc-mini-search").textContent="⌕  "+d[7];ui.querySelector(".cc-mini-filters").innerHTML=d[8].map((x,i)=>`<i class="${i===0?"selected":""}">${x}</i>`).join("");ui.querySelector(".cc-mini-list").innerHTML=d[9].map((r,i)=>`<div><b class="cc-mini-avatar ${["blue","pink","dark"][i]}">${r[0]}</b><span><strong>${r[1]}</strong><small>${r[2]}</small></span><em>OPEN ↗</em></div>`).join("");screen?.classList.remove("is-changing");setTimeout(()=>stage.classList.remove("is-pulling"),700)},260)}));
+ if(stage){
+  const tabs=[...stage.querySelectorAll(".cc-module-spine")];
+  let activeIndex=0, timer=null, paused=false;
+  const stopAuto=()=>{if(timer){clearInterval(timer);timer=null}};
+  const startAuto=()=>{if(reduce||timer||paused)return;timer=setInterval(()=>{activeIndex=(activeIndex+1)%tabs.length;tabs[activeIndex]?.click()},4800)};
+  tabs.forEach((btn,i)=>btn.addEventListener("click",()=>{activeIndex=i;stopAuto();if(!paused)startAuto()}));
+  stage.addEventListener("pointerenter",()=>{paused=true;stopAuto()});
+  stage.addEventListener("pointerleave",()=>{paused=false;startAuto()});
+  stage.addEventListener("focusin",()=>{paused=true;stopAuto()});
+  stage.addEventListener("focusout",e=>{if(!stage.contains(e.relatedTarget)){paused=false;startAuto()}});
+  startAuto();
+ }
 }
 function networkHub(){
  const types=[["content","Content post"],["product","Product / service"],["event","Event / schedule"],["booking","Booking availability"],["vote","Poll / vote"],["project","Project idea / brief"],["collaboration","Collaboration request"]];
