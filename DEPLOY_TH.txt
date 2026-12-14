@@ -29,3 +29,12 @@
 - เมนูหลักมี CENTRAL HUB และหลัง Login สำเร็จจะเข้าสู่หน้านี้
 - แสดงเครื่องมือส่วนกลาง, Workspace ตาม Role, สถิติบัญชี และกิจกรรมสาธารณะจาก Supabase
 - ไม่ต้องเพิ่ม Migration ใหม่ ใช้ตารางเดิมจาก Migration 0001–0004
+
+
+AUDIENCE INTELLIGENCE / PRIVACY UPDATE
+1. Run supabase/migrations/0005_audience_intelligence_privacy.sql in Supabase SQL Editor AFTER migrations 0001–0004.
+2. Deploy the full public/ directory so AudienceProfile/ and AudienceInsights/ routes are published.
+3. Audience Profile is available to signed-in members. Audience Insights is role-restricted to Brand, Business and Admin accounts by the database RPC.
+4. Audience insights include only members who explicitly opt in to audience insights. Groups smaller than 10 are suppressed; known under-18 profiles are excluded. Marketing communications consent is separate from audience-insights consent.
+5. Social OAuth members default to no optional consent and can manage choices in Central Hub → Audience Profile & Privacy.
+6. Review and complete the Privacy Notice, controller contact, data retention schedule and applicable legal basis before production launch.

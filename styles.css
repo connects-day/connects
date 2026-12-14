@@ -1176,3 +1176,36 @@ button,.static-btn,.premium-cta{font-family:"Prompt",Arial,sans-serif!important;
 /* The Explore Network hero is intentionally typography-led; no decorative white orb. */
 .explore-hero-mark{display:none!important}
 @media(max-width:720px){.premium-nav .premium-mobile-menu a{font-size:11px!important;font-weight:400!important;letter-spacing:.06em!important}}
+
+/* CONNECTCS authentication: password visibility and social sign-in */
+.auth-password-wrap{position:relative;display:flex;align-items:center}
+.auth-password-wrap input{width:100%;padding-right:76px!important}
+.auth-password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0!important;background:transparent!important;color:#aeefff!important;font:500 9px 'Prompt',Arial,sans-serif!important;letter-spacing:1px;cursor:pointer;padding:8px 5px!important}
+.auth-password-toggle:hover{color:#fff!important}
+.auth-social{margin:22px 0 18px}
+.auth-social-divider{display:flex;align-items:center;gap:13px;color:#858b90;font-size:9px;letter-spacing:1.3px;font-weight:500}
+.auth-social-divider:before,.auth-social-divider:after{content:"";height:1px;background:#292f33;flex:1}
+.auth-social-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}
+.auth-social-buttons button{min-height:45px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #343d43!important;background:#0b0d0f!important;color:#f5f7f8!important;font:400 11px 'Prompt',Arial,sans-serif!important;cursor:pointer}
+.auth-social-buttons button:hover{border-color:#aeefff!important;background:#11191d!important}
+.auth-social-buttons button:disabled{opacity:.55;cursor:wait}
+.auth-social-icon{font:600 15px Arial,sans-serif;color:#aeefff}
+.auth-social>p{margin:10px 0 0;color:#777f85;font-size:9px;line-height:1.6;text-align:center}
+@media(max-width:480px){.auth-social-buttons{grid-template-columns:1fr}.auth-social-buttons button{min-height:42px}}
+
+/* CONNECTCS Audience Intelligence & member privacy controls */
+.audience-signup-block{margin:22px 0;padding:18px;border:1px solid #29343a;background:#090d10}
+.audience-signup-block>p{font-size:11px;line-height:1.7}
+.audience-consent-list{display:grid;gap:12px;margin:18px 0;padding:16px;border:1px solid #29343a;background:#080b0d}
+.audience-consent-list label{display:flex;align-items:flex-start;gap:10px;color:#c8d0d4;font-size:11px;line-height:1.65;font-weight:400;letter-spacing:0}
+.audience-consent-list input{width:15px;height:15px;min-width:15px;margin:2px 0 0;accent-color:#aeefff}
+.audience-page{max-width:920px!important}
+.audience-form{max-width:720px;margin:30px 0;padding:clamp(20px,4vw,38px)}
+.audience-form .static-btn{margin:10px 0 18px}
+.audience-privacy-note{margin:28px 0;padding:18px;border:1px solid #354b55;background:#0a1115;color:#c6eefa;font-size:12px;line-height:1.7}
+.audience-insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:28px 0}
+.audience-insight-section{padding:20px;border:1px solid #29343a;background:#090d10}
+.audience-insight-row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #20282d;color:#d8e0e4;font-size:12px}
+.audience-insight-row:last-child{border-bottom:0}
+.audience-insight-row b{color:#aeefff;font-variant-numeric:tabular-nums}
+@media(max-width:620px){.audience-insight-grid{grid-template-columns:1fr}.audience-signup-block{padding:14px}}
