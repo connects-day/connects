@@ -1167,3 +1167,12 @@ button,.static-btn,.premium-cta{font-family:"Prompt",Arial,sans-serif!important;
 .central-share-form input,.central-share-form textarea,.central-share-form select{width:100%;padding:13px 14px;border:1px solid #ffffff24;background:#090c0e;color:#fff;font:inherit;font-size:12px;outline:none}
 .central-share-form textarea{resize:vertical}.central-share-form button,.central-share-form #central-share-message{grid-column:1/-1}
 @media(max-width:760px){.central-discovery-feed .explore-post-grid{grid-template-columns:1fr}.central-share-form{grid-template-columns:1fr;padding:18px}.central-share-form button,.central-share-form #central-share-message{grid-column:auto}}
+
+
+/* Navigation typography aligned with the homepage reference */
+.premium-nav .premium-links a,.premium-nav .premium-login,.premium-nav .premium-mobile-menu a{font-family:'Prompt',Arial,sans-serif!important;font-size:11px!important;font-weight:300!important;letter-spacing:.06em!important;text-transform:none!important}
+.premium-nav .premium-links{gap:clamp(16px,2.6vw,36px)!important}
+.premium-nav .premium-nav-actions{gap:24px!important}
+/* The Explore Network hero is intentionally typography-led; no decorative white orb. */
+.explore-hero-mark{display:none!important}
+@media(max-width:720px){.premium-nav .premium-mobile-menu a{font-size:11px!important;font-weight:400!important;letter-spacing:.06em!important}}

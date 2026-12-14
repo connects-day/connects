@@ -17,12 +17,12 @@ function nav(){
   <a class="premium-wordmark" href="/" aria-label="CONNECTCS home">CONNECT<span>CS</span><sup>®</sup></a>
   <nav class="premium-links" aria-label="Main navigation">
    <a href="/#connects-day">Connects Day</a>
-   <a href="/explore-network/">EXPLORE NETWORK</a>
-   <a href="/central-hub/">CENTRAL HUB</a>
+   <a href="/explore-network/">Explore Network</a>
+   <a href="/central-hub/">Central Hub</a>
   </nav>
   <div class="premium-nav-actions"><a class="premium-login" href="/login/">Login</a><a class="premium-cta premium-cta-dark" href="/login/">Join CONNECTS <span>↗</span></a></div>
   <button class="premium-menu-toggle" id="premium-mobile-toggle" type="button" aria-expanded="false" aria-controls="premium-mobile-menu">Menu <span>☰</span></button>
-  <div class="premium-mobile-menu" id="premium-mobile-menu" hidden><a href="/explore-network/">EXPLORE NETWORK ↗</a><a href="/central-hub/">CENTRAL HUB ↗</a><a href="/global-discovery.html">Global Discovery</a><a href="/login/">Login / Join CONNECTCS</a></div>
+  <div class="premium-mobile-menu" id="premium-mobile-menu" hidden><a href="/explore-network/">Explore Network ↗</a><a href="/central-hub/">Central Hub ↗</a><a href="/global-discovery.html">Global Discovery</a><a href="/login/">Login / Join CONNECTCS</a></div>
  </header>`;
 }
 function footer(){
@@ -251,7 +251,7 @@ async function exploreNetwork(){
   {id:'recommended',title:'Recommended for You',eyebrow:'YOUR NETWORK MATCH',desc:'Personalised recommendations are available to signed-in members.'},
   {id:'recent',title:'Recently Discovered',eyebrow:'FRESH FROM THE NETWORK',desc:'A preview of the latest member activity.'}
  ];
- shell(`<main class="explore-network-page"><section class="explore-network-hero"><div class="premium-eyebrow"><span class="eyebrow-rule"></span> CONNECTCS / NETWORK PREVIEW</div><div class="explore-hero-row"><div><h1>Explore the<br><em>Network.</em></h1><p>A window into the conversations, people and discoveries happening inside CONNECTCS Central Hub.</p></div><div class="explore-hero-mark">CS<span>.</span><small>DISCOVER · CONNECT · GROW</small></div></div><div class="explore-hero-actions"><a class="premium-cta premium-cta-dark" href="/central-hub/">Enter Central Hub <span>↗</span></a><a class="premium-text-link" href="/login/">Become a member ↗</a></div></section>
+ shell(`<main class="explore-network-page"><section class="explore-network-hero"><div class="premium-eyebrow"><span class="eyebrow-rule"></span> CONNECTCS / NETWORK PREVIEW</div><div class="explore-hero-row"><div><h1>Explore the<br><em>Network.</em></h1><p>A window into the conversations, people and discoveries happening inside CONNECTCS Central Hub.</p></div></div><div class="explore-hero-actions"><a class="premium-cta premium-cta-dark" href="/central-hub/">Enter Central Hub <span>↗</span></a><a class="premium-text-link" href="/login/">Become a member ↗</a></div></section>
  <div class="explore-network-toolbar"><span><i></i> SELECTED COMMUNITY HIGHLIGHTS</span><a href="/central-hub/">View all inside Central Hub ↗</a></div>
  <div id="explore-network-content"><div class="static-card">Loading network highlights…</div></div>
  <section class="central-connect-cta"><div><div class="premium-eyebrow">MEMBERS-ONLY COMMUNITY</div><h2>The full network<br><em>meets in one place.</em></h2><p>Join CONNECTCS to access the complete Central Hub, connect with members and take part in the network.</p></div><div><a class="premium-cta premium-cta-light" href="/login/">Join CONNECTCS ↗</a></div></section></main>`);
