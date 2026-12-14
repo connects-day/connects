@@ -2,21 +2,160 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="CONNECTCS is a global ecosystem connecting business, creativity, media, culture and communities.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://connects.day/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="CONNECTCS — Culture Moves When Worlds Connect">
-<meta property="og:description" content="A connected ecosystem for people, businesses, creativity, media, culture and community.">
-<meta property="og:url" content="https://connects.day/">
-<title>CONNECTCS — Culture Moves When Worlds Connect</title>
+<title>CONNECTCS — Culture Moves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/styles.css">
-<script src="/config.js"></script>
-<script type="module" src="/app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--panel:#0b0b0b;--panel2:#111;--line:#292929;--white:#f5f5f5;--muted:#999;--ice:#aeefff}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:"Prompt",Arial,sans-serif}
+body{overflow-x:hidden}
+button{font:inherit}
+main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:min(690px,calc(100vh - 36px));border:1px solid #292929;border-radius:30px;padding:16px;background:#080808;overflow:hidden}
+.stage{position:relative;min-height:650px;border-radius:22px;overflow:hidden;background:#050505;border:1px solid #171717}
+.stage:before{content:none;}
+.stage-top{position:absolute;top:22px;left:26px;right:26px;display:flex;align-items:center;justify-content:space-between;z-index:4}
+.back{width:42px;height:42px;border:1px solid #353535;border-radius:50%;background:#111;color:#fff;font-size:20px;cursor:pointer}
+.stage-brand{margin-left:12px;margin-right:auto;font-size:11px;font-weight:600;letter-spacing:.18em}
+.stage-tabs{display:flex;gap:4px;border:1px solid #333;border-radius:30px;padding:4px;background:#090909}
+.stage-tabs span{font-size:10px;color:#aaa;padding:8px 13px;border-radius:20px;letter-spacing:.04em}
+.stage-tabs span.active{background:#f1f1f1;color:#050505;font-weight:600}
+.counter{font-size:11px;letter-spacing:.16em;color:#aaa}
+.cards-scene{position:absolute;left:5%;right:5%;top:22%;height:48%;display:flex;align-items:center;justify-content:center;perspective:1100px}
+.feature-card{position:absolute;width:clamp(155px,17vw,245px);height:clamp(190px,23vw,290px);padding:22px 20px;border:1px solid #343434;border-radius:17px;background:#101010;box-shadow:0 16px 38px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .7s,border-color .4s,filter .7s;overflow:hidden}
+.feature-card:before,.feature-card:after{content:none;}
+.card-index{font-size:11px;font-weight:300;letter-spacing:.04em;color:#a8a8a8}
+.card-name{font-size:clamp(22px,2.5vw,31px);letter-spacing:-1.4px;font-weight:600;line-height:1}
+.card-desc{font-size:11px;line-height:1.5;color:#aeb4b6;max-width:190px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.14em;color:#8e999d}
+.feature-card.pos-center{transform:translateX(0) scale(1.12);z-index:3;border-color:#aeefff;opacity:1;filter:none}
+.feature-card.pos-left{transform:translateX(-112%) rotateY(17deg) scale(.84);z-index:2;opacity:.74;filter:brightness(.72)}
+.feature-card.pos-right{transform:translateX(112%) rotateY(-17deg) scale(.84);z-index:2;opacity:.74;filter:brightness(.72)}
+.feature-card.pos-farleft{transform:translateX(-205%) scale(.68);z-index:1;opacity:.28;filter:brightness(.5)}
+.feature-card.pos-farright{transform:translateX(205%) scale(.68);z-index:1;opacity:.28;filter:brightness(.5)}
+.feature-card.hidden{opacity:0;pointer-events:none;transform:scale(.6)}
+.hero-copy{position:absolute;left:6%;right:6%;bottom:8%;display:flex;align-items:flex-end;justify-content:space-between;z-index:4}
+.hero-kicker{font-size:10px;letter-spacing:.22em;color:var(--ice);margin-bottom:14px}
+.hero-title{font-size:clamp(38px,6vw,78px);font-weight:600;letter-spacing:-.065em;line-height:.9;text-transform:uppercase}
+.hero-sub{font-size:12px;color:#a6a6a6;margin-top:16px;max-width:440px;line-height:1.6}
+.hero-number{font-family:"Prompt",Arial,sans-serif;font-size:clamp(66px,10vw,130px);font-weight:300;letter-spacing:-.04em;color:#f5f5f5;-webkit-text-stroke:0;line-height:.9}
+.stage-next{position:absolute;left:50%;top:68%;transform:translate(-50%,-50%);width:48px;height:48px;border:0;border-radius:50%;background:#f3f3f3;color:#050505;font-size:22px;cursor:pointer;z-index:5;transition:transform .2s}
+.stage-next:hover{transform:translate(-50%,-50%) scale(1.08)}
+.autoplay{position:absolute;right:6%;bottom:25%;font-size:9px;letter-spacing:.17em;color:#aaa;display:flex;align-items:center;gap:8px;z-index:4}
+.autoplay i{width:7px;height:7px;border-radius:50%;background:var(--ice);box-shadow:0 0 12px var(--ice)}
+.sidebar{padding:18px 8px 14px 10px;display:flex;flex-direction:column;min-width:0}
+.side-heading{padding:4px 0 22px;border-bottom:1px solid #252525}
+.side-heading h1{font-size:25px;letter-spacing:-1px;margin:0 0 6px;font-weight:600}
+.side-heading p{font-size:12px;color:#9a9a9a;margin:0}
+.side-intro{font-size:12px;color:#aaa;line-height:1.65;margin:18px 0 22px}
+.primary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border:1px solid #f1f1f1;background:#f1f1f1;color:#050505;text-decoration:none;font-weight:600;font-size:12px;border-radius:30px;transition:all .2s}
+.primary:hover{background:var(--ice);border-color:var(--ice)}
+.appearances{margin-top:34px}
+.appearances-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.appearances-head strong{font-size:11px;letter-spacing:.08em}
+.appearances-head span{font-size:9px;color:#777;letter-spacing:.14em}
+.thumb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.thumb{min-height:78px;border:1px solid #303030;background:linear-gradient(145deg,#151515,#090909);border-radius:9px;padding:11px;text-align:left;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,background .2s}
+.thumb:hover,.thumb.active{border-color:var(--ice);background:linear-gradient(145deg,#192126,#0a0a0a)}
+.thumb small{font-size:9px;color:#8e9ba0;letter-spacing:.14em}
+.thumb b{font-size:13px;letter-spacing:-.3px}
+.side-bottom{margin-top:auto;padding-top:28px}
+.side-note{font-size:10px;color:#777;line-height:1.6}
+@media(max-width:1050px){.shell{grid-template-columns:minmax(0,1fr) 280px}.feature-card.pos-farleft,.feature-card.pos-farright{opacity:0}}
+@media(max-width:760px){.nav a:not(:last-child){display:none}.shell{display:flex;flex-direction:column;padding:9px;border-radius:20px}.stage{min-height:620px}.sidebar{padding:15px 10px}.cards-scene{top:20%;height:43%;left:0;right:0}.feature-card{width:155px;height:205px;padding:16px}.feature-card.pos-left{transform:translateX(-83%) rotateY(13deg) scale(.78)}.feature-card.pos-right{transform:translateX(83%) rotateY(-13deg) scale(.78)}.feature-card.pos-farleft,.feature-card.pos-farright{display:none}.stage-tabs{display:none}.hero-copy{bottom:7%}.hero-title{font-size:43px}.hero-number{font-family:"Prompt",Arial,sans-serif;font-size:clamp(66px,10vw,130px);font-weight:300;letter-spacing:-.04em;color:#f5f5f5;-webkit-text-stroke:0;line-height:.9}.stage-next{top:66%}.autoplay{bottom:24%}.thumb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.thumb{min-height:70px}.thumb b{font-size:11px}}
+@media(max-width:430px){main{padding:12px 9px 30px}.stage{min-height:570px}.feature-card{width:140px;height:190px}.feature-card.pos-left{transform:translateX(-78%) scale(.74)}.feature-card.pos-right{transform:translateX(78%) scale(.74)}.hero-title{font-size:34px}.hero-number{font-family:"Prompt",Arial,sans-serif;font-size:clamp(66px,10vw,130px);font-weight:300;letter-spacing:-.04em;color:#f5f5f5;-webkit-text-stroke:0;line-height:.9}.hero-sub{font-size:10px}.thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
-<body><div id="app"><main class="static-content"><p>Loading CONNECTCS…</p></main></div></body>
+<body>
+<main>
+<section class="shell" id="ecosystem">
+  <div class="stage" aria-label="CONNECTCS feature showcase">
+    <div class="stage-top">
+      <button class="back" aria-label="Previous feature" id="prev">←</button>
+      <div class="stage-brand">CONNECTCS&nbsp; / &nbsp;ECOSYSTEM</div>
+      <div class="stage-tabs"><span class="active">Explore</span><span>Connect</span><span>Collaborate</span><span>Grow</span></div>
+      <div class="counter" id="counter">01 / 06</div>
+    </div>
+    <div class="cards-scene" id="scene">
+      <article class="feature-card" data-index="0"><div class="card-index">01</div><div><div class="card-name">Discover.</div><p class="card-desc">Find the right people, talent and opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="1"><div class="card-index">02</div><div><div class="card-name">Fan.</div><p class="card-desc">Belong, participate and support.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="2"><div class="card-index">03</div><div><div class="card-name">Artist.</div><p class="card-desc">Manage your profile, releases and audience.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="3"><div class="card-index">04</div><div><div class="card-name">Creator.</div><p class="card-desc">Turn your work into opportunity.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="4"><div class="card-index">05</div><div><div class="card-name">Experiences.</div><p class="card-desc">Bring culture to life through events.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="5"><div class="card-index">06</div><div><div class="card-name">Brand &amp; Business.</div><p class="card-desc">Build partnerships, campaigns and business opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+    </div>
+    <button class="stage-next" id="next" aria-label="Next feature">→</button>
+    <div class="autoplay"><i></i><span id="play-label">AUTOPLAY ON</span></div>
+    <div class="hero-copy">
+      <div><div class="hero-kicker" id="kicker">01 / DISCOVERY</div><div class="hero-title" id="hero-title">DISCOVER.</div><p class="hero-sub" id="hero-sub">A better way to find the right people.</p></div>
+      <div class="hero-number" id="hero-number">01</div>
+    </div>
+  </div>
+  <aside class="sidebar">
+    <div class="side-heading"><h1 id="side-title">Discover.</h1><p id="side-category">Discovery</p></div>
+    <p class="side-intro" id="side-intro">Explore the people and opportunities shaping entertainment and culture.</p>
+    <a class="primary" id="primary-link" href="#discover">Explore Discover <span>↗</span></a>
+    <div class="appearances">
+      <div class="appearances-head"><strong>ECOSYSTEM</strong><span>06 EXPERIENCES</span></div>
+      <div class="thumb-grid" id="thumbs">
+        <button class="thumb active" data-go="0"><small>01</small><b>Discover</b></button>
+        <button class="thumb" data-go="1"><small>02</small><b>Fan</b></button>
+        <button class="thumb" data-go="2"><small>03</small><b>Artist</b></button>
+        <button class="thumb" data-go="3"><small>04</small><b>Creator</b></button>
+        <button class="thumb" data-go="4"><small>05</small><b>Experiences</b></button>
+        <button class="thumb" data-go="5"><small>06</small><b>Brand &amp; Business</b></button>
+      </div>
+    </div>
+    <div class="side-bottom"><p class="side-note">ONE CONNECTED ENTERTAINMENT ECOSYSTEM.<br>SELECT AN EXPERIENCE TO EXPLORE.</p></div>
+  </aside>
+</section>
+</main>
+<script>
+(() => {
+ const data=[
+  {name:"Discover.",cat:"Discovery",kicker:"01 / DISCOVERY",desc:"A better way to find the right people.",intro:"Explore the people and opportunities shaping entertainment and culture.",href:"#discover"},
+  {name:"Fan.",cat:"Fan Community",kicker:"02 / COMMUNITY",desc:"Belong, participate and support.",intro:"Connect with communities, follow what you love and take part.",href:"#fan"},
+  {name:"Artist.",cat:"Artist Workspace",kicker:"03 / ARTIST",desc:"Own your profile, releases and audience.",intro:"A dedicated space to manage your artist identity and audience.",href:"#artist"},
+  {name:"Creator.",cat:"Creator Studio",kicker:"04 / CREATOR",desc:"Turn your work into opportunity.",intro:"Showcase your work, build your presence and connect with partners.",href:"#creator"},
+  {name:"Experiences.",cat:"Live Experiences",kicker:"05 / EXPERIENCES",desc:"Bring culture to life through events.",intro:"Connect audiences, partners and experiences in one place.",href:"#experiences"},
+  {name:"Brand & Business.",cat:"Brand & Business",kicker:"06 / BRAND & BUSINESS",desc:"Build partnerships, campaigns and business opportunities.",intro:"Bring brands, partners and business opportunities together in one connected space.",href:"/business-hub.html"}
+ ];
+ const cards=[...document.querySelectorAll(".feature-card")], thumbs=[...document.querySelectorAll(".thumb")];
+ let current=0,timer=null,paused=false;
+ const $=id=>document.getElementById(id);
+ function render(){
+  cards.forEach((el,i)=>{
+   const d=(i-current+6)%6;
+   el.className="feature-card "+(d===0?"pos-center":d===1?"pos-right":d===5?"pos-left":d===2?"pos-farright":d===4?"pos-farleft":"hidden");
+   el.setAttribute("aria-hidden",d===0?"false":"true");
+  });
+  const x=data[current];
+  $("counter").textContent=String(current+1).padStart(2,"0")+" / 06";
+  $("kicker").textContent=x.kicker;$("hero-title").textContent=x.name.toUpperCase();$("hero-sub").textContent=x.desc;$("hero-number").textContent=String(current+1).padStart(2,"0");
+  $("side-title").textContent=x.name;$("side-category").textContent=x.cat;$("side-intro").textContent=x.intro;
+  $("primary-link").href=x.href;$("primary-link").innerHTML="Explore "+x.name.replace(".","")+" <span>↗</span>";
+  thumbs.forEach((b,i)=>b.classList.toggle("active",i===current));
+ }
+ function go(n){current=(n+6)%6;render();restart()}
+ function restart(){clearInterval(timer);timer=setInterval(()=>{if(!paused)goNoRestart(current+1)},5200)}
+ function goNoRestart(n){current=(n+6)%6;render()}
+ $("prev").addEventListener("click",()=>go(current-1));$("next").addEventListener("click",()=>go(current+1));
+ thumbs.forEach(b=>b.addEventListener("click",()=>go(Number(b.dataset.go))));
+ const stage=document.querySelector(".stage");
+ stage.addEventListener("mouseenter",()=>{paused=true;$("play-label").textContent="PAUSED"});
+ stage.addEventListener("mouseleave",()=>{paused=false;$("play-label").textContent="AUTOPLAY ON"});
+ stage.addEventListener("focusin",()=>{paused=true;$("play-label").textContent="PAUSED"});
+ stage.addEventListener("focusout",()=>{paused=false;$("play-label").textContent="AUTOPLAY ON"});
+ let startX=0;
+ stage.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX},{passive:true});
+ stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(current+(dx<0?1:-1))},{passive:true});
+ render();restart();
+})();
+</script>
+</body>
 </html>

@@ -35,6 +35,27 @@ function footer(){
 function shell(body){
  $("#app").innerHTML=nav()+body+footer();
  initMotion();
+ const featureTrack=$(".premium-ecosystem-grid");
+ if(featureTrack){featureTrack.classList.add("cc-feature-grid-ready");}
+ const motionBanner=$(".cc-feature-motion");
+ if(motionBanner){
+  const slides=[
+   {name:"DISCOVER",title:"Find your next<br><em>connection.</em>",desc:"Explore people, creators, artists, brands and opportunities across the network.",href:"/global-discovery.html",mark:"D.",stat:"01 — 08"},
+   {name:"FAN COMMUNITY",title:"Belong to what<br><em>moves you.</em>",desc:"Follow artists, join communities and take part in shared experiences.",href:"/fan-economy.html",mark:"F.",stat:"02 — 08"},
+   {name:"ARTIST",title:"Shape your own<br><em>creative world.</em>",desc:"Build your artist profile, manage releases and grow your audience.",href:"/fan-economy.html?role=artist",mark:"A.",stat:"03 — 08"},
+   {name:"CREATOR STUDIO",title:"Turn your work<br><em>into opportunity.</em>",desc:"Showcase your portfolio and connect with meaningful projects.",href:"/creator-studio.html",mark:"C.",stat:"04 — 08"},
+   {name:"BRAND PARTNERSHIPS",title:"Make every<br><em>campaign count.</em>",desc:"Build creator partnerships, manage campaigns and measure outcomes.",href:"/business-hub.html?role=brand",mark:"B.",stat:"05 — 08"},
+   {name:"BUSINESS NETWORK",title:"Build better<br><em>connections.</em>",desc:"Manage relationships, projects and growth across the industry.",href:"/business-hub.html",mark:"N.",stat:"06 — 08"},
+   {name:"LIVE EXPERIENCES",title:"Bring people<br><em>into the moment.</em>",desc:"Publish events, manage schedules and connect with audiences.",href:"/live-experiences.html",mark:"E.",stat:"07 — 08"},
+   {name:"CULTURE COMMERCE",title:"Move culture<br><em>beyond the moment.</em>",desc:"Discover products, merchandise and intellectual property opportunities.",href:"/commerce-ip-market.html",mark:"M.",stat:"08 — 08"}
+  ];
+  let active=0,timer=null;const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const paint=()=>{const d=slides[active];const set=(id,value)=>{const el=$(id);if(el)el.innerHTML=value};set("#cc-motion-kicker",`${String(active+1).padStart(2,"0")} / ${d.name}`);set("#cc-motion-title",d.title);set("#cc-motion-desc",d.desc);set("#cc-motion-mark",d.mark);set("#cc-motion-stat",d.stat);set("#cc-motion-count",`${String(active+1).padStart(2,"0")} / 08`);const link=$("#cc-motion-link");if(link){link.href=d.href;link.innerHTML=`EXPLORE ${d.name} <b>↗</b>`}motionBanner.dataset.slide=String(active);motionBanner.classList.remove("is-transitioning");void motionBanner.offsetWidth;motionBanner.classList.add("is-transitioning")};
+  const move=step=>{active=(active+step+slides.length)%slides.length;paint()};
+  $("#cc-motion-prev")?.addEventListener("click",()=>move(-1));$("#cc-motion-next")?.addEventListener("click",()=>move(1));
+  const stop=()=>{if(timer){clearInterval(timer);timer=null}};const play=()=>{if(!reduce&&!timer)timer=setInterval(()=>move(1),5200)};
+  motionBanner.addEventListener("mouseenter",stop);motionBanner.addEventListener("mouseleave",play);motionBanner.addEventListener("focusin",stop);motionBanner.addEventListener("focusout",play);document.addEventListener("visibilitychange",()=>document.hidden?stop():play());paint();play();
+ }
  const toggle=$(".premium-menu-toggle"),menu=$("#premium-mobile-menu");
  if(toggle&&menu)toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));menu.hidden=open;toggle.querySelector("span").textContent=open?"＋":"－"});
 }
@@ -79,33 +100,40 @@ function home(){
   ["Market","สินค้า บริการ และ IP","/commerce-ip-market.html","CULTURE COMMERCE","Sell and discover culture-led products."]
  ];
  shell(`<main class="premium-site">
-  <section class="premium-hero connectcs-showcase-hero">
-   <div class="connectcs-showcase-layout">
-    <div class="connectcs-showcase-stage" aria-label="CONNECTCS feature showcase">
-     <div class="connectcs-showcase-top"><a class="connectcs-showcase-back" href="/">←</a><b>CONNECTCS / ECOSYSTEM</b><span id="cs-counter">01 / 08</span></div>
-     <div class="connectcs-showcase-cards" id="cs-feature-cards">
-      ${visualCards.map((x,i)=>`<a class="connectcs-feature-card" data-feature-index="${i}" href="${x[2]}"><span class="cs-card-index">${String(i+1).padStart(2,"0")}</span><span class="cs-card-name">${x[0]}.</span><span class="cs-card-desc">${x[4]}</span><span class="cs-card-foot">EXPLORE <b>↗</b></span></a>`).join("")}
+  <section class="premium-hero">
+   <div class="premium-hero-art cc-hero-product cc-record-stage" aria-label="Interactive CONNECTCS product experience">
+    <div class="cc-stage-grid"></div><div class="cc-stage-orbit cc-stage-orbit-a"></div><div class="cc-stage-orbit cc-stage-orbit-b"></div>
+    <div class="cc-stage-label cc-stage-label-top"><i></i> CONNECTCS <span>GLOBAL ENTERTAINMENT NETWORK</span></div>
+    <div class="cc-product-screen" id="cc-product-screen">
+     <div class="cc-screen-top"><span class="cc-screen-brand">CONNECT<span>CS</span><sup>®</sup></span><span class="cc-screen-context">YOUR NETWORK / <b id="cc-screen-category">GLOBAL DISCOVERY</b></span><span class="cc-screen-live"><i></i> LIVE PREVIEW</span></div>
+     <div class="cc-screen-content">
+      <div class="cc-screen-copy"><small id="cc-screen-index">01 / DISCOVER</small><h3 id="cc-screen-title">Find your<br><em>next connection.</em></h3></div>
+      <div class="cc-screen-ui" id="cc-screen-ui"><div class="cc-mini-head"><b>DISCOVER / PEOPLE</b><span>⌕ &nbsp; Filter</span></div><div class="cc-mini-search">⌕ &nbsp; Search people, creators, brands...</div><div class="cc-mini-filters"><i>All</i><i>Artists</i><i>Creators</i><i>Brands</i></div><div class="cc-mini-list"><div><b class="cc-mini-avatar blue">M</b><span><strong>Mira S.</strong><small>Artist · Pop / R&amp;B</small></span><em>VIEW ↗</em></div><div><b class="cc-mini-avatar pink">J</b><span><strong>Jin Studio</strong><small>Creator · Lifestyle</small></span><em>VIEW ↗</em></div><div><b class="cc-mini-avatar dark">K</b><span><strong>Kindred Co.</strong><small>Brand · Beauty</small></span><em>VIEW ↗</em></div></div></div>
      </div>
-     <button class="connectcs-showcase-next" id="cs-next" type="button" aria-label="Next feature">→</button>
-     <div class="connectcs-showcase-autoplay"><i></i><span>AUTOPLAY</span></div>
-     <div class="connectcs-showcase-caption"><div><small id="cs-kicker">01 / DISCOVER</small><h1 id="cs-title">DISCOVER.</h1><p id="cs-description">A better way to find the right people.</p></div><strong id="cs-number">01</strong></div>
+     <div class="cc-screen-bottom"><span>ONE ACCOUNT · EVERY ROLE CONNECTED</span><span id="cc-screen-foot">DISCOVER / CONNECT / GROW</span></div>
     </div>
-    <aside class="connectcs-showcase-sidebar">
-     <div class="cs-side-heading"><h2 id="cs-side-title">Discover.</h2><p id="cs-side-category">Global Discovery</p></div>
-     <p class="cs-side-intro" id="cs-side-intro">Explore people, creators, businesses, experiences and opportunities across the network.</p>
-     <a class="cs-side-cta" id="cs-side-link" href="/global-discovery.html">Explore Discover <span>↗</span></a>
-     <div class="cs-side-list"><div class="cs-side-list-head"><b>ECOSYSTEM</b><span>08 EXPERIENCES</span></div>
-      <div class="cs-side-thumbs">${visualCards.map((x,i)=>`<button type="button" data-feature-go="${i}" class="${i===0?"active":""}"><small>${String(i+1).padStart(2,"0")}</small><b>${x[0]}</b></button>`).join("")}</div>
-     </div>
-     <div class="cs-side-foot">ONE CONNECTED ENTERTAINMENT ECOSYSTEM.<br>SELECT AN EXPERIENCE TO EXPLORE.</div>
-    </aside>
+    <div class="cc-demo-cursor" aria-hidden="true"><i></i></div>
+    <div class="cc-module-dock-wrap"><div class="cc-dock-heading"><span>EXPLORE WORKSPACES</span><span>01 — 06</span></div><div class="cc-module-dock" role="tablist" aria-label="CONNECTCS workspaces">
+     <button class="cc-module-spine active" type="button" data-module="discover" role="tab" aria-selected="true"><i>01</i><b>DISCOVER</b><small>PEOPLE</small></button>
+     <button class="cc-module-spine" type="button" data-module="creator" role="tab" aria-selected="false"><i>02</i><b>CREATOR</b><small>STUDIO</small></button>
+     <button class="cc-module-spine" type="button" data-module="brand" role="tab" aria-selected="false"><i>03</i><b>BRAND</b><small>CAMPAIGNS</small></button>
+     <button class="cc-module-spine" type="button" data-module="fan" role="tab" aria-selected="false"><i>04</i><b>FAN</b><small>COMMUNITY</small></button>
+     <button class="cc-module-spine" type="button" data-module="events" role="tab" aria-selected="false"><i>05</i><b>EVENTS</b><small>EXPERIENCES</small></button>
+     <button class="cc-module-spine" type="button" data-module="market" role="tab" aria-selected="false"><i>06</i><b>MARKET</b><small>COMMERCE</small></button>
+    </div></div>
    </div>
+   <div class="premium-scroll-cue"><span>SCROLL TO EXPLORE</span><b>↓</b></div>
   </section>
   <section class="premium-intro" data-reveal><div class="premium-intro-label">ONE SHARED<br>INDUSTRY NETWORK</div><p>Every role has its own workspace. Every workspace connects to the same <em>discovery, collaboration and transaction layer.</em></p><div class="premium-intro-index">ONE ACCOUNT<br>CONNECTED VALUE</div></section>
   <section class="premium-ecosystem" id="ecosystem">
    <div class="premium-section-head" data-reveal><div><div class="premium-eyebrow"><span class="eyebrow-rule"></span> BUILT FOR EVERY SIDE OF ENTERTAINMENT</div><h2>One platform.<br><em>Every possibility.</em></h2></div><p>From fan communities to artist management, creator workspaces, brand campaigns, event operations and commerce.</p></div>
-   <div class="premium-ecosystem-grid">${visualCards.map((x,i)=>`<a class="premium-ecosystem-card" href="${x[2]}" data-reveal style="--reveal-delay:${i*55}ms"><div class="premium-card-top"><span>0${i+1} / 08</span><span class="premium-card-arrow">↗</span></div><div class="premium-card-copy"><small>${x[3]}</small><h3>${x[0]}<span>.</span></h3><p>${x[1]}<br><span class="cc-card-detail">${x[4]}</span></p></div><div class="premium-card-bottom"><span>ROLE WORKSPACE</span><span>EXPLORE ↗</span></div></a>`).join("")}</div>
-   <div class="premium-ecosystem-foot" data-reveal><span>08 CONNECTED EXPERIENCES</span><span>ONE SHARED NETWORK HUB</span></div>
+   <section class="cc-feature-motion" aria-label="Featured workspace motion banner">
+   <div class="cc-motion-copy"><span class="cc-motion-kicker" id="cc-motion-kicker">01 / DISCOVER</span><h3 id="cc-motion-title">Find your next<br><em>connection.</em></h3><p id="cc-motion-desc">A better way to find the right people across entertainment.</p><a id="cc-motion-link" href="/global-discovery.html">EXPLORE DISCOVER <b>↗</b></a></div>
+   <div class="cc-motion-visual" aria-hidden="true"><div class="cc-motion-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cc-motion-orbit"><span>CONNECT</span><b id="cc-motion-mark">D.</b><small>DISCOVER / CONNECT / GROW</small></div><div class="cc-motion-data"><span>NETWORK SIGNAL</span><b id="cc-motion-stat">01 — 08</b><i></i><small>ONE CONNECTED ECOSYSTEM</small></div></div>
+   <div class="cc-motion-controls"><button type="button" id="cc-motion-prev" aria-label="Previous feature">←</button><span id="cc-motion-count">01 / 08</span><button type="button" id="cc-motion-next" aria-label="Next feature">→</button></div>
+  </section>
+  <div class="premium-ecosystem-grid">${visualCards.map((x,i)=>`<a class="premium-ecosystem-card" href="${x[2]}" data-reveal style="--reveal-delay:${i*55}ms"><div class="premium-card-top"><span>0${i+1} / 08</span><span class="premium-card-arrow">↗</span></div><div class="premium-card-copy"><small>${x[3]}</small><h3>${x[0]}<span>.</span></h3><p>${x[1]}<br><span class="cc-card-detail">${x[4]}</span></p></div><div class="premium-card-bottom"><span>ROLE WORKSPACE</span><span>EXPLORE ↗</span></div></a>`).join("")}</div>
+   <div class="premium-ecosystem-foot" data-reveal><span>08 CONNECTED EXPERIENCES · SELECT A WORKSPACE TO CONTINUE</span><div class="ecosystem-controls" aria-label="Feature navigation"><button type="button" class="ecosystem-prev" aria-label="Previous features">←</button><button type="button" class="ecosystem-next" aria-label="Next features">→</button></div></div>
   </section>
   <section class="network-flow" aria-label="CONNECTCS network value cycle">
    <article class="network-flow-step"><span>01 / JOIN</span><b>Users Join</b><small>Fan · Artist · Creator · Brand · Business</small></article>
@@ -117,34 +145,6 @@ function home(){
   <section class="premium-manifesto" data-reveal><div class="premium-manifesto-mark">C<span>.</span></div><div class="premium-manifesto-copy"><div class="premium-eyebrow"><span class="eyebrow-rule"></span> THE CONNECTCS DIFFERENCE</div><h2>Not another social app.<br><em>Your industry workspace.</em></h2><p>Publish once, manage professionally, discover the right people, collaborate across roles and move from conversation to measurable work — with shared tools built for the entertainment industry.</p><a class="premium-cta premium-cta-light" href="/network-workspace.html">Open the Network Hub <span>↗</span></a></div><div class="manifesto-side-note">CREATE<br>CONNECT<br>TRANSACT</div></section>
   <section class="premium-closing" data-reveal><div class="premium-eyebrow"><span class="eyebrow-rule"></span> YOUR INDUSTRY. ONE NETWORK.</div><h2>Make your next<br><em>move together.</em></h2><p>Create your space. Publish your work. Meet the people who move it forward.</p><div class="premium-actions centered"><a class="premium-cta premium-cta-dark" href="/account-access.html">Join CONNECTCS <span>↗</span></a><a class="premium-text-link" href="/network-workspace.html">Explore Network Hub <span>↗</span></a></div></section>
  </main>`);
-
- const featureInfo=visualCards.map((x,i)=>({name:x[0]+".",category:x[3],description:x[4],intro:x[1],href:x[2]}));
- const featureCards=[...document.querySelectorAll(".connectcs-feature-card")];
- const featureThumbs=[...document.querySelectorAll("[data-feature-go]")];
- let featureIndex=0,featureTimer=null;
- const featureEls={counter:$("#cs-counter"),kicker:$("#cs-kicker"),title:$("#cs-title"),description:$("#cs-description"),number:$("#cs-number"),sideTitle:$("#cs-side-title"),sideCategory:$("#cs-side-category"),sideIntro:$("#cs-side-intro"),sideLink:$("#cs-side-link")};
- function renderFeature(){
-  featureCards.forEach((card,i)=>{const d=(i-featureIndex+8)%8;card.className="connectcs-feature-card "+(d===0?"is-center":d===1?"is-right":d===7?"is-left":d===2?"is-far-right":d===6?"is-far-left":"is-hidden");card.setAttribute("aria-hidden",d===0?"false":"true")});
-  const x=featureInfo[featureIndex];
-  featureEls.counter.textContent=String(featureIndex+1).padStart(2,"0")+" / 08";
-  featureEls.kicker.textContent=String(featureIndex+1).padStart(2,"0")+" / "+x.category;
-  featureEls.title.textContent=x.name.toUpperCase();featureEls.description.textContent=x.description;
-  featureEls.number.textContent=String(featureIndex+1).padStart(2,"0");
-  featureEls.sideTitle.textContent=x.name;featureEls.sideCategory.textContent=x.category;
-  featureEls.sideIntro.textContent=x.intro;featureEls.sideLink.href=x.href;
-  featureEls.sideLink.innerHTML="Explore "+x.name.replace(/\.$/,"")+" <span>↗</span>";
-  featureThumbs.forEach((b,i)=>b.classList.toggle("active",i===featureIndex));
- }
- function setFeature(n){featureIndex=(n+8)%8;renderFeature();restartFeatureTimer()}
- function restartFeatureTimer(){clearInterval(featureTimer);featureTimer=setInterval(()=>{featureIndex=(featureIndex+1)%8;renderFeature()},5200)}
- featureThumbs.forEach(b=>b.addEventListener("click",()=>setFeature(Number(b.dataset.featureGo))));
- $("#cs-next")?.addEventListener("click",()=>setFeature(featureIndex+1));
- const featureStage=$(".connectcs-showcase-stage");
- featureStage?.addEventListener("keydown",e=>{if(e.key==="ArrowRight")setFeature(featureIndex+1);if(e.key==="ArrowLeft")setFeature(featureIndex-1)});
- let touchStart=0;
- featureStage?.addEventListener("touchstart",e=>{touchStart=e.changedTouches[0].clientX},{passive:true});
- featureStage?.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45)setFeature(featureIndex+(dx<0?1:-1))},{passive:true});
- renderFeature();restartFeatureTimer();
 
  const moduleData={
  discover:["01","GLOBAL DISCOVERY","Find your<br><em>next connection.</em>","Discover artists, creators, brands and opportunities across one connected network.","/global-discovery.html","Explore Discover","DISCOVER / PEOPLE","Search people, creators, brands...",["All","Artists","Creators","Brands"],[["M","Mira S.","Artist · Pop / R&B"],["J","Jin Studio","Creator · Lifestyle"],["K","Kindred Co.","Brand · Beauty"]]],
