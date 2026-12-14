@@ -2,8 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://connects.day/</loc></url>
   <url><loc>https://connects.day/discover/</loc></url>
-  <url><loc>https://connects.day/explore-network/</loc></url>
-  <url><loc>https://connects.day/central-hub/</loc></url>
   <url><loc>https://connects.day/fan/</loc></url>
   <url><loc>https://connects.day/creator/</loc></url>
   <url><loc>https://connects.day/business/</loc></url>
@@ -12,4 +10,6 @@
   <url><loc>https://connects.day/about/</loc></url>
   <url><loc>https://connects.day/privacy/</loc></url>
   <url><loc>https://connects.day/terms/</loc></url>
+  <url><loc>https://connects.day/ExploreNetwork/</loc></url>
+  <url><loc>https://connects.day/CentralHub/</loc></url>
 </urlset>
