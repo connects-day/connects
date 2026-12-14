@@ -50,6 +50,14 @@ function initMotion(){
   hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hero.style.setProperty("--pointer-x",`${x*14}px`);hero.style.setProperty("--pointer-y",`${y*12}px`)},{passive:true});
   hero.addEventListener("pointerleave",()=>{hero.style.setProperty("--pointer-x","0px");hero.style.setProperty("--pointer-y","0px")},{passive:true});
  }
+ const previewButtons=document.querySelectorAll(".showcase-tab");
+ const previewData={
+  creator:{heading:"Your creator workspace",metric:"12.8K",growth:"+18.6%",label:"Audience reach this month",left:"My portfolio",leftTag:"SHOWCASE YOUR WORK",right:"Opportunities",rows:[["✳","Brand collaboration","Creative campaign · New"],["◉","Live session project","Music production · 2d ago"]],tiles:["VISUAL<br>IDENTITY","LIVE<br>SESSION","CAMPAIGN<br>WORK"]},
+  brand:{heading:"Your brand workspace",metric:"08",growth:"+03",label:"Active creator matches",left:"Campaign overview",leftTag:"CAMPAIGN PIPELINE",right:"Creator shortlist",rows:[["✳","Lifestyle creator","Audience fit · 94%"],["◉","Music creator","Audience fit · 91%"]],tiles:["CAMPAIGN<br>BRIEF","CREATOR<br>MATCH","REPORT<br>INSIGHT"]},
+  events:{heading:"Your event workspace",metric:"2,450",growth:"+24%",label:"Audience interest",left:"Upcoming experiences",leftTag:"EVENT MANAGEMENT",right:"Live activity",rows:[["✳","Showcase night","Tickets · On sale"],["◉","Creator meetup","Registration · Open"]],tiles:["EVENT<br>PAGE","SCHEDULE<br>LIVE","TICKETING<br>FLOW"]},
+  fan:{heading:"Your fan community",metric:"06",growth:"+02",label:"Communities you follow",left:"Your communities",leftTag:"FAN PARTICIPATION",right:"What's happening",rows:[["✳","Artist community","New exclusive post"],["◉","Live fan event","Meet your community"]],tiles:["ARTIST<br>UPDATES","FAN<br>VOTING","MEMBER<br>EVENTS"]}
+ };
+ previewButtons.forEach(btn=>btn.addEventListener("click",()=>{const d=previewData[btn.dataset.preview];if(!d)return;previewButtons.forEach(b=>{const active=b===btn;b.classList.toggle("is-active",active);b.setAttribute("aria-selected",String(active))});const heading=$("#showcase-heading"),content=$("#showcase-content");if(heading)heading.textContent=d.heading;if(content)content.innerHTML=`<div class="showcase-summary"><div><small>${d.label.toUpperCase()}</small><b>${d.metric} <em>${d.growth}</em></b><span>${d.label}</span></div><div class="showcase-spark"><i style="height:28%"></i><i style="height:43%"></i><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div><div class="showcase-lower"><article class="showcase-feature-card"><div class="showcase-card-head"><b>${d.left}</b><span>VIEW ALL ↗</span></div><div class="portfolio-tiles">${d.tiles.map(t=>`<i>${t}</i>`).join("")}</div><small>${d.leftTag}</small></article><article class="showcase-feature-card showcase-opportunities"><div class="showcase-card-head"><b>${d.right}</b><span class="showcase-count">03 NEW</span></div>${d.rows.map(r=>`<div class="opportunity-row"><i>${r[0]}</i><span><b>${r[1]}</b><small>${r[2]}</small></span><strong>↗</strong></div>`).join("")}</article></div>`;content.classList.remove("showcase-change");void content.offsetWidth;content.classList.add("showcase-change")}));
 }
 const ecosystemItems=[
  {n:"01",name:"Discover",tag:"GLOBAL DISCOVERY",desc:"Explore people, creators, businesses, experiences and opportunities across the network.",href:"/global-discovery.html",detail:"A discovery layer for the people and ideas shaping culture."},
@@ -79,13 +87,24 @@ function home(){
     <div class="premium-actions"><a class="premium-cta premium-cta-dark" href="/network-workspace.html">Enter the Network Hub <span>↗</span></a><a class="premium-text-link" href="#ecosystem">Explore the ecosystem <span>↓</span></a></div>
     <div class="premium-hero-meta"><span>FANS</span><i></i><span>ARTISTS</span><i></i><span>CREATORS</span><i></i><span>BRANDS</span><i></i><span>BUSINESS</span></div>
    </div>
-   <div class="premium-hero-art" aria-label="CONNECTCS entertainment network visual">
-    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
-    <div class="art-disc disc-one"></div><div class="art-disc disc-two"></div>
-    <div class="art-core"><div class="art-core-top"><span>CONNECTCS / GLOBAL</span><span>MUSIC × CULTURE</span></div><div class="art-core-name">CONNECT<span>CS</span></div><div class="art-core-bottom"><span>ONE NETWORK</span><span>EVERY ROLE CONNECTED</span></div></div>
-    <div class="art-label art-label-a"><small>01 / DISCOVERY</small><b>Find your next collaboration.</b></div>
-    <div class="art-label art-label-b"><small>02 / EXCHANGE</small><b>Turn attention into opportunity.</b></div>
-    <div class="art-coordinate">FANS · TALENT · BRANDS · CULTURE</div>
+   <div class="premium-hero-art product-showcase" aria-label="Interactive preview of CONNECTCS workspaces">
+    <div class="showcase-topline"><span><i></i> LIVE PRODUCT PREVIEW</span><span>CONNECTCS / WORKSPACE 01—04</span></div>
+    <div class="showcase-window">
+     <aside class="showcase-rail"><div class="showcase-mini-logo">C<span>.</span></div><span class="rail-active">⌂</span><span>⌕</span><span>▦</span><span>◷</span><span>◇</span><div class="rail-avatar">CC</div></aside>
+     <div class="showcase-main">
+      <div class="showcase-toolbar"><div><small>GOOD AFTERNOON / WELCOME BACK</small><b id="showcase-heading">Your creator workspace</b></div><span class="showcase-profile">MY WORKSPACE <b>↗</b></span></div>
+      <div class="showcase-tabs" role="tablist" aria-label="Workspace previews">
+       <button class="showcase-tab is-active" data-preview="creator" role="tab" aria-selected="true">Creator</button><button class="showcase-tab" data-preview="brand" role="tab" aria-selected="false">Brand</button><button class="showcase-tab" data-preview="events" role="tab" aria-selected="false">Events</button><button class="showcase-tab" data-preview="fan" role="tab" aria-selected="false">Fan</button>
+      </div>
+      <div class="showcase-content" id="showcase-content">
+       <div class="showcase-summary"><div><small>PROFILE PERFORMANCE</small><b>12.8K <em>+18.6%</em></b><span>Audience reach this month</span></div><div class="showcase-spark"><i style="height:28%"></i><i style="height:43%"></i><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div>
+       <div class="showcase-lower"><article class="showcase-feature-card"><div class="showcase-card-head"><b>My portfolio</b><span>VIEW ALL ↗</span></div><div class="portfolio-tiles"><i>VISUAL<br>IDENTITY</i><i>LIVE<br>SESSION</i><i>CAMPAIGN<br>WORK</i></div><small>SHOWCASE YOUR WORK</small></article><article class="showcase-feature-card showcase-opportunities"><div class="showcase-card-head"><b>Opportunities</b><span class="showcase-count">03 NEW</span></div><div class="opportunity-row"><i>✳</i><span><b>Brand collaboration</b><small>Creative campaign · New</small></span><strong>↗</strong></div><div class="opportunity-row"><i>◉</i><span><b>Live session project</b><small>Music production · 2d ago</small></span><strong>↗</strong></div></article></div>
+      </div>
+     </div>
+    </div>
+    <div class="showcase-float showcase-float-a"><span class="showcase-float-icon">✳</span><span><small>CONNECTED</small><b>Find your people.</b></span><i>↗</i></div>
+    <div class="showcase-float showcase-float-b"><span class="showcase-float-icon pink">↗</span><span><small>OPPORTUNITY</small><b>Turn work into growth.</b></span></div>
+    <div class="showcase-foot"><span>01 / PRODUCT EXPERIENCE</span><span>EXPLORE WHAT YOU CAN DO <b>↓</b></span></div>
    </div>
    <div class="premium-scroll-cue"><span>SCROLL TO EXPLORE</span><b>↓</b></div>
   </section>

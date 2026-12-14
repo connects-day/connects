@@ -125,3 +125,10 @@ The named root HTML files (for example `creator-studio.html`) are the maintainab
 - Apply migrations 0001, 0002 and 0003 in order. Configure `public/config.js` with the Supabase project URL and publishable key.
 - The shared publishing/feed flow requires an authenticated Supabase user. Do not deploy publicly until RLS, moderation, privacy and legal review are complete.
 - Payments, webhooks, full booking/poll interfaces, matching engine and advanced reports are foundations or planned modules, not yet complete production services. See `FEATURE_ACCESS_MODEL.md`.
+
+
+## V6 Product Experience update (14 Dec 2026)
+- Reworked the home hero around a live, interactive Creator / Brand / Events / Fan workspace preview.
+- Unified legacy colour styles to the CONNECTCS CI: #12B6E9, #AEEFFF, #FFD6E0, #FF88A5, black and white.
+- Removed legacy violet/lavender treatments and replaced cyan button fills with white/black controls; cyan remains a typography accent.
+- Preserved the existing Supabase, navigation, workspace and migration files.
