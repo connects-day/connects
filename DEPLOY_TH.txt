@@ -15,8 +15,17 @@
 3) ห้ามใส่ service_role key, database password หรือ secret key ใน frontend
 4) ตั้ง Authentication → URL Configuration → Site URL เป็น https://connects.day
 5) เพิ่ม https://connects.day/** ใน Redirect URLs
-6) ทดสอบสมัครสมาชิก ยืนยันอีเมล เข้าสู่ระบบ สร้าง listing draft และตรวจสอบหน้า Discover
+6) สำหรับฐานข้อมูลที่มี migrations 0001–0003 แล้ว ให้รัน supabase/migrations/0004_explore_network_engagement.sql ใน SQL Editor เพื่อเปิดยอด Engagement จริงและสิทธิ์การอ่านแบบ aggregate
+7) ทดสอบสมัครสมาชิก ยืนยันอีเมล เข้าสู่ระบบ สร้าง listing draft และตรวจสอบหน้า Discover / Explore Network
+8) เมนู EXPLORE NETWORK เปิดหน้า /explore-network/ โดย Trending และ Top 3 ใช้ Engagement ในช่วง 7 วัน, Editor’s Picks ตั้งค่าได้โดย Admin จากปุ่ม Add Editor Pick, และ Recommended ใช้ role กับสถานะ follow
 
 การอัปเดตเว็บไซต์: แก้ไฟล์ → commit/push ไป branch main → GitHub Actions deploy อัตโนมัติ
 
-หมายเหตุ: ระบบชำระเงิน, media upload, moderation, analytics, social API integrations และการตรวจทาน Privacy/Terms ยังไม่ถือว่าพร้อมใช้งานในแพ็กเกจนี้
+หมายเหตุ: การแชร์ออกใช้ Web Share API หรือคัดลอกลิงก์ ส่วนการนำคอนเทนต์จากแพลตฟอร์มอื่นเข้ามาใช้วิธีวาง public URL พร้อมชื่อและคำอธิบาย (ไม่ได้ดึงโพสต์อัตโนมัติผ่าน Social API) การเชื่อมต่อ Social API/OAuth แบบเต็มรูปแบบ, ระบบชำระเงิน, media upload และการตรวจทาน Privacy/Terms ยังไม่ถือว่าพร้อมใช้งานในแพ็กเกจนี้
+
+
+อัปเดตเพิ่มเติม: CONNECTCS Central Hub
+- เพิ่มหน้า /central-hub/ เป็นพื้นที่กลางหลังเข้าสู่ระบบ
+- เมนูหลักมี CENTRAL HUB และหลัง Login สำเร็จจะเข้าสู่หน้านี้
+- แสดงเครื่องมือส่วนกลาง, Workspace ตาม Role, สถิติบัญชี และกิจกรรมสาธารณะจาก Supabase
+- ไม่ต้องเพิ่ม Migration ใหม่ ใช้ตารางเดิมจาก Migration 0001–0004
