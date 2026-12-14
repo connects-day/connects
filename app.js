@@ -79,12 +79,27 @@ function home(){
   ["Market","สินค้า บริการ และ IP","/commerce-ip-market.html","CULTURE COMMERCE","Sell and discover culture-led products."]
  ];
  shell(`<main class="premium-site">
-  <section class="premium-hero">
-   <div class="cc-feature-showcase" aria-label="CONNECTCS features">
-    <div class="cc-showcase-kicker"><span></span> CONNECTCS / ONE CONNECTED NETWORK</div>
-    <div class="cc-feature-grid">${visualCards.map((x,i)=>`<a class="cc-feature-card" href="${x[2]}" style="--card-delay:${i*60}ms"><div class="cc-feature-card-top"><span>0${i+1}</span><span>↗</span></div><div class="cc-feature-card-copy"><small>${x[3]}</small><h2>${x[0]}</h2><p>${x[1]}</p></div><div class="cc-feature-card-foot">EXPLORE FEATURE <span>↗</span></div></a>`).join("")}</div>
+  <section class="premium-hero connectcs-showcase-hero">
+   <div class="connectcs-showcase-layout">
+    <div class="connectcs-showcase-stage" aria-label="CONNECTCS feature showcase">
+     <div class="connectcs-showcase-top"><a class="connectcs-showcase-back" href="/">←</a><b>CONNECTCS / ECOSYSTEM</b><span id="cs-counter">01 / 08</span></div>
+     <div class="connectcs-showcase-cards" id="cs-feature-cards">
+      ${visualCards.map((x,i)=>`<a class="connectcs-feature-card" data-feature-index="${i}" href="${x[2]}"><span class="cs-card-index">${String(i+1).padStart(2,"0")}</span><span class="cs-card-name">${x[0]}.</span><span class="cs-card-desc">${x[4]}</span><span class="cs-card-foot">EXPLORE <b>↗</b></span></a>`).join("")}
+     </div>
+     <button class="connectcs-showcase-next" id="cs-next" type="button" aria-label="Next feature">→</button>
+     <div class="connectcs-showcase-autoplay"><i></i><span>AUTOPLAY</span></div>
+     <div class="connectcs-showcase-caption"><div><small id="cs-kicker">01 / DISCOVER</small><h1 id="cs-title">DISCOVER.</h1><p id="cs-description">A better way to find the right people.</p></div><strong id="cs-number">01</strong></div>
+    </div>
+    <aside class="connectcs-showcase-sidebar">
+     <div class="cs-side-heading"><h2 id="cs-side-title">Discover.</h2><p id="cs-side-category">Global Discovery</p></div>
+     <p class="cs-side-intro" id="cs-side-intro">Explore people, creators, businesses, experiences and opportunities across the network.</p>
+     <a class="cs-side-cta" id="cs-side-link" href="/global-discovery.html">Explore Discover <span>↗</span></a>
+     <div class="cs-side-list"><div class="cs-side-list-head"><b>ECOSYSTEM</b><span>08 EXPERIENCES</span></div>
+      <div class="cs-side-thumbs">${visualCards.map((x,i)=>`<button type="button" data-feature-go="${i}" class="${i===0?"active":""}"><small>${String(i+1).padStart(2,"0")}</small><b>${x[0]}</b></button>`).join("")}</div>
+     </div>
+     <div class="cs-side-foot">ONE CONNECTED ENTERTAINMENT ECOSYSTEM.<br>SELECT AN EXPERIENCE TO EXPLORE.</div>
+    </aside>
    </div>
-   <div class="premium-scroll-cue"><span>SCROLL TO EXPLORE</span><b>↓</b></div>
   </section>
   <section class="premium-intro" data-reveal><div class="premium-intro-label">ONE SHARED<br>INDUSTRY NETWORK</div><p>Every role has its own workspace. Every workspace connects to the same <em>discovery, collaboration and transaction layer.</em></p><div class="premium-intro-index">ONE ACCOUNT<br>CONNECTED VALUE</div></section>
   <section class="premium-ecosystem" id="ecosystem">
@@ -103,7 +118,52 @@ function home(){
   <section class="premium-closing" data-reveal><div class="premium-eyebrow"><span class="eyebrow-rule"></span> YOUR INDUSTRY. ONE NETWORK.</div><h2>Make your next<br><em>move together.</em></h2><p>Create your space. Publish your work. Meet the people who move it forward.</p><div class="premium-actions centered"><a class="premium-cta premium-cta-dark" href="/account-access.html">Join CONNECTCS <span>↗</span></a><a class="premium-text-link" href="/network-workspace.html">Explore Network Hub <span>↗</span></a></div></section>
  </main>`);
 
+ const featureInfo=visualCards.map((x,i)=>({name:x[0]+".",category:x[3],description:x[4],intro:x[1],href:x[2]}));
+ const featureCards=[...document.querySelectorAll(".connectcs-feature-card")];
+ const featureThumbs=[...document.querySelectorAll("[data-feature-go]")];
+ let featureIndex=0,featureTimer=null;
+ const featureEls={counter:$("#cs-counter"),kicker:$("#cs-kicker"),title:$("#cs-title"),description:$("#cs-description"),number:$("#cs-number"),sideTitle:$("#cs-side-title"),sideCategory:$("#cs-side-category"),sideIntro:$("#cs-side-intro"),sideLink:$("#cs-side-link")};
+ function renderFeature(){
+  featureCards.forEach((card,i)=>{const d=(i-featureIndex+8)%8;card.className="connectcs-feature-card "+(d===0?"is-center":d===1?"is-right":d===7?"is-left":d===2?"is-far-right":d===6?"is-far-left":"is-hidden");card.setAttribute("aria-hidden",d===0?"false":"true")});
+  const x=featureInfo[featureIndex];
+  featureEls.counter.textContent=String(featureIndex+1).padStart(2,"0")+" / 08";
+  featureEls.kicker.textContent=String(featureIndex+1).padStart(2,"0")+" / "+x.category;
+  featureEls.title.textContent=x.name.toUpperCase();featureEls.description.textContent=x.description;
+  featureEls.number.textContent=String(featureIndex+1).padStart(2,"0");
+  featureEls.sideTitle.textContent=x.name;featureEls.sideCategory.textContent=x.category;
+  featureEls.sideIntro.textContent=x.intro;featureEls.sideLink.href=x.href;
+  featureEls.sideLink.innerHTML="Explore "+x.name.replace(/\.$/,"")+" <span>↗</span>";
+  featureThumbs.forEach((b,i)=>b.classList.toggle("active",i===featureIndex));
+ }
+ function setFeature(n){featureIndex=(n+8)%8;renderFeature();restartFeatureTimer()}
+ function restartFeatureTimer(){clearInterval(featureTimer);featureTimer=setInterval(()=>{featureIndex=(featureIndex+1)%8;renderFeature()},5200)}
+ featureThumbs.forEach(b=>b.addEventListener("click",()=>setFeature(Number(b.dataset.featureGo))));
+ $("#cs-next")?.addEventListener("click",()=>setFeature(featureIndex+1));
+ const featureStage=$(".connectcs-showcase-stage");
+ featureStage?.addEventListener("keydown",e=>{if(e.key==="ArrowRight")setFeature(featureIndex+1);if(e.key==="ArrowLeft")setFeature(featureIndex-1)});
+ let touchStart=0;
+ featureStage?.addEventListener("touchstart",e=>{touchStart=e.changedTouches[0].clientX},{passive:true});
+ featureStage?.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>45)setFeature(featureIndex+(dx<0?1:-1))},{passive:true});
+ renderFeature();restartFeatureTimer();
 
+ const moduleData={
+ discover:["01","GLOBAL DISCOVERY","Find your<br><em>next connection.</em>","Discover artists, creators, brands and opportunities across one connected network.","/global-discovery.html","Explore Discover","DISCOVER / PEOPLE","Search people, creators, brands...",["All","Artists","Creators","Brands"],[["M","Mira S.","Artist · Pop / R&B"],["J","Jin Studio","Creator · Lifestyle"],["K","Kindred Co.","Brand · Beauty"]]],
+ creator:["02","CREATOR STUDIO","Make your work<br><em>work harder.</em>","Build your creative identity, showcase your portfolio and connect with meaningful opportunities.","/creator-studio.html","Explore Creator","CREATOR STUDIO / MY WORK","Search projects and portfolio...",["Portfolio","Music","Video","Design"],[["A","Ari N.","Portfolio · 12 projects"],["L","Luna V.","Music · 8 releases"],["S","Studio K.","Visual · 24 works"]]],
+ brand:["03","BRAND WORKSPACE","Build campaigns<br><em>with purpose.</em>","Bring briefs, creator discovery and campaign activity into one connected workspace.","/business-hub.html?role=brand","Explore Brand","BRAND / CAMPAIGN OVERVIEW","Search campaigns and creators...",["Campaigns","Creators","Briefs","Reports"],[["01","Summer Glow","Creator campaign"],["02","New Voices","Artist partnership"],["03","Culture Lab","Brand activation"]]],
+ fan:["04","FAN COMMUNITY","Be closer to<br><em>what you love.</em>","Follow artists, join communities and take part in experiences that bring fans and culture closer.","/fan-economy.html","Explore Fan","FAN COMMUNITY / MEMBERS","Find artists and communities...",["Following","Communities","Membership","Updates"],[["M","Mira's Circle","2.4k members"],["L","Luna Updates","New release"],["★","Fan Club","Membership open"]]],
+ events:["05","LIVE EXPERIENCES","Turn moments<br><em>into memories.</em>","Discover live experiences and connect organizers, artists, partners and audiences.","/live-experiences.html","Explore Events","LIVE EXPERIENCES / CALENDAR","Search events and experiences...",["All events","Music","Meetups","Online"],[["LIVE","City Sessions","22 DEC · BANGKOK"],["ART","Creative Meet","04 JAN · ONLINE"],["POP","Pop Culture Fest","18 JAN · BANGKOK"]]],
+ market:["06","CULTURE MARKET","Move culture<br><em>into commerce.</em>","Connect products, services and creative intellectual property with people and communities.","/commerce-ip-market.html","Explore Market","CULTURE MARKET / COLLECTIONS","Search products and IP...",["Products","Services","Merch","Licensing"],[["01","Studio Goods","Merchandise"],["02","Creator Pack","Digital product"],["03","Culture IP","Licensing"]]]
+ };
+ const stage=document.querySelector(".cc-record-stage");
+ if(stage)stage.querySelectorAll(".cc-module-spine").forEach(btn=>btn.addEventListener("click",()=>{const d=moduleData[btn.dataset.module];if(!d)return;stage.querySelectorAll(".cc-module-spine").forEach(b=>{b.classList.toggle("active",b===btn);b.setAttribute("aria-selected",String(b===btn))});const screen=stage.querySelector(".cc-product-screen");screen?.classList.add("is-changing");stage.classList.add("is-pulling");setTimeout(()=>{const ids=["cc-screen-index","cc-screen-category","cc-screen-title"];const vals=[`${d[0]} / ${d[1]}`,d[1],d[2]];ids.forEach((id,i)=>{const el=stage.querySelector("#"+id);if(el)el.innerHTML=vals[i]});stage.querySelector("#cc-screen-foot").textContent=d[6];const ui=stage.querySelector("#cc-screen-ui");ui.querySelector(".cc-mini-head b").textContent=d[6];ui.querySelector(".cc-mini-search").textContent="⌕  "+d[7];ui.querySelector(".cc-mini-filters").innerHTML=d[8].map((x,i)=>`<i class="${i===0?"selected":""}">${x}</i>`).join("");ui.querySelector(".cc-mini-list").innerHTML=d[9].map((r,i)=>`<div><b class="cc-mini-avatar ${["blue","pink","dark"][i]}">${r[0]}</b><span><strong>${r[1]}</strong><small>${r[2]}</small></span><em>OPEN ↗</em></div>`).join("");screen?.classList.remove("is-changing");setTimeout(()=>stage.classList.remove("is-pulling"),700)},260)}));
+ if(stage){
+  const tabs=[...stage.querySelectorAll(".cc-module-spine")];
+  let activeIndex=0, timer=null;
+  const startAuto=()=>{if(reduce||timer)return;timer=setInterval(()=>{activeIndex=(activeIndex+1)%tabs.length;tabs[activeIndex]?.click()},5200)};
+  tabs.forEach((btn,i)=>btn.addEventListener("click",()=>{activeIndex=i;stage.dataset.activeModule=btn.dataset.module;}));
+  // The showcase keeps demonstrating itself; hover/focus never pauses the product tour.
+  startAuto();
+ }
 }
 function networkHub(){
  const types=[["content","Content post"],["product","Product / service"],["event","Event / schedule"],["booking","Booking availability"],["vote","Poll / vote"],["project","Project idea / brief"],["collaboration","Collaboration request"]];
