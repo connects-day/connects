@@ -16,13 +16,9 @@ function nav(){
  return `<header class="premium-nav">
   <a class="premium-wordmark" href="/" aria-label="CONNECTCS home">CONNECT<span>CS</span><sup>®</sup></a>
   <nav class="premium-links" aria-label="Main navigation">
-   <a href="/#ecosystem">Ecosystem</a><a href="/global-discovery.html">Discover</a><a href="/network-workspace.html">Network Hub</a><a href="/live-experiences.html">Experiences</a><a href="/about-connectcs.html">About</a>
+   <a href="/#connects-day">Connects Day</a>
   </nav>
-  <div class="premium-nav-actions"><a class="premium-login" href="/account-access.html">Log in</a><a class="premium-cta premium-cta-dark" href="/account-access.html">Join CONNECTCS <span>↗</span></a></div>
-  <button class="premium-menu-toggle" type="button" aria-expanded="false" aria-controls="premium-mobile-menu">Menu <span>＋</span></button>
-  <div class="premium-mobile-menu" id="premium-mobile-menu" hidden>
-   <a href="/#ecosystem">Ecosystem</a><a href="/global-discovery.html">Discover</a><a href="/network-workspace.html">Network Hub</a><a href="/live-experiences.html">Experiences</a><a href="/about-connectcs.html">About</a><a href="/account-access.html">Log in / Join</a>
-  </div>
+  <div class="premium-nav-actions"><a class="premium-login" href="/login/">Login</a><a class="premium-cta premium-cta-dark" href="/login/">Join CONNECTS <span>↗</span></a></div>
  </header>`;
 }
 function footer(){
@@ -56,8 +52,6 @@ function shell(body){
   const stop=()=>{if(timer){clearInterval(timer);timer=null}};const play=()=>{if(!reduce&&!timer)timer=setInterval(()=>move(1),5200)};
   motionBanner.addEventListener("mouseenter",stop);motionBanner.addEventListener("mouseleave",play);motionBanner.addEventListener("focusin",stop);motionBanner.addEventListener("focusout",play);document.addEventListener("visibilitychange",()=>document.hidden?stop():play());paint();play();
  }
- const toggle=$(".premium-menu-toggle"),menu=$("#premium-mobile-menu");
- if(toggle&&menu)toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));menu.hidden=open;toggle.querySelector("span").textContent=open?"＋":"－"});
 }
 function initMotion(){
  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
