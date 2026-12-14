@@ -80,19 +80,9 @@ function home(){
  ];
  shell(`<main class="premium-site">
   <section class="premium-hero">
-   <div class="cc-mobile-showcase" aria-label="CONNECTCS mobile feature previews">
+   <div class="cc-feature-showcase" aria-label="CONNECTCS features">
     <div class="cc-showcase-kicker"><span></span> CONNECTCS / ONE CONNECTED NETWORK</div>
-    <div class="cc-phone-stage" id="cc-phone-stage" aria-live="off">
-     <article class="cc-phone-card side-left" aria-hidden="true"></article>
-     <article class="cc-phone-card active" aria-label="Feature preview"></article>
-     <article class="cc-phone-card side-right" aria-hidden="true"></article>
-    </div>
-    <div class="cc-showcase-controls">
-     <button class="cc-showcase-arrow" type="button" id="cc-showcase-prev" aria-label="Previous feature">←</button>
-     <div class="cc-showcase-progress"><span id="cc-showcase-count">01 / 08</span><div class="cc-showcase-track"><i id="cc-showcase-progress-fill"></i></div><span id="cc-showcase-name">DISCOVER</span></div>
-     <button class="cc-showcase-arrow" type="button" id="cc-showcase-next" aria-label="Next feature">→</button>
-    </div>
-    <p class="cc-showcase-hint">AUTO PREVIEW · DRAG OR USE ARROWS</p>
+    <div class="cc-feature-grid">${visualCards.map((x,i)=>`<a class="cc-feature-card" href="${x[2]}" style="--card-delay:${i*60}ms"><div class="cc-feature-card-top"><span>0${i+1}</span><span>↗</span></div><div class="cc-feature-card-copy"><small>${x[3]}</small><h2>${x[0]}</h2><p>${x[1]}</p></div><div class="cc-feature-card-foot">EXPLORE FEATURE <span>↗</span></div></a>`).join("")}</div>
    </div>
    <div class="premium-scroll-cue"><span>SCROLL TO EXPLORE</span><b>↓</b></div>
   </section>
@@ -113,39 +103,6 @@ function home(){
   <section class="premium-closing" data-reveal><div class="premium-eyebrow"><span class="eyebrow-rule"></span> YOUR INDUSTRY. ONE NETWORK.</div><h2>Make your next<br><em>move together.</em></h2><p>Create your space. Publish your work. Meet the people who move it forward.</p><div class="premium-actions centered"><a class="premium-cta premium-cta-dark" href="/account-access.html">Join CONNECTCS <span>↗</span></a><a class="premium-text-link" href="/network-workspace.html">Explore Network Hub <span>↗</span></a></div></section>
  </main>`);
 
- const featureSlides = [
-  {key:"discover",name:"Discover",tag:"GLOBAL DISCOVERY",title:"Find the right people.",sub:"People · Creators · Brands",metric:"Explore the network",rows:[["M","Mira S.","Artist · Pop / R&B"],["J","Jin Studio","Creator · Lifestyle"],["K","Kindred Co.","Brand · Beauty"]],href:"/global-discovery.html"},
-  {key:"fan",name:"Fan",tag:"FAN COMMUNITY",title:"Your people. Your world.",sub:"Communities · Memberships",metric:"Your communities",rows:[["M","Mira's Circle","2.4k members"],["L","Luna Updates","New release"],["★","Fan Club","Membership open"]],href:"/fan-economy.html"},
-  {key:"artist",name:"Artist",tag:"ARTIST PROFILE",title:"Make your work visible.",sub:"Profile · Releases · Audience",metric:"Artist dashboard",rows:[["01","Latest release","New single"],["02","Audience","12.8k followers"],["03","Media kit","Updated profile"]],href:"/fan-economy.html?role=artist"},
-  {key:"creator",name:"Creator",tag:"CREATOR STUDIO",title:"Turn work into opportunity.",sub:"Portfolio · Projects · Briefs",metric:"My creative studio",rows:[["A","Ari N.","Portfolio · 12 projects"],["L","Luna V.","Music · 8 releases"],["S","Studio K.","Visual · 24 works"]],href:"/creator-studio.html"},
-  {key:"brand",name:"Brand",tag:"BRAND PARTNERSHIPS",title:"Build better campaigns.",sub:"Briefs · Creator match",metric:"Campaign overview",rows:[["01","Summer Glow","Creator campaign"],["02","New Voices","Artist partnership"],["03","Culture Lab","Brand activation"]],href:"/business-hub.html?role=brand"},
-  {key:"business",name:"Business",tag:"BUSINESS NETWORK",title:"Work better together.",sub:"Partners · Projects · Growth",metric:"Business workspace",rows:[["01","Partner network","12 new matches"],["02","Active projects","04 in progress"],["03","Team space","06 members"]],href:"/business-hub.html"},
-  {key:"events",name:"Events",tag:"LIVE EXPERIENCES",title:"Bring moments to life.",sub:"Events · Schedule · Booking",metric:"Upcoming experiences",rows:[["LIVE","City Sessions","22 DEC · BANGKOK"],["ART","Creative Meet","04 JAN · ONLINE"],["POP","Culture Fest","18 JAN · BANGKOK"]],href:"/live-experiences.html"},
-  {key:"market",name:"Market",tag:"CULTURE COMMERCE",title:"Move culture into commerce.",sub:"Products · Services · IP",metric:"Explore the market",rows:[["01","Studio Goods","Merchandise"],["02","Creator Pack","Digital product"],["03","Culture IP","Licensing"]],href:"/commerce-ip-market.html"}
- ];
- const stage=document.querySelector(".cc-mobile-showcase");
- if(stage){
-  const cards=[...stage.querySelectorAll(".cc-phone-card")];
-  const prev=stage.querySelector("#cc-showcase-prev"),next=stage.querySelector("#cc-showcase-next");
-  const count=stage.querySelector("#cc-showcase-count"),name=stage.querySelector("#cc-showcase-name"),fill=stage.querySelector("#cc-showcase-progress-fill");
-  let index=0,timer=null,animating=false,startX=0,startY=0,dragging=false;
-  const makeCard=(d,position)=>`<div class="cc-phone-shell"><div class="cc-phone-notch"></div><div class="cc-phone-status"><span>9:41</span><span>● ● ●</span></div><div class="cc-phone-brand">CONNECT<span>CS</span><b>⌕</b></div><div class="cc-phone-meta">${d.tag}</div><h3>${d.title}</h3><p class="cc-phone-sub">${d.sub}</p><div class="cc-phone-panel"><div class="cc-phone-panel-head"><b>${d.metric}</b><span>VIEW ALL</span></div><div class="cc-phone-search">⌕ &nbsp; Search ${d.name.toLowerCase()}...</div><div class="cc-phone-filter"><i>All</i><i>Featured</i><i>Latest</i></div><div class="cc-phone-list">${d.rows.map((r,i)=>`<div class="cc-phone-row"><b class="cc-phone-avatar a${i}">${r[0]}</b><span><strong>${r[1]}</strong><small>${r[2]}</small></span><em>↗</em></div>`).join("")}</div></div><div class="cc-phone-bottom"><span>HOME</span><span>DISCOVER</span><span>NETWORK</span><span>PROFILE</span></div><a class="cc-phone-cta" href="${d.href}">Explore ${d.name}<span>↗</span></a></div>`;
-  const wrap=(i)=>featureSlides[(i+featureSlides.length)%featureSlides.length];
-  const paint=()=>{
-   const positions=[index-1,index,index+1];
-   cards.forEach((card,i)=>{const d=wrap(positions[i]);card.innerHTML=makeCard(d,i);card.className=`cc-phone-card ${["side-left","active","side-right"][i]}`;card.dataset.feature=d.key;card.setAttribute("aria-hidden",String(i!==1));const link=card.querySelector(".cc-phone-cta");if(link)link.tabIndex=i===1?0:-1;});
-   count.textContent=`${String(index+1).padStart(2,"0")} / 08`;name.textContent=wrap(index).name.toUpperCase();fill.style.width=`${((index+1)/featureSlides.length)*100}%`;
-  };
-  const move=(dir)=>{if(animating)return;animating=true;stage.classList.add("is-moving",dir>0?"move-next":"move-prev");index=(index+dir+featureSlides.length)%featureSlides.length;window.setTimeout(()=>{paint();stage.classList.remove("is-moving","move-next","move-prev");animating=false;},620);resetTimer();};
-  const resetTimer=()=>{if(timer)clearInterval(timer);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>move(1),2000);};
-  prev?.addEventListener("click",()=>move(-1));next?.addEventListener("click",()=>move(1));
-  stage.addEventListener("pointerdown",e=>{startX=e.clientX;startY=e.clientY;dragging=true;stage.setPointerCapture?.(e.pointerId);if(timer)clearInterval(timer);});
-  stage.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);else resetTimer();});
-  stage.addEventListener("pointercancel",()=>{dragging=false;resetTimer();});
-  stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(timer)clearInterval(timer);}else resetTimer();});
-  paint();resetTimer();
- }
 
 }
 function networkHub(){
