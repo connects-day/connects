@@ -875,3 +875,94 @@ html,body,#app,.premium-shell,.premium-main{background:#000!important;color:#fff
 .premium-cta-dark:hover{background:#aeefff!important;color:#000!important}
 /* Keep all blue emphasis on the requested pale cyan. */
 .premium-wordmark span,.premium-links a:hover,.premium-login:hover,.premium-hero h1 em,.premium-section-head h2 em,.premium-manifesto h2 em,.premium-closing h2 em,.premium-module-copy h1 em,.premium-module-cta h2 em,.premium-not-found h1 em,.static-content>h1 em,.premium-card-arrow,.premium-ecosystem-card h3 span,.premium-footer a:hover{color:#aeefff!important}
+
+/* V12 — GLOBAL BLACK SYSTEM / TEXT-ONLY WHITE / ICE BLUE ACCENT
+   Deliberately flatten every route and every legacy component. */
+:root{
+  color-scheme:dark!important;
+  --pc-accent:#aeefff!important;--pc-paper:#000!important;--pc-soft:#000!important;
+  --ink:#fff!important;--paper:#000!important;--line:#24282b!important;
+  --cc-cyan:#aeefff!important;--cc-ice:#aeefff!important;--cs-accent:#aeefff!important;
+}
+html,body,#app,main,header,footer,nav,section,article,aside,
+.premium-site,.premium-shell,.premium-main,.premium-nav,.premium-mobile-menu,
+.premium-hero,.premium-intro,.premium-ecosystem,.premium-ecosystem-foot,
+.network-page,.network-main,.network-flow,.premium-manifesto,.premium-closing,
+.premium-footer,.premium-module,.premium-module-hero,.premium-module-statement,
+.premium-module-steps,.premium-module-points,.premium-module-cta,
+.static-content,.static-card,.workspace-page,.workspace-create,.workspace-upgrade,
+.workspace-region,.workspace-tool,.workspace-record,.network-panel,.network-side-card,
+.network-flow-step,.product-card,.premium-ecosystem-card,.premium-step,
+.listing-modal-panel,.modal,.modal-content,.auth-card,.dashboard-card,
+[class*="-panel"],[class*="-card"],[class*="-section"],[class*="-surface"]{
+  background-color:#000!important;
+  background-image:none!important;
+  color:#fff;
+  box-shadow:none!important;
+}
+html,body,#app{background:#000!important;color:#fff!important}
+/* No decorative rings, grid, orbital lines, radial glows, image art or texture. */
+.premium-hero:before,.premium-hero:after,.premium-module-hero:before,.premium-module-hero:after,
+.premium-module-art,.module-art-ring,.module-art-number,.module-art-word,.module-art-caption,
+.workspace-welcome-mark,.workspace-welcome-mark:before,.workspace-welcome-mark:after,
+.cc-stage-grid,.cc-stage-orbit,.cc-stage-orbit-a,.cc-stage-orbit-b,
+.premium-hero-art,.premium-hero-art:before,.premium-hero-art:after,
+.art-label,.art-orbit,.art-ring,.hero-orbit,.hero-grid,.hero-glow,
+.network-visual,.network-visual:before,.network-visual:after,
+.premium-ecosystem-card:before,.premium-ecosystem-card:after,
+.cc-demo-cursor,.premium-scroll-cue,.showcase-spark,.showcase-grid,
+[class*="orbit"],[class*="ring"],[class*="grid-bg"],[class*="background-art"],
+[class*="radial-glow"],[class*="decorative-art"]{
+  display:none!important;background:none!important;background-image:none!important;
+  border:0!important;outline:0!important;box-shadow:none!important;filter:none!important;
+}
+/* White is reserved for readable type. All emphasis uses #AEEFFF. */
+body,body *{text-shadow:none!important}
+h1,h2,h3,h4,h5,h6,p,span,b,strong,small,label,li,dt,dd,th,td,
+.premium-wordmark,.wordmark,.premium-links a,.premium-login,.premium-eyebrow,
+.static-muted,.workspace-page,.network-page{color:inherit}
+.premium-wordmark,.wordmark,.premium-module-copy h1,.premium-module-statement h2,
+.premium-section-head h2,.premium-manifesto h2,.premium-closing h2,
+.static-content h1,.static-content h2,.workspace-page h1,.workspace-page h2,
+.network-page h1,.network-page h2{color:#fff!important}
+.premium-wordmark span,.wordmark span,.premium-hero h1 em,.premium-section-head em,
+.premium-manifesto em,.premium-closing em,.premium-module-copy h1 em,
+.premium-module-cta h2 em,.premium-not-found h1 em,.static-content>h1 em,
+.premium-card-arrow,.premium-ecosystem-card h3 span,.premium-footer a:hover,
+.premium-eyebrow,.eyebrow,.workspace-plan,.tool-arrow,.premium-text-link span,
+.workspace-welcome h1 em,.workspace-section-head h2 em,.workspace-upgrade h2 em,
+.workspace-region h2 em{color:#aeefff!important}
+p,.premium-module-lede,.premium-intro p,.premium-section-head p,
+.premium-ecosystem-card p,.premium-module-statement p,.premium-step p,
+.premium-module-points p,.premium-closing p,.premium-footer p,
+.static-muted,.workspace-page p,.workspace-page small,.network-page p{color:#c8cdd0!important}
+/* Controls, forms, product tiles and navigation: no white panels. */
+button, .button,.button-dark,.button-light,.static-btn,.premium-cta,
+.premium-cta-dark,.premium-cta-light,.mobile-join,.premium-module-cta .premium-cta-light,
+.cc-module-spine,.premium-mobile-menu,.network-chip,.record-status,
+.workspace-create,.workspace-upgrade,.workspace-tool,.workspace-record,
+.product-card,.premium-ecosystem-card,.premium-step,.network-panel,
+.network-side-card,.network-flow-step,.static-alert,.static-pill{
+  background:#000!important;color:#fff!important;border:1px solid #30383d!important;
+  box-shadow:none!important;border-radius:0!important;
+}
+button:hover,.button:hover,.button-dark:hover,.button-light:hover,.static-btn:hover,
+.premium-cta:hover,.premium-cta-dark:hover,.premium-cta-light:hover,
+.mobile-join:hover,.network-chip:hover,.cc-module-spine:hover{
+  background:#080b0d!important;color:#aeefff!important;border-color:#aeefff!important;
+}
+.cc-module-spine.active,.cc-mini-filters i.selected,.static-pill,
+.showcase-rail>span.rail-active{background:#aeefff!important;color:#000!important;border-color:#aeefff!important}
+input,select,textarea,.static-field input,.static-field select,.static-field textarea,
+.region-form input,.region-form select,.cc-mini-search{
+  background:#050505!important;color:#fff!important;border:1px solid #30383d!important;
+  box-shadow:none!important;border-radius:0!important;color-scheme:dark!important;
+}
+input::placeholder,textarea::placeholder{color:#7f898f!important;opacity:1}
+option{background:#000!important;color:#fff!important}
+/* Keep separators subtle and consistent across every page. */
+hr,.premium-module-meta,.premium-module-bottomline,.workspace-stats,
+.workspace-tool-list,.workspace-record-list,.workspace-region,
+.premium-footer,.premium-module-statement,.premium-module-points,
+.premium-module-steps{border-color:#252b30!important}
+*:focus-visible{outline:1px solid #aeefff!important;outline-offset:3px}
