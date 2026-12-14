@@ -1094,3 +1094,15 @@ button,.static-btn,.premium-cta{font-family:"Prompt",Arial,sans-serif!important;
 .static-btn:hover,.premium-cta:hover{background:#aeefff!important;border-color:#aeefff!important;color:#050505!important}
 .premium-footer,.intro-strip{background:#080808!important;color:#f5f5f5!important;border-color:#222!important}
 ::selection{background:#aeefff;color:#050505}
+
+/* Keep directional arrow glyphs consistent across desktop and mobile browsers. */
+#app .premium-cta span,
+#app .premium-text-link span,
+#app .premium-card-arrow,
+#app .tool-arrow,
+#app .cc-motion-controls button,
+#app .premium-ecosystem-card .premium-card-arrow {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-variant-emoji: text;
+  font-style: normal;
+}
