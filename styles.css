@@ -1075,3 +1075,22 @@ html,body,#app,#app main,#app section,#app article,#app aside,#app header,#app f
 :root{--ink:#f5f5f5;--muted:#a6a6a6;--line:#242424;--paper:#050505;--pink:#aeefff;--navy:#080808;--lilac:#101010;--mint:#aeefff;--orange:#aeefff}
 html,body{background:#050505!important;color:#f5f5f5!important;font-family:"Prompt",Arial,sans-serif!important}
 body *{font-family:"Prompt",Arial,sans-serif}
+
+
+/* CONNECTCS shared dark theme — Prompt Light / SemiBold */
+:root{--ink:#f5f5f5;--muted:#999;--line:#252525;--paper:#050505;--pink:#aeefff;--navy:#080808;--lilac:#101010;--mint:#aeefff;--orange:#111}
+html,body{background:#050505!important;color:#f5f5f5!important;font-family:"Prompt",Arial,sans-serif!important}
+body,.site-shell,.static-content,.premium-main,.premium-section,.premium-module,.premium-card,.static-card{background:#050505!important;color:#f5f5f5!important}
+h1,h2,h3,h4,strong,b,.wordmark,.premium-wordmark{font-family:"Prompt",Arial,sans-serif!important;font-weight:600!important;color:#f5f5f5}
+p,small,label,.static-muted,.premium-muted{font-family:"Prompt",Arial,sans-serif!important;font-weight:300}
+a{color:inherit}
+.site-header,.premium-nav,.premium-mobile-menu{background:#050505!important;border-color:#222!important;backdrop-filter:none!important}
+.main-nav a,.login-link,.premium-links a,.premium-login{color:#eee!important}
+.product-card,.premium-card,.static-card,.static-form,.premium-panel,.premium-step,.premium-feature-card{background:#0b0b0b!important;border-color:#242424!important;color:#f5f5f5!important;box-shadow:none!important}
+.product-card p,.premium-card p,.static-muted,.premium-step p{color:#aaa!important}
+input,textarea,select{background:#090909!important;color:#f5f5f5!important;border:1px solid #333!important;font-family:"Prompt",Arial,sans-serif!important}
+button,.static-btn,.premium-cta{font-family:"Prompt",Arial,sans-serif!important;font-weight:600}
+.static-btn,.premium-cta-dark{background:#f1f1f1!important;color:#050505!important;border-color:#f1f1f1!important}
+.static-btn:hover,.premium-cta:hover{background:#aeefff!important;border-color:#aeefff!important;color:#050505!important}
+.premium-footer,.intro-strip{background:#080808!important;color:#f5f5f5!important;border-color:#222!important}
+::selection{background:#aeefff;color:#050505}

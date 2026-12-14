@@ -1,6 +1,6 @@
 # CONNECTCS — Global Connection Platform
 
-Premium white editorial frontend for **https://connects.day**, with Supabase as the optional authentication and data layer.
+Premium dark editorial frontend for **https://connects.day**, with Supabase as the optional authentication and data layer.
 
 - **Frontend:** HTML, CSS and Vanilla JavaScript (no build step)
 - **Hosting:** GitHub Pages (GitHub Actions workflow included)
@@ -94,6 +94,11 @@ The `public/_redirects` and `public/_headers` files are included for Cloudflare 
 
 ## 4. What is implemented
 
+- Dark CONNECTCS homepage with six interactive feature cards and smooth carousel
+- Feature previews with sample workspace data and working demo interactions
+- Free signup entry points for Fan, Artist, Creator, Organizer, Brand and Business roles
+- Freemium positioning: core participation is free; visibility boosts, sponsored promotion and advanced data/reporting are optional paid add-ons (presentation only until billing is integrated)
+- Prompt Light / SemiBold typography and shared black theme across app-rendered pages
 - Premium responsive marketing homepage and ecosystem navigation
 - Detail pages for Fan, Creator, Business, Events and Market
 - About page and legal information pages
@@ -106,7 +111,7 @@ The `public/_redirects` and `public/_headers` files are included for Cloudflare 
 
 ## 5. Launch gates / features not represented as complete
 
-Payment checkout, subscription billing, media uploads, privileged role administration, social platform API integrations, messaging, analytics pipelines, international tax handling and full interface localization are not implemented in this package. A basic admin listing-review queue is included; it is not a complete trust-and-safety operation. Privacy and Terms are draft policy text and require legal review before commercial launch. Supabase credentials and database setup are required before live account and data features can work.
+Payment checkout, subscription billing and paid add-on entitlement activation are not implemented in this package. The homepage shows the proposed add-on model but does not charge users. Real signup requires valid Supabase URL and publishable/anon key in public/config.js. Media uploads, privileged role administration, social platform API integrations, messaging, analytics pipelines, international tax handling and full interface localization are also not implemented. A basic admin listing-review queue is included; it is not a complete trust-and-safety operation. Privacy and Terms are draft policy text and require legal review before commercial launch. Supabase credentials and database setup are required before live account and data features can work.
 
 
 

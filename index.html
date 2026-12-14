@@ -15,8 +15,8 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-
 body{overflow-x:hidden}
 button{font:inherit}
 main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
-.shell{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:min(690px,calc(100vh - 36px));border:1px solid #292929;border-radius:30px;padding:16px;background:#080808;overflow:hidden}
-.stage{position:relative;min-height:650px;border-radius:22px;overflow:hidden;background:#050505;border:1px solid #171717}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;min-height:min(690px,calc(100vh - 36px));border:0;border-radius:0;padding:16px;background:#050505;overflow:hidden}
+.stage{position:relative;min-height:650px;border-radius:22px;overflow:hidden;background:#050505;border:0}
 .stage:before{content:none;}
 .stage-top{position:absolute;top:22px;left:26px;right:26px;display:flex;align-items:center;justify-content:space-between;z-index:4}
 .back{width:42px;height:42px;border:1px solid #353535;border-radius:50%;background:#111;color:#fff;font-size:20px;cursor:pointer}
@@ -26,7 +26,7 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 .stage-tabs span.active{background:#f1f1f1;color:#050505;font-weight:600}
 .counter{font-size:11px;letter-spacing:.16em;color:#aaa}
 .cards-scene{position:absolute;left:5%;right:5%;top:22%;height:48%;display:flex;align-items:center;justify-content:center;perspective:1100px}
-.feature-card{position:absolute;width:clamp(155px,17vw,245px);height:clamp(190px,23vw,290px);padding:22px 20px;border:1px solid #343434;border-radius:17px;background:#101010;box-shadow:0 16px 38px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:space-between;transition:transform .7s cubic-bezier(.2,.75,.2,1),opacity .7s,border-color .4s,filter .7s;overflow:hidden}
+.feature-card{position:absolute;width:clamp(155px,17vw,245px);height:clamp(190px,23vw,290px);padding:22px 20px;border:1px solid #343434;border-radius:17px;background:#101010;box-shadow:0 16px 38px rgba(0,0,0,.28);display:flex;flex-direction:column;justify-content:space-between;transition:transform 1.45s cubic-bezier(.22,.72,.18,1),opacity 1.35s ease,border-color .8s ease,filter 1.35s ease;overflow:hidden}
 .feature-card:before,.feature-card:after{content:none;}
 .card-index{font-size:11px;font-weight:300;letter-spacing:.04em;color:#a8a8a8}
 .card-name{font-size:clamp(22px,2.5vw,31px);letter-spacing:-1.4px;font-weight:600;line-height:1}
@@ -65,7 +65,59 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 .thumb b{font-size:13px;letter-spacing:-.3px}
 .side-bottom{margin-top:auto;padding-top:28px}
 .side-note{font-size:10px;color:#777;line-height:1.6}
-@media(max-width:1050px){.shell{grid-template-columns:minmax(0,1fr) 280px}.feature-card.pos-farleft,.feature-card.pos-farright{opacity:0}}
+
+
+/* Interactive feature previews and freemium entry points */
+.side-bottom{display:flex;flex-direction:column;gap:13px}
+.free-join{border-radius:3px;background:var(--ice);border-color:var(--ice);color:#050505}
+.side-note{margin:0}
+.feature-card{cursor:pointer}
+.feature-card:focus-visible,.thumb:focus-visible,.primary:focus-visible,button:focus-visible{outline:2px solid var(--ice);outline-offset:4px}
+.plans{max-width:1690px;margin:12px auto 70px;padding:36px clamp(20px,4vw,64px) 20px;border-top:1px solid #1d1d1d;background:#050505}
+.plans-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:22px}
+.plan-eyebrow{font-size:10px;letter-spacing:.18em;color:var(--ice)}
+.plans h2{font-size:clamp(26px,4vw,42px);font-weight:600;letter-spacing:-.05em;margin:8px 0 0}
+.plans-heading p{max-width:390px;color:#999;font-size:12px;line-height:1.7;margin:0}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan-card{background:#0b0b0b;padding:22px;border:1px solid #202020;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}
+.plan-card>span{font-size:9px;letter-spacing:.15em;color:#8b8b8b}
+.plan-card h3{font-size:19px;font-weight:600;margin:18px 0 7px}
+.plan-card p{font-size:11px;color:#999;line-height:1.7;margin:0 0 18px;max-width:330px}
+.plan-card button,.demo-action,.preview-join{border:1px solid #eee;background:#eee;color:#050505;padding:11px 15px;font:600 11px "Prompt",sans-serif;cursor:pointer;text-decoration:none;margin-top:auto}
+.plan-card button:hover,.demo-action:hover,.preview-join:hover{background:var(--ice);border-color:var(--ice)}
+.plan-footnote{font-size:9px;color:#666;margin-top:17px}
+.preview-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:1000;display:grid;place-items:center;padding:20px}
+.preview-backdrop[hidden]{display:none}
+.preview-panel{position:relative;width:min(920px,100%);max-height:min(88vh,900px);overflow:auto;background:#080808;border:1px solid #292929;padding:clamp(22px,4vw,42px);color:#f5f5f5}
+.preview-close{position:absolute;right:18px;top:13px;border:0;background:none;color:#fff;font-size:30px;cursor:pointer}
+.preview-meta{display:flex;justify-content:space-between;padding-right:36px;color:var(--ice);font-size:9px;letter-spacing:.16em}
+.preview-content{padding-top:22px}
+.preview-content h2{font-size:clamp(28px,5vw,48px);line-height:1.08;letter-spacing:-.05em;font-weight:600;margin:0 0 10px}
+.preview-lede{font-size:12px;line-height:1.7;color:#aaa;max-width:650px;margin:0 0 24px}
+.demo-board{background:#101010;border:1px solid #262626;padding:20px;margin:18px 0}
+.demo-board-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:16px}
+.demo-board-head b{font-size:12px;font-weight:600}
+.demo-chip{font-size:9px;color:var(--ice);border:1px solid #31505a;padding:5px 8px}
+.demo-list{display:grid;gap:9px}
+.demo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;background:#080808;border:1px solid #202020}
+.demo-row strong,.demo-row small{display:block}
+.demo-row strong{font-size:11px;font-weight:600}
+.demo-row small{font-size:9px;color:#888;margin-top:4px}
+.demo-row button,.demo-tab{background:#171717;color:#eee;border:1px solid #333;padding:8px 10px;font:400 10px "Prompt",sans-serif;cursor:pointer}
+.demo-row button[aria-pressed="true"],.demo-tab.active{border-color:var(--ice);color:var(--ice)}
+.demo-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.demo-stat{padding:14px;background:#080808;border:1px solid #242424}
+.demo-stat b{font-size:21px;font-weight:600;display:block}
+.demo-stat small{font-size:9px;color:#888}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.preview-join{display:inline-flex;align-items:center;justify-content:center}
+.demo-secondary{border:1px solid #333;background:transparent;color:#eee;padding:11px 15px;font:400 11px "Prompt",sans-serif;cursor:pointer}
+.demo-search{width:100%;background:#050505;border:1px solid #333;color:white;padding:12px;font:300 12px "Prompt",sans-serif;margin-bottom:12px}
+.demo-message{font-size:10px;color:var(--ice);min-height:18px;margin-top:10px}
+.addon-callout{border-left:2px solid var(--ice);padding:12px 15px;background:#101010;margin-top:16px}
+.addon-callout b{font-size:11px}.addon-callout p{font-size:10px;color:#999;line-height:1.6;margin:5px 0 0}
+@media(max-width:760px){.plans{padding:28px 16px}.plans-heading{display:block}.plans-heading p{margin-top:12px}.plan-grid{grid-template-columns:1fr}.preview-backdrop{padding:8px}.preview-panel{max-height:94vh;padding:22px 16px}.demo-stats{grid-template-columns:1fr 1fr}.demo-row{align-items:flex-start}.demo-row button{white-space:nowrap}}
+\n@media(max-width:1050px){.shell{grid-template-columns:minmax(0,1fr) 280px}.feature-card.pos-farleft,.feature-card.pos-farright{opacity:0}}
 @media(max-width:760px){.nav a:not(:last-child){display:none}.shell{display:flex;flex-direction:column;padding:9px;border-radius:20px}.stage{min-height:620px}.sidebar{padding:15px 10px}.cards-scene{top:20%;height:43%;left:0;right:0}.feature-card{width:155px;height:205px;padding:16px}.feature-card.pos-left{transform:translateX(-83%) rotateY(13deg) scale(.78)}.feature-card.pos-right{transform:translateX(83%) rotateY(-13deg) scale(.78)}.feature-card.pos-farleft,.feature-card.pos-farright{display:none}.stage-tabs{display:none}.hero-copy{bottom:7%}.hero-title{font-size:43px}.hero-number{font-family:"Prompt",Arial,sans-serif;font-size:clamp(66px,10vw,130px);font-weight:300;letter-spacing:-.04em;color:#f5f5f5;-webkit-text-stroke:0;line-height:.9}.stage-next{top:66%}.autoplay{bottom:24%}.thumb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.thumb{min-height:70px}.thumb b{font-size:11px}}
 @media(max-width:430px){main{padding:12px 9px 30px}.stage{min-height:570px}.feature-card{width:140px;height:190px}.feature-card.pos-left{transform:translateX(-78%) scale(.74)}.feature-card.pos-right{transform:translateX(78%) scale(.74)}.hero-title{font-size:34px}.hero-number{font-family:"Prompt",Arial,sans-serif;font-size:clamp(66px,10vw,130px);font-weight:300;letter-spacing:-.04em;color:#f5f5f5;-webkit-text-stroke:0;line-height:.9}.hero-sub{font-size:10px}.thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
@@ -78,16 +130,16 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
     <div class="stage-top">
       <button class="back" aria-label="Previous feature" id="prev">←</button>
       <div class="stage-brand">CONNECTCS&nbsp; / &nbsp;ECOSYSTEM</div>
-      <div class="stage-tabs"><span class="active">Explore</span><span>Connect</span><span>Collaborate</span><span>Grow</span></div>
+
       <div class="counter" id="counter">01 / 06</div>
     </div>
     <div class="cards-scene" id="scene">
-      <article class="feature-card" data-index="0"><div class="card-index">01</div><div><div class="card-name">Discover.</div><p class="card-desc">Find the right people, talent and opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="1"><div class="card-index">02</div><div><div class="card-name">Fan.</div><p class="card-desc">Belong, participate and support.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="2"><div class="card-index">03</div><div><div class="card-name">Artist.</div><p class="card-desc">Manage your profile, releases and audience.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="3"><div class="card-index">04</div><div><div class="card-name">Creator.</div><p class="card-desc">Turn your work into opportunity.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="4"><div class="card-index">05</div><div><div class="card-name">Experiences.</div><p class="card-desc">Bring culture to life through events.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="5"><div class="card-index">06</div><div><div class="card-name">Brand &amp; Business.</div><p class="card-desc">Build partnerships, campaigns and business opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="0" role="button" tabindex="0" aria-label="Preview Discover"><div class="card-index">01</div><div><div class="card-name">Discover.</div><p class="card-desc">Find the right people, talent and opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="1" role="button" tabindex="0" aria-label="Preview Fan"><div class="card-index">02</div><div><div class="card-name">Fan.</div><p class="card-desc">Belong, participate and support.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="2" role="button" tabindex="0" aria-label="Preview Artist"><div class="card-index">03</div><div><div class="card-name">Artist.</div><p class="card-desc">Manage your profile, releases and audience.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="3" role="button" tabindex="0" aria-label="Preview Creator"><div class="card-index">04</div><div><div class="card-name">Creator.</div><p class="card-desc">Turn your work into opportunity.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="4" role="button" tabindex="0" aria-label="Preview Experiences"><div class="card-index">05</div><div><div class="card-name">Experiences.</div><p class="card-desc">Bring culture to life through events.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="5" role="button" tabindex="0" aria-label="Preview Brand and Business"><div class="card-index">06</div><div><div class="card-name">Brand &amp; Business.</div><p class="card-desc">Build partnerships, campaigns and business opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
     </div>
     <button class="stage-next" id="next" aria-label="Next feature">→</button>
     <div class="autoplay"><i></i><span id="play-label">AUTOPLAY ON</span></div>
@@ -111,49 +163,94 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
         <button class="thumb" data-go="5"><small>06</small><b>Brand &amp; Business</b></button>
       </div>
     </div>
-    <div class="side-bottom"><p class="side-note">ONE CONNECTED ENTERTAINMENT ECOSYSTEM.<br>SELECT AN EXPERIENCE TO EXPLORE.</p></div>
+    <div class="side-bottom">
+      <a class="primary free-join" id="free-join" href="/login/?role=fan">Join free <span>↗</span></a>
+      <p class="side-note">FREE TO JOIN. UPGRADE ONLY WHEN YOU NEED MORE REACH, DATA OR REPORTS.</p>
+    </div>
   </aside>
 </section>
 </main>
+
+<section class="plans" id="plans" aria-label="Optional paid tools">
+  <div class="plans-heading">
+    <div><div class="plan-eyebrow">START FREE. SCALE WHEN READY.</div><h2>More reach. More insight.</h2></div>
+    <p>Core profiles and participation are free. Add paid tools only when they create value for you.</p>
+  </div>
+  <div class="plan-grid">
+    <article class="plan-card"><span>01 / VISIBILITY</span><h3>Boost your presence</h3><p>Promote a profile, listing, event or campaign to reach more relevant people.</p><button type="button" data-addon="visibility">Explore visibility tools ↗</button></article>
+    <article class="plan-card"><span>02 / CAMPAIGNS</span><h3>Promotion & ads</h3><p>Access campaign promotion options and sponsored placements when available.</p><button type="button" data-addon="ads">Explore promotion tools ↗</button></article>
+    <article class="plan-card"><span>03 / INTELLIGENCE</span><h3>Data & reports</h3><p>Unlock advanced analytics, downloadable reports and performance insights.</p><button type="button" data-addon="reports">Explore data tools ↗</button></article>
+  </div>
+  <p class="plan-footnote">No payment is taken on this page. Paid tools will be activated only after plans, prices and secure checkout are configured.</p>
+</section>
+
+<div class="preview-backdrop" id="preview" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
+  <div class="preview-panel">
+    <button class="preview-close" id="preview-close" type="button" aria-label="Close preview">×</button>
+    <div class="preview-meta"><span id="preview-kicker">FEATURE PREVIEW</span><span id="preview-number">01 / 06</span></div>
+    <div class="preview-content" id="preview-content"></div>
+  </div>
+</div>
+
 <script>
 (() => {
  const data=[
-  {name:"Discover.",cat:"Discovery",kicker:"01 / DISCOVERY",desc:"A better way to find the right people.",intro:"Explore the people and opportunities shaping entertainment and culture.",href:"#discover"},
-  {name:"Fan.",cat:"Fan Community",kicker:"02 / COMMUNITY",desc:"Belong, participate and support.",intro:"Connect with communities, follow what you love and take part.",href:"#fan"},
-  {name:"Artist.",cat:"Artist Workspace",kicker:"03 / ARTIST",desc:"Own your profile, releases and audience.",intro:"A dedicated space to manage your artist identity and audience.",href:"#artist"},
-  {name:"Creator.",cat:"Creator Studio",kicker:"04 / CREATOR",desc:"Turn your work into opportunity.",intro:"Showcase your work, build your presence and connect with partners.",href:"#creator"},
-  {name:"Experiences.",cat:"Live Experiences",kicker:"05 / EXPERIENCES",desc:"Bring culture to life through events.",intro:"Connect audiences, partners and experiences in one place.",href:"#experiences"},
-  {name:"Brand & Business.",cat:"Brand & Business",kicker:"06 / BRAND & BUSINESS",desc:"Build partnerships, campaigns and business opportunities.",intro:"Bring brands, partners and business opportunities together in one connected space.",href:"/business-hub.html"}
+  {name:"Discover.",cat:"Discovery",kicker:"01 / DISCOVERY",desc:"A better way to find the right people.",intro:"Explore people, talent and opportunities across CONNECTCS.",role:"fan"},
+  {name:"Fan.",cat:"Fan Community",kicker:"02 / COMMUNITY",desc:"Belong, participate and support.",intro:"Follow artists, join communities and save experiences.",role:"fan"},
+  {name:"Artist.",cat:"Artist Workspace",kicker:"03 / ARTIST",desc:"Own your profile, releases and audience.",intro:"Manage your artist identity, releases and booking enquiries.",role:"artist"},
+  {name:"Creator.",cat:"Creator Studio",kicker:"04 / CREATOR",desc:"Turn your work into opportunity.",intro:"Build a portfolio, manage briefs and connect with partners.",role:"creator"},
+  {name:"Experiences.",cat:"Live Experiences",kicker:"05 / EXPERIENCES",desc:"Bring culture to life through events.",intro:"Discover events or manage schedules and attendee activity.",role:"organizer"},
+  {name:"Brand & Business.",cat:"Brand & Business",kicker:"06 / BRAND & BUSINESS",desc:"Build partnerships, campaigns and business opportunities.",intro:"Discover partners, manage briefs and organize opportunities.",role:"brand"}
  ];
- const cards=[...document.querySelectorAll(".feature-card")], thumbs=[...document.querySelectorAll(".thumb")];
+ const cards=[...document.querySelectorAll(".feature-card")], thumbs=[...document.querySelectorAll(".thumb")], $=id=>document.getElementById(id);
  let current=0,timer=null,paused=false;
- const $=id=>document.getElementById(id);
+ const roleUrl=role=>"/login/?role="+encodeURIComponent(role);
  function render(){
-  cards.forEach((el,i)=>{
-   const d=(i-current+6)%6;
-   el.className="feature-card "+(d===0?"pos-center":d===1?"pos-right":d===5?"pos-left":d===2?"pos-farright":d===4?"pos-farleft":"hidden");
-   el.setAttribute("aria-hidden",d===0?"false":"true");
-  });
-  const x=data[current];
-  $("counter").textContent=String(current+1).padStart(2,"0")+" / 06";
+  cards.forEach((el,i)=>{const d=(i-current+6)%6;el.className="feature-card "+(d===0?"pos-center":d===1?"pos-right":d===5?"pos-left":d===2?"pos-farright":d===4?"pos-farleft":"hidden");});
+  const x=data[current];$("counter").textContent=String(current+1).padStart(2,"0")+" / 06";
   $("kicker").textContent=x.kicker;$("hero-title").textContent=x.name.toUpperCase();$("hero-sub").textContent=x.desc;$("hero-number").textContent=String(current+1).padStart(2,"0");
   $("side-title").textContent=x.name;$("side-category").textContent=x.cat;$("side-intro").textContent=x.intro;
-  $("primary-link").href=x.href;$("primary-link").innerHTML="Explore "+x.name.replace(".","")+" <span>↗</span>";
+  $("primary-link").href="#preview";$("primary-link").innerHTML="See live preview <span>↗</span>";$("free-join").href=roleUrl(x.role);
   thumbs.forEach((b,i)=>b.classList.toggle("active",i===current));
  }
- function go(n){current=(n+6)%6;render();restart()}
- function restart(){clearInterval(timer);timer=setInterval(()=>{if(!paused)goNoRestart(current+1)},5200)}
- function goNoRestart(n){current=(n+6)%6;render()}
- $("prev").addEventListener("click",()=>go(current-1));$("next").addEventListener("click",()=>go(current+1));
- thumbs.forEach(b=>b.addEventListener("click",()=>go(Number(b.dataset.go))));
- const stage=document.querySelector(".stage");
- stage.addEventListener("mouseenter",()=>{paused=true;$("play-label").textContent="PAUSED"});
- stage.addEventListener("mouseleave",()=>{paused=false;$("play-label").textContent="AUTOPLAY ON"});
- stage.addEventListener("focusin",()=>{paused=true;$("play-label").textContent="PAUSED"});
- stage.addEventListener("focusout",()=>{paused=false;$("play-label").textContent="AUTOPLAY ON"});
- let startX=0;
- stage.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX},{passive:true});
- stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(current+(dx<0?1:-1))},{passive:true});
+ function restart(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&$("preview").hidden)step(current+1)},6800)}
+ function step(n){current=(n+6)%6;render()}
+ function go(n){step(n);restart()}
+ function openPreview(n=current,addon=""){
+  current=n;render();$("preview").hidden=false;clearInterval(timer);
+  $("preview-kicker").textContent=addon?"OPTIONAL PAID TOOL":"FEATURE PREVIEW";$("preview-number").textContent=String(n+1).padStart(2,"0")+" / 06";
+  const signup=(r,label)=>`<a class="preview-join" href="${roleUrl(r)}">${label} ↗</a>`;
+  const row=(title,sub,action,attr)=>`<div class="demo-row"><div><strong>${title}</strong><small>${sub}</small></div><button type="button" ${attr}>${action}</button></div>`;
+  const common=(title,desc,tag,body,ctas)=>`<h2>${title}</h2><p class="preview-lede">${desc}</p><div class="demo-board"><div class="demo-board-head"><b>${tag}</b><span class="demo-chip">SAMPLE WORKSPACE</span></div>${body}<div class="demo-message" id="demo-message"></div></div><div class="demo-actions">${ctas}</div>`;
+  let body="";
+  if(addon){
+   const a={visibility:["Boost visibility","Promote a profile, portfolio, event or listing to reach more relevant people.","Profile boosts · Featured placements · Priority discovery"],ads:["Promotion & ads","Extend campaign reach with sponsored promotion placements.","Sponsored placements · Campaign promotion · Reach reporting"],reports:["Data & reports","Unlock deeper performance insights and downloadable reports.","Audience analytics · Campaign reports · Exportable data"]}[addon];
+   $("preview-content").innerHTML=common(a[0],a[1],"OPTIONAL PAID ADD-ON",`<p style="font-size:12px;color:#aaa;line-height:1.8">${a[2]}</p><p style="font-size:10px;color:#777">Pricing and secure checkout will be shown before activation. No payment is taken in this preview.</p>`,`${signup("fan","Sign in to register interest")}<button class="demo-secondary" id="back-feature" type="button">Back to feature</button>`);
+   $("back-feature").onclick=()=>openPreview(current);return;
+  }
+  const views=[
+   {title:"Discover what matters.",desc:"Search a sample network of creators, artists, events and business opportunities.",tag:"NETWORK DISCOVERY",body:`<input class="demo-search" id="demo-search" placeholder="Search creators, artists or events…"><div class="demo-list" id="demo-results">${row("Mira Studio","Creator · Bangkok","View profile",'data-demo="Mira Studio"')}${row("Northside Live","Event · Music","View event",'data-demo="Northside Live"')}${row("Orbit Records","Artist · Label","View profile",'data-demo="Orbit Records"')}</div>`,cta:signup("fan","Join free to connect")},
+   {title:"Your culture, your community.",desc:"Follow artists, join communities, save events and take part in the things you love.",tag:"FAN COMMUNITY",body:`<div class="demo-stats"><div class="demo-stat"><b>12</b><small>Following</small></div><div class="demo-stat"><b>04</b><small>Communities</small></div><div class="demo-stat"><b>03</b><small>Saved events</small></div></div><div class="demo-list" style="margin-top:12px">${row("Indie Music Circle","Community · 2.4k members","Follow",'data-toggle="follow"')}${row("Mira Studio","Artist updates · New release","Follow",'data-toggle="follow"')}</div>`,cta:signup("fan","Create free Fan account")},
+   {title:"Your artist workspace.",desc:"Manage your public identity, releases, audience and booking enquiries.",tag:"ARTIST OVERVIEW",body:`<div class="demo-stats"><div class="demo-stat"><b>8.4k</b><small>Profile views</small></div><div class="demo-stat"><b>1.2k</b><small>Followers</small></div><div class="demo-stat"><b>06</b><small>Releases</small></div></div><div class="demo-list" style="margin-top:12px">${row("Midnight Drive — Single","Release · Published","Manage",'data-demo="Release manager"')}${row("Booking availability","Next available · 18 Jan","Edit",'data-demo="Availability editor"')}</div>`,cta:signup("artist","Create free Artist account")},
+   {title:"Make your work discoverable.",desc:"Build a creator portfolio, organize brand enquiries and keep campaign deliverables together.",tag:"CREATOR STUDIO",body:`<div class="demo-stats"><div class="demo-stat"><b>18.6k</b><small>Sample reach</small></div><div class="demo-stat"><b>4.8%</b><small>Engagement</small></div><div class="demo-stat"><b>03</b><small>Open briefs</small></div></div><div class="demo-list" style="margin-top:12px">${row("Summer Culture Campaign","Brand brief · Reviewing","Open brief",'data-demo="Campaign brief"')}${row("Creator Media Kit","Portfolio · Draft","Preview kit",'data-demo="Media kit preview"')}</div>`,cta:signup("creator","Create free Creator account")},
+   {title:"Bring experiences to life.",desc:"Discover events as a fan, or create and manage experiences as an organizer.",tag:"UPCOMING EXPERIENCES",body:`<div class="demo-list">${row("Culture Connect Live","Bangkok · 24 Jan","I'm interested",'data-toggle="interest"')}${row("Creator Meet-up","Online · 29 Jan","I'm interested",'data-toggle="interest"')}${row("Indie Night Market","Bangkok · 02 Feb","I'm interested",'data-toggle="interest"')}</div>`,cta:`${signup("organizer","Create free Organizer account")}<a class="demo-secondary" href="${roleUrl("fan")}">Join as a Fan</a>`},
+   {title:"From partnership to performance.",desc:"A shared workspace for brands and businesses to build briefs, shortlist partners and track campaign activity.",tag:"CAMPAIGN WORKSPACE",body:`<div class="demo-stats"><div class="demo-stat"><b>03</b><small>Active campaigns</small></div><div class="demo-stat"><b>12</b><small>Shortlisted partners</small></div><div class="demo-stat"><b>76%</b><small>Deliverables tracked</small></div></div><div class="demo-list" style="margin-top:12px">${row("New Product Launch","Campaign · In progress","Open",'data-demo="Campaign overview"')}${row("Creator shortlist","12 potential partners","View list",'data-demo="Partner shortlist"')}</div>`,cta:`${signup("brand","Create free Brand account")}<a class="demo-secondary" href="${roleUrl("business")}">Join as Business</a>`}
+  ];
+  const v=views[n];$("preview-content").innerHTML=common(v.title,v.desc,v.tag,v.body,v.cta);
+  $("preview-content").querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{$("demo-message").textContent=b.dataset.demo+" opened in this interactive sample."});
+  $("preview-content").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.textContent=on?(b.dataset.toggle==="follow"?"Following":"Interested ✓"):(b.dataset.toggle==="follow"?"Follow":"I'm interested");$("demo-message").textContent=on?"Saved in this sample preview.":"Removed from this sample preview."});
+  const search=$("demo-search");if(search)search.oninput=()=>{const q=search.value.toLowerCase();document.querySelectorAll("#demo-results .demo-row").forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));$("demo-message").textContent="Filtering sample network…"};
+ }
+ $("prev").onclick=()=>go(current-1);$("next").onclick=()=>go(current+1);
+ thumbs.forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));
+ cards.forEach((c,i)=>{c.onclick=()=>openPreview(i);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPreview(i)}}});
+ $("primary-link").onclick=e=>{e.preventDefault();openPreview(current)};
+ $("preview-close").onclick=()=>{$("preview").hidden=true;restart()};
+ $("preview").onclick=e=>{if(e.target===$("preview")){$("preview").hidden=true;restart()}};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("preview").hidden){$("preview").hidden=true;restart()}});
+ document.querySelectorAll("[data-addon]").forEach(b=>b.onclick=()=>openPreview(current,b.dataset.addon));
+ const stage=document.querySelector(".stage");stage.onmouseenter=()=>paused=true;stage.onmouseleave=()=>paused=false;stage.onfocusin=()=>paused=true;stage.onfocusout=()=>paused=false;
+ let startX=0;stage.addEventListener("touchstart",e=>startX=e.changedTouches[0].clientX,{passive:true});stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(current+(dx<0?1:-1))},{passive:true});
  render();restart();
 })();
 </script>
