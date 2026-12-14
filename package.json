@@ -1,0 +1,9 @@
+{
+  "name": "connectcs-global-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CONNECTCS static frontend for Cloudflare Pages with Supabase backend",
+  "scripts": {
+    "check": "node --check public/app.js"
+  }
+}

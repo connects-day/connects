@@ -1,0 +1,22 @@
+คู่มือ Deploy CONNECTCS (GitHub → Cloudflare Pages)
+
+1) แตก ZIP และนำโฟลเดอร์ทั้งหมดเข้า GitHub repository
+2) แก้ public/config.js ใส่ Supabase Project URL และ publishable/anon key เท่านั้น
+3) ถ้าเป็น Supabase project ใหม่ ให้รันไฟล์ supabase/migrations/0001_connectcs_global_core.sql ใน SQL Editor เพียงครั้งเดียว
+4) ตั้งค่า Supabase Authentication → URL Configuration:
+   Site URL: https://connectcs.day
+   เพิ่ม https://connectcs.day/** และ URL preview ของ Cloudflare ใน Redirect URLs
+5) Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git
+6) เลือก GitHub repository แล้วตั้งค่า:
+   Framework preset: None
+   Build command: เว้นว่าง
+   Build output directory: public
+   Root directory: /
+7) Deploy แล้วไปที่ Custom domains เพิ่ม connectcs.day ตามขั้นตอน DNS ที่ Cloudflare แสดง
+8) ทดสอบสมัครสมาชิก, ยืนยันอีเมล, login, dashboard และสร้าง listing draft
+
+การอัปเดตเว็บ: แก้โค้ด → commit/push ไป branch ที่เชื่อมกับ Cloudflare → Cloudflare deploy อัตโนมัติ
+
+ข้อห้าม: ห้ามใส่ Supabase service_role key, database password หรือ secret key ใด ๆ ใน public/config.js หรือ GitHub
+
+ขอบเขตที่ยังต้องพัฒนาก่อนเปิดเชิงพาณิชย์: ระบบชำระเงิน, media upload, moderation/admin permission, API integrations, analytics, localization และการตรวจทาน Privacy/Terms ตามประเทศเป้าหมาย
