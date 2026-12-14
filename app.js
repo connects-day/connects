@@ -35,27 +35,6 @@ function footer(){
 function shell(body){
  $("#app").innerHTML=nav()+body+footer();
  initMotion();
- const featureTrack=$(".premium-ecosystem-grid");
- if(featureTrack){featureTrack.classList.add("cc-feature-grid-ready");}
- const motionBanner=$(".cc-feature-motion");
- if(motionBanner){
-  const slides=[
-   {name:"DISCOVER",title:"Find your next<br><em>connection.</em>",desc:"Explore people, creators, artists, brands and opportunities across the network.",href:"/global-discovery.html",mark:"D.",stat:"01 — 08"},
-   {name:"FAN COMMUNITY",title:"Belong to what<br><em>moves you.</em>",desc:"Follow artists, join communities and take part in shared experiences.",href:"/fan-economy.html",mark:"F.",stat:"02 — 08"},
-   {name:"ARTIST",title:"Shape your own<br><em>creative world.</em>",desc:"Build your artist profile, manage releases and grow your audience.",href:"/fan-economy.html?role=artist",mark:"A.",stat:"03 — 08"},
-   {name:"CREATOR STUDIO",title:"Turn your work<br><em>into opportunity.</em>",desc:"Showcase your portfolio and connect with meaningful projects.",href:"/creator-studio.html",mark:"C.",stat:"04 — 08"},
-   {name:"BRAND PARTNERSHIPS",title:"Make every<br><em>campaign count.</em>",desc:"Build creator partnerships, manage campaigns and measure outcomes.",href:"/business-hub.html?role=brand",mark:"B.",stat:"05 — 08"},
-   {name:"BUSINESS NETWORK",title:"Build better<br><em>connections.</em>",desc:"Manage relationships, projects and growth across the industry.",href:"/business-hub.html",mark:"N.",stat:"06 — 08"},
-   {name:"LIVE EXPERIENCES",title:"Bring people<br><em>into the moment.</em>",desc:"Publish events, manage schedules and connect with audiences.",href:"/live-experiences.html",mark:"E.",stat:"07 — 08"},
-   {name:"CULTURE COMMERCE",title:"Move culture<br><em>beyond the moment.</em>",desc:"Discover products, merchandise and intellectual property opportunities.",href:"/commerce-ip-market.html",mark:"M.",stat:"08 — 08"}
-  ];
-  let active=0,timer=null;const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const paint=()=>{const d=slides[active];const set=(id,value)=>{const el=$(id);if(el)el.innerHTML=value};set("#cc-motion-kicker",`${String(active+1).padStart(2,"0")} / ${d.name}`);set("#cc-motion-title",d.title);set("#cc-motion-desc",d.desc);set("#cc-motion-mark",d.mark);set("#cc-motion-stat",d.stat);set("#cc-motion-count",`${String(active+1).padStart(2,"0")} / 08`);const link=$("#cc-motion-link");if(link){link.href=d.href;link.innerHTML=`EXPLORE ${d.name} <b>↗</b>`}motionBanner.dataset.slide=String(active);motionBanner.classList.remove("is-transitioning");void motionBanner.offsetWidth;motionBanner.classList.add("is-transitioning")};
-  const move=step=>{active=(active+step+slides.length)%slides.length;paint()};
-  $("#cc-motion-prev")?.addEventListener("click",()=>move(-1));$("#cc-motion-next")?.addEventListener("click",()=>move(1));
-  const stop=()=>{if(timer){clearInterval(timer);timer=null}};const play=()=>{if(!reduce&&!timer)timer=setInterval(()=>move(1),5200)};
-  motionBanner.addEventListener("mouseenter",stop);motionBanner.addEventListener("mouseleave",play);motionBanner.addEventListener("focusin",stop);motionBanner.addEventListener("focusout",play);document.addEventListener("visibilitychange",()=>document.hidden?stop():play());paint();play();
- }
  const toggle=$(".premium-menu-toggle"),menu=$("#premium-mobile-menu");
  if(toggle&&menu)toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));menu.hidden=open;toggle.querySelector("span").textContent=open?"＋":"－"});
 }
@@ -127,13 +106,8 @@ function home(){
   <section class="premium-intro" data-reveal><div class="premium-intro-label">ONE SHARED<br>INDUSTRY NETWORK</div><p>Every role has its own workspace. Every workspace connects to the same <em>discovery, collaboration and transaction layer.</em></p><div class="premium-intro-index">ONE ACCOUNT<br>CONNECTED VALUE</div></section>
   <section class="premium-ecosystem" id="ecosystem">
    <div class="premium-section-head" data-reveal><div><div class="premium-eyebrow"><span class="eyebrow-rule"></span> BUILT FOR EVERY SIDE OF ENTERTAINMENT</div><h2>One platform.<br><em>Every possibility.</em></h2></div><p>From fan communities to artist management, creator workspaces, brand campaigns, event operations and commerce.</p></div>
-   <section class="cc-feature-motion" aria-label="Featured workspace motion banner">
-   <div class="cc-motion-copy"><span class="cc-motion-kicker" id="cc-motion-kicker">01 / DISCOVER</span><h3 id="cc-motion-title">Find your next<br><em>connection.</em></h3><p id="cc-motion-desc">A better way to find the right people across entertainment.</p><a id="cc-motion-link" href="/global-discovery.html">EXPLORE DISCOVER <b>↗</b></a></div>
-   <div class="cc-motion-visual" aria-hidden="true"><div class="cc-motion-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cc-motion-orbit"><span>CONNECT</span><b id="cc-motion-mark">D.</b><small>DISCOVER / CONNECT / GROW</small></div><div class="cc-motion-data"><span>NETWORK SIGNAL</span><b id="cc-motion-stat">01 — 08</b><i></i><small>ONE CONNECTED ECOSYSTEM</small></div></div>
-   <div class="cc-motion-controls"><button type="button" id="cc-motion-prev" aria-label="Previous feature">←</button><span id="cc-motion-count">01 / 08</span><button type="button" id="cc-motion-next" aria-label="Next feature">→</button></div>
-  </section>
-  <div class="premium-ecosystem-grid">${visualCards.map((x,i)=>`<a class="premium-ecosystem-card" href="${x[2]}" data-reveal style="--reveal-delay:${i*55}ms"><div class="premium-card-top"><span>0${i+1} / 08</span><span class="premium-card-arrow">↗</span></div><div class="premium-card-copy"><small>${x[3]}</small><h3>${x[0]}<span>.</span></h3><p>${x[1]}<br><span class="cc-card-detail">${x[4]}</span></p></div><div class="premium-card-bottom"><span>ROLE WORKSPACE</span><span>EXPLORE ↗</span></div></a>`).join("")}</div>
-   <div class="premium-ecosystem-foot" data-reveal><span>08 CONNECTED EXPERIENCES · SELECT A WORKSPACE TO CONTINUE</span><div class="ecosystem-controls" aria-label="Feature navigation"><button type="button" class="ecosystem-prev" aria-label="Previous features">←</button><button type="button" class="ecosystem-next" aria-label="Next features">→</button></div></div>
+   <div class="premium-ecosystem-grid">${visualCards.map((x,i)=>`<a class="premium-ecosystem-card" href="${x[2]}" data-reveal style="--reveal-delay:${i*55}ms"><div class="premium-card-top"><span>0${i+1} / 08</span><span class="premium-card-arrow">↗</span></div><div class="premium-card-copy"><small>${x[3]}</small><h3>${x[0]}<span>.</span></h3><p>${x[1]}<br><span class="cc-card-detail">${x[4]}</span></p></div><div class="premium-card-bottom"><span>ROLE WORKSPACE</span><span>EXPLORE ↗</span></div></a>`).join("")}</div>
+   <div class="premium-ecosystem-foot" data-reveal><span>08 CONNECTED EXPERIENCES</span><span>ONE SHARED NETWORK HUB</span></div>
   </section>
   <section class="network-flow" aria-label="CONNECTCS network value cycle">
    <article class="network-flow-step"><span>01 / JOIN</span><b>Users Join</b><small>Fan · Artist · Creator · Brand · Business</small></article>
