@@ -4,5 +4,5 @@
 window.CONNECTCS_CONFIG = {
   SUPABASE_URL: "YOUR_SUPABASE_PROJECT_URL",
   SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
-  SITE_URL: "https://connectcs.day"
+  SITE_URL: "https://connects.day"
 };

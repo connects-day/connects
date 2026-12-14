@@ -1,22 +1,22 @@
-คู่มือ Deploy CONNECTCS (GitHub → Cloudflare Pages)
+คู่มือเผยแพร่ CONNECTCS บน GitHub Pages + Cloudflare DNS
 
-1) แตก ZIP และนำโฟลเดอร์ทั้งหมดเข้า GitHub repository
-2) แก้ public/config.js ใส่ Supabase Project URL และ publishable/anon key เท่านั้น
-3) ถ้าเป็น Supabase project ใหม่ ให้รันไฟล์ supabase/migrations/0001_connectcs_global_core.sql ใน SQL Editor เพียงครั้งเดียว
-4) ตั้งค่า Supabase Authentication → URL Configuration:
-   Site URL: https://connectcs.day
-   เพิ่ม https://connectcs.day/** และ URL preview ของ Cloudflare ใน Redirect URLs
-5) Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git
-6) เลือก GitHub repository แล้วตั้งค่า:
-   Framework preset: None
-   Build command: เว้นว่าง
-   Build output directory: public
-   Root directory: /
-7) Deploy แล้วไปที่ Custom domains เพิ่ม connectcs.day ตามขั้นตอน DNS ที่ Cloudflare แสดง
-8) ทดสอบสมัครสมาชิก, ยืนยันอีเมล, login, dashboard และสร้าง listing draft
+1) แตก ZIP และนำไฟล์/โฟลเดอร์ทั้งหมดใน connectcs_work เข้า Repository โดยรักษาโฟลเดอร์ public และ .github ไว้
+2) GitHub → Repository → Settings → Pages
+3) ตั้ง Build and deployment → Source เป็น GitHub Actions
+4) ตรวจสอบว่า branch ที่ใช้งานคือ main แล้ว Commit/Push ไฟล์ทั้งหมด
+5) เปิดแท็บ Actions รอ Workflow ชื่อ Deploy CONNECTCS to GitHub Pages ทำงานจนสำเร็จ
+6) Workflow จะเผยแพร่ไฟล์จาก public/ และมีไฟล์ public/CNAME ระบุ connects.day
+7) Cloudflare DNS ต้องชี้ไป GitHub Pages ตาม DNS records ทางการ และตั้งเป็น DNS only ระหว่างตรวจสอบโดเมน/ออก HTTPS
+8) กลับไป Settings → Pages ตรวจสอบ Custom domain เป็น connects.day และเปิด Enforce HTTPS เมื่อพร้อม
 
-การอัปเดตเว็บ: แก้โค้ด → commit/push ไป branch ที่เชื่อมกับ Cloudflare → Cloudflare deploy อัตโนมัติ
+ตั้งค่า Supabase เพื่อเปิดใช้งานบัญชีและข้อมูลจริง:
+1) สำหรับ Supabase project ใหม่เท่านั้น ให้รัน supabase/migrations/0001_connectcs_global_core.sql ใน SQL Editor หนึ่งครั้ง
+2) ใส่ Project URL และ publishable/anon key ใน public/config.js
+3) ห้ามใส่ service_role key, database password หรือ secret key ใน frontend
+4) ตั้ง Authentication → URL Configuration → Site URL เป็น https://connects.day
+5) เพิ่ม https://connects.day/** ใน Redirect URLs
+6) ทดสอบสมัครสมาชิก ยืนยันอีเมล เข้าสู่ระบบ สร้าง listing draft และตรวจสอบหน้า Discover
 
-ข้อห้าม: ห้ามใส่ Supabase service_role key, database password หรือ secret key ใด ๆ ใน public/config.js หรือ GitHub
+การอัปเดตเว็บไซต์: แก้ไฟล์ → commit/push ไป branch main → GitHub Actions deploy อัตโนมัติ
 
-ขอบเขตที่ยังต้องพัฒนาก่อนเปิดเชิงพาณิชย์: ระบบชำระเงิน, media upload, moderation/admin permission, API integrations, analytics, localization และการตรวจทาน Privacy/Terms ตามประเทศเป้าหมาย
+หมายเหตุ: ระบบชำระเงิน, media upload, moderation, analytics, social API integrations และการตรวจทาน Privacy/Terms ยังไม่ถือว่าพร้อมใช้งานในแพ็กเกจนี้

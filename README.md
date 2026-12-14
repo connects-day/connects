@@ -1,74 +1,93 @@
 # CONNECTCS — Global Connection Platform
 
-Static-first global platform frontend deployed from GitHub to Cloudflare Pages, with Supabase providing authentication and data services.
+Premium white editorial frontend for **https://connects.day**, with Supabase as the optional authentication and data layer.
 
-**Production domain:** https://connectcs.day  
-**Frontend:** HTML, CSS, Vanilla JavaScript (no build step)  
-**Hosting:** Cloudflare Pages  
-**Backend:** Supabase (Auth + Postgres + Row Level Security)
+- **Frontend:** HTML, CSS and Vanilla JavaScript (no build step)
+- **Hosting:** GitHub Pages (GitHub Actions workflow included)
+- **DNS:** Cloudflare
+- **Backend:** Supabase Auth + Postgres + Row Level Security
 
 ## Repository layout
 
 ```text
-public/                  Cloudflare Pages output directory
-  index.html              App entry point
-  app.js                  Frontend routes and Supabase client logic
-  styles.css              Responsive UI system
-  config.js               Public Supabase URL + publishable/anon key
-  _redirects              Client-side route fallback
-  _headers                Baseline security headers
+public/
+  index.html
+  app.js
+  styles.css
+  config.js
+  CNAME
+  .nojekyll
+  404.html                 # optional fallback
+  fan/index.html           # clean route entry points for GitHub Pages
+  creator/index.html
+  business/index.html
+  events/index.html
+  market/index.html
+  discover/index.html
+  login/index.html
+  dashboard/index.html
+  dashboard/listings/index.html
+  about/index.html
+  privacy/index.html
+  terms/index.html
+  _redirects               # Cloudflare Pages fallback
+  _headers                 # Cloudflare Pages security headers
   robots.txt
   sitemap.xml
-  favicon.svg
-supabase/migrations/      Database schema and RLS policies
+supabase/migrations/
+  0001_connectcs_global_core.sql
+.github/workflows/pages.yml
 ```
 
-## 1. Configure Supabase
+## 1. Publish with GitHub Pages
 
-1. Open the Supabase project you intend to use.
-2. In **SQL Editor**, run `supabase/migrations/0001_connectcs_global_core.sql` once on a fresh project.
+1. Upload the contents of this project to the root of the GitHub repository (keep the `public/` folder and `.github/` folder).
+2. In GitHub, open **Settings → Pages**.
+3. Set **Build and deployment → Source** to **GitHub Actions**.
+4. Confirm the repository's production branch is `main`, then commit/push the files.
+5. Open the **Actions** tab and wait for **Deploy CONNECTCS to GitHub Pages** to finish successfully.
+6. The workflow publishes the `public/` directory and includes `connects.day` as the custom domain.
+
+Cloudflare DNS should point to GitHub Pages using the official GitHub Pages DNS records. Keep the records set to **DNS only** while GitHub verifies the domain and provisions HTTPS. Do not remove the existing domain-verification TXT record unless GitHub explicitly instructs you to.
+
+## 2. Configure Supabase (required for live accounts and database listings)
+
+The visual site and navigation work without Supabase. Account creation, login, live published listings and workspace data require a real Supabase project.
+
+1. Open the Supabase project intended for CONNECTCS.
+2. For a **new, empty project only**, run `supabase/migrations/0001_connectcs_global_core.sql` once in SQL Editor. Do not rerun it on a database where these objects already exist.
 3. In **Project Settings → API**, copy the Project URL and the publishable key (or legacy anon key).
-4. Edit `public/config.js` and replace the two `YOUR_...` placeholders.
-5. Never place a `service_role` key, database password, Stripe secret, or other private credential in `public/` or any browser code.
-6. In **Authentication → URL Configuration**, set the Site URL to `https://connectcs.day` and add the production domain plus your Cloudflare preview domain(s) to Redirect URLs.
-7. Configure email templates and SMTP before inviting a global audience; default email delivery may be rate-limited.
+4. Put those two public values in `public/config.js`:
+   - `SUPABASE_URL`
+   - `SUPABASE_ANON_KEY`
+5. Set Supabase **Authentication → URL Configuration → Site URL** to `https://connects.day`.
+6. Add `https://connects.day/**` and any approved preview URLs to Redirect URLs.
+7. Configure email delivery and templates before opening registration publicly.
 
-The SQL migration includes the core profiles, organizations, follows, marketplace listings, subscriptions, transactions, events, audit log tables, signup profile trigger, indexes and RLS policies. It is intended for a **new Supabase project**. Do not run it again on a database where the same objects already exist.
+Only the Supabase publishable/anon key belongs in browser configuration. Never expose a `service_role` key, database password, payment secret or private API key in GitHub or frontend code.
 
-## 2. Connect GitHub to Cloudflare Pages
+## 3. Deploy through Cloudflare Pages instead (optional)
 
-1. Push this repository to a GitHub repository.
-2. Open Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select the GitHub repository and authorize Cloudflare.
-4. Set build configuration:
-   - Framework preset: **None**
-   - Production branch: `main` (or your chosen production branch)
-   - Build command: leave blank
-   - Build output directory: `public`
-   - Root directory: `/` (repository root)
-5. Save and deploy. Every push to the production branch will trigger a deployment; other branches can create preview deployments.
-6. In the Pages project → **Custom domains**, add `connectcs.day` and follow Cloudflare's DNS instructions. Also add `www.connectcs.day` if you want the www hostname, then configure its redirect/canonical preference.
+If the project is connected to Cloudflare Pages rather than GitHub Pages, use:
+- Framework preset: **None**
+- Build command: leave blank
+- Build output directory: `public`
+- Root directory: `/`
 
-No Node build, package installation, or separate Worker is required for this static frontend. Supabase remains the backend.
+The `public/_redirects` and `public/_headers` files are included for Cloudflare Pages. Do not run two production deployments against the same domain at the same time.
 
-## 3. Test after deployment
+## 4. What is implemented
 
-- Open `/`, `/discover/`, `/login/`, `/dashboard/` and `/privacy/` directly (not only through homepage navigation).
-- Sign up with a real test email and confirm the email link returns to `connectcs.day`.
-- Log in, open the workspace, create a listing draft, and confirm it appears only in the owner's workspace.
-- Confirm draft listings do not appear in public Discover until an authorized reviewer changes the status to `published`.
-- Test mobile widths and at least one desktop browser.
+- Premium responsive marketing homepage and ecosystem navigation
+- Detail pages for Fan, Creator, Business, Events and Market
+- About page and legal information pages
+- Search of published marketplace listings from Supabase
+- Listing detail modal for published listings
+- Supabase email/password signup and login UI
+- Authenticated user workspace and draft listing creation
+- GitHub Pages workflow and clean route entry points
 
-## Current product scope and launch gates
+## 5. Launch gates / features not represented as complete
 
-Implemented in this package: responsive marketing/product surfaces, route handling, Supabase email/password signup and login, profile bootstrap through the database trigger, public published-listing discovery, authenticated workspace, listing draft creation, and basic legal-information pages.
+Payment checkout, subscription billing, media uploads, moderation console, privileged admin operations, social platform API integrations, messaging, analytics pipelines, international tax handling and full localization are not implemented in this package. Privacy and Terms are draft policy text and require legal review before commercial launch. Supabase credentials and database setup are required before live account and data features can work.
 
-Not represented as complete: payment checkout, subscription billing, media uploads/storage UI, moderation console/workflow, social platform API integrations, messaging, analytics pipelines, international tax handling, localization, or production-grade admin authorization. Those require additional backend functions, provider credentials, policy decisions and testing. The legal pages are drafts and must be reviewed for the operating entity and target jurisdictions before public launch.
-
-## Security notes
-
-- Supabase publishable/anon keys are designed for browser use; database access must remain constrained by RLS.
-- Never disable RLS to make the UI work.
-- Do not expose a service-role key in GitHub, Cloudflare Pages assets, browser code, screenshots or chat.
-- Add server-side/Edge Function endpoints for privileged actions and payments.
-- Review profile visibility, user-generated content moderation, rate limiting, abuse reporting, backups and incident response before opening registration publicly.

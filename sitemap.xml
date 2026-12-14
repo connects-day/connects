@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://connectcs.day/</loc></url>
-  <url><loc>https://connectcs.day/discover/</loc></url>
-  <url><loc>https://connectcs.day/business/</loc></url>
-  <url><loc>https://connectcs.day/creator/</loc></url>
-  <url><loc>https://connectcs.day/events/</loc></url>
-  <url><loc>https://connectcs.day/market/</loc></url>
-  <url><loc>https://connectcs.day/fan/</loc></url>
+  <url><loc>https://connects.day/</loc></url>
+  <url><loc>https://connects.day/discover/</loc></url>
+  <url><loc>https://connects.day/fan/</loc></url>
+  <url><loc>https://connects.day/creator/</loc></url>
+  <url><loc>https://connects.day/business/</loc></url>
+  <url><loc>https://connects.day/events/</loc></url>
+  <url><loc>https://connects.day/market/</loc></url>
+  <url><loc>https://connects.day/about/</loc></url>
+  <url><loc>https://connects.day/privacy/</loc></url>
+  <url><loc>https://connects.day/terms/</loc></url>
 </urlset>
