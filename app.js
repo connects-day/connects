@@ -35,6 +35,17 @@ function footer(){
 function shell(body){
  $("#app").innerHTML=nav()+body+footer();
  initMotion();
+ const featureTrack=$(".premium-ecosystem-grid");
+ if(featureTrack){
+  const cards=[...featureTrack.querySelectorAll(".premium-ecosystem-card")];
+  const step=()=>{const card=cards[0];return card?card.getBoundingClientRect().width+14:300};
+  const next=()=>{if(featureTrack.scrollLeft+featureTrack.clientWidth>=featureTrack.scrollWidth-8)featureTrack.scrollTo({left:0,behavior:"smooth"});else featureTrack.scrollBy({left:step(),behavior:"smooth"})};
+  const prev=()=>{if(featureTrack.scrollLeft<=8)featureTrack.scrollTo({left:featureTrack.scrollWidth,behavior:"smooth"});else featureTrack.scrollBy({left:-step(),behavior:"smooth"})};
+  $(".ecosystem-next")?.addEventListener("click",next);$(".ecosystem-prev")?.addEventListener("click",prev);
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer=null;const start=()=>{if(!reduce&&!timer)timer=setInterval(next,4800)};const stop=()=>{if(timer){clearInterval(timer);timer=null}};
+  featureTrack.addEventListener("mouseenter",stop);featureTrack.addEventListener("mouseleave",start);featureTrack.addEventListener("focusin",stop);featureTrack.addEventListener("focusout",start);document.addEventListener("visibilitychange",()=>document.hidden?stop():start);start();
+ }
  const toggle=$(".premium-menu-toggle"),menu=$("#premium-mobile-menu");
  if(toggle&&menu)toggle.addEventListener("click",()=>{const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-expanded",String(!open));menu.hidden=open;toggle.querySelector("span").textContent=open?"＋":"－"});
 }
@@ -107,7 +118,7 @@ function home(){
   <section class="premium-ecosystem" id="ecosystem">
    <div class="premium-section-head" data-reveal><div><div class="premium-eyebrow"><span class="eyebrow-rule"></span> BUILT FOR EVERY SIDE OF ENTERTAINMENT</div><h2>One platform.<br><em>Every possibility.</em></h2></div><p>From fan communities to artist management, creator workspaces, brand campaigns, event operations and commerce.</p></div>
    <div class="premium-ecosystem-grid">${visualCards.map((x,i)=>`<a class="premium-ecosystem-card" href="${x[2]}" data-reveal style="--reveal-delay:${i*55}ms"><div class="premium-card-top"><span>0${i+1} / 08</span><span class="premium-card-arrow">↗</span></div><div class="premium-card-copy"><small>${x[3]}</small><h3>${x[0]}<span>.</span></h3><p>${x[1]}<br><span class="cc-card-detail">${x[4]}</span></p></div><div class="premium-card-bottom"><span>ROLE WORKSPACE</span><span>EXPLORE ↗</span></div></a>`).join("")}</div>
-   <div class="premium-ecosystem-foot" data-reveal><span>08 CONNECTED EXPERIENCES</span><span>ONE SHARED NETWORK HUB</span></div>
+   <div class="premium-ecosystem-foot" data-reveal><span>08 CONNECTED EXPERIENCES · SELECT A WORKSPACE TO CONTINUE</span><div class="ecosystem-controls" aria-label="Feature navigation"><button type="button" class="ecosystem-prev" aria-label="Previous features">←</button><button type="button" class="ecosystem-next" aria-label="Next features">→</button></div></div>
   </section>
   <section class="network-flow" aria-label="CONNECTCS network value cycle">
    <article class="network-flow-step"><span>01 / JOIN</span><b>Users Join</b><small>Fan · Artist · Creator · Brand · Business</small></article>

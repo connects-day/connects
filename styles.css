@@ -966,3 +966,44 @@ hr,.premium-module-meta,.premium-module-bottomline,.workspace-stats,
 .premium-footer,.premium-module-statement,.premium-module-points,
 .premium-module-steps{border-color:#252b30!important}
 *:focus-visible{outline:1px solid #aeefff!important;outline-offset:3px}
+
+
+/* CONNECTCS PREMIUM BLACK SYSTEM — global, all routes */
+:root{color-scheme:dark;--cc-bg:#050607;--cc-panel:#0b0d0f;--cc-panel-2:#101316;--cc-line:#252b30;--cc-text:#f5f7f8;--cc-muted:#9ba5ab;--cc-ice:#aeefff;--cc-gold:#c8a96b}
+html,body{background:#050607!important;color:#f5f7f8!important}
+body{color-scheme:dark}
+#app,.premium-site,.site-shell,.network-page,.premium-module,.static-content,.workspace-page{background:#050607!important;color:#f5f7f8!important}
+.premium-nav,.static-nav,.site-header{background:rgba(5,6,7,.94)!important;border-color:#202529!important;color:#f5f7f8!important;backdrop-filter:blur(20px)}
+.premium-wordmark,.premium-links a,.premium-login,.static-nav a,.main-nav a,.login-link,.wordmark{color:#f5f7f8!important}
+.premium-nav .premium-cta-dark,.premium-cta-dark,.static-btn,.button,.button-dark,.network-submit,.premium-cta-light{background:#f5f7f8!important;color:#050607!important;border:1px solid #f5f7f8!important;box-shadow:none!important}
+.premium-cta-dark:hover,.premium-cta-light:hover,.static-btn:hover,.button:hover,.button-dark:hover,.network-submit:hover{background:#aeefff!important;color:#050607!important;border-color:#aeefff!important}
+.premium-hero,.premium-module-hero,.static-hero{background:#050607!important;color:#f5f7f8!important}
+.premium-hero:before,.premium-hero:after,.static-hero:before,.static-hero:after{opacity:0!important;display:none!important}
+.premium-hero h1,.premium-module-copy h1,.static-hero-inner h1,.premium-section-head h2,.premium-manifesto h2,.premium-closing h2,.premium-module-cta h2,.premium-module-statement h2,.premium-module-points h2{color:#f5f7f8!important}
+.premium-hero h1 em,.premium-module-copy h1 em,.premium-section-head h2 em,.premium-manifesto h2 em,.premium-closing h2 em,.premium-module-cta h2 em,.static-hero-inner h1 em{color:#aeefff!important}
+.premium-lede,.premium-module-lede,.static-hero-inner>p,.static-hero-inner .hero-lede,.premium-section-head>p,.premium-manifesto-copy>p,.premium-closing>p,.premium-module-statement>p{color:#a5afb5!important}
+.premium-eyebrow,.premium-card-copy small,.premium-footer-links b{color:#aeefff!important}
+.eyebrow-rule{background:#aeefff!important}
+.premium-intro,.premium-ecosystem,.premium-manifesto,.premium-closing,.premium-module-statement,.premium-module-steps,.premium-module-points,.premium-module-cta,.network-layout,.network-panel,.network-side-card,.network-flow-step{background:#050607!important;color:#f5f7f8!important}
+.premium-intro{border-color:#252b30!important}.premium-intro p,.premium-intro-label,.premium-intro-index{color:#d6dce0!important}.premium-intro p em{color:#aeefff!important}
+.premium-ecosystem-grid{border-color:#252b30!important}
+.premium-ecosystem-card,.premium-step,.premium-step-grid .premium-step,.static-card,.network-panel,.network-side-card,.network-post,.workspace-card,.workspace-tool,.premium-module-art{background:#0b0d0f!important;color:#f5f7f8!important;border-color:#252b30!important;box-shadow:none!important}
+.premium-ecosystem-card:before,.premium-manifesto:after,.premium-manifesto-mark:before,.premium-hero-art:before,.cc-stage-orbit,.orbit,.art-disc,.module-art-ring{display:none!important;content:none!important;opacity:0!important}
+.premium-ecosystem-card:hover{background:#101316!important;border-color:#aeefff!important;box-shadow:0 18px 45px #000!important}
+.premium-card-copy h3,.premium-card-copy p,.premium-card-bottom,.premium-card-bottom span:last-child,.premium-card-top>span:first-child{color:#e9eef0!important}
+.premium-card-copy p,.premium-card-copy p .cc-card-detail{color:#a5afb5!important}.premium-card-bottom{border-color:#252b30!important}
+.premium-manifesto{border-block:1px solid #252b30!important}.premium-manifesto-mark{color:#11171a!important}.manifesto-side-note{color:#a5afb5!important}
+.premium-module-art{background:#0b0d0f!important;border:1px solid #252b30!important}.premium-module-art .module-art-number,.premium-module-art .module-art-word{color:#f5f7f8!important}.premium-module-art .module-art-caption{color:#aeefff!important}
+.premium-footer{background:#080a0b!important;color:#f5f7f8!important;border-top:1px solid #252b30!important}.premium-footer-main>div:first-child p,.premium-footer-links a,.premium-footer-bottom{color:#9ba5ab!important}
+.premium-text-link,.light-link,.text-cta{color:#e5eaed!important}.premium-text-link span{color:#aeefff!important}
+.network-flow-step,.premium-point,.premium-step{border-color:#252b30!important}.premium-step p,.network-muted,.network-side-card p,.network-flow-step small,.premium-point{color:#a5afb5!important}
+input,select,textarea,.static-field input,.static-field select,.static-field textarea,.network-form input,.network-form textarea{background:#0b0d0f!important;color:#f5f7f8!important;border:1px solid #343d43!important}
+input::placeholder,textarea::placeholder{color:#77838a!important}label,.static-field label{color:#c4cdd1!important}
+.premium-mobile-menu{background:#080a0b!important;border-color:#252b30!important}.premium-mobile-menu a{color:#f5f7f8!important;border-color:#252b30!important}
+.static-pill,.network-chip.active{background:#aeefff!important;color:#050607!important}
+/* Feature landing panels: horizontal, snap-scrolling and auto-advancing */
+.premium-ecosystem-grid{display:flex!important;gap:14px!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;border:0!important;padding:2px 2px 18px!important;scrollbar-width:thin;scrollbar-color:#aeefff #171b1e}
+.premium-ecosystem-card{flex:0 0 calc((100% - 28px)/3)!important;min-width:260px!important;min-height:340px!important;scroll-snap-align:start!important;border:1px solid #252b30!important;border-radius:2px!important}
+.premium-ecosystem-foot{align-items:center;color:#8d999f!important}.ecosystem-controls{display:flex;gap:8px}.ecosystem-controls button{width:38px;height:38px;border:1px solid #39434a;background:#0b0d0f;color:#aeefff;font-size:18px;cursor:pointer}.ecosystem-controls button:hover{background:#aeefff;color:#050607}
+@media(max-width:760px){.premium-ecosystem-card{flex-basis:86%!important;min-width:0!important}.premium-ecosystem{padding:72px 20px!important}.premium-module-art{min-height:260px!important}.premium-nav{background:#050607!important}}
+@media(prefers-reduced-motion:reduce){.premium-ecosystem-grid{scroll-behavior:auto!important}.premium-ecosystem-card{transition:none!important}}
