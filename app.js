@@ -80,26 +80,19 @@ function home(){
  ];
  shell(`<main class="premium-site">
   <section class="premium-hero">
-   <div class="premium-hero-art cc-hero-product cc-record-stage" aria-label="Interactive CONNECTCS product experience">
-    <div class="cc-stage-grid"></div><div class="cc-stage-orbit cc-stage-orbit-a"></div><div class="cc-stage-orbit cc-stage-orbit-b"></div>
-    <div class="cc-stage-label cc-stage-label-top"><i></i> CONNECTCS <span>GLOBAL ENTERTAINMENT NETWORK</span></div>
-    <div class="cc-product-screen" id="cc-product-screen">
-     <div class="cc-screen-top"><span class="cc-screen-brand">CONNECT<span>CS</span><sup>®</sup></span><span class="cc-screen-context">YOUR NETWORK / <b id="cc-screen-category">GLOBAL DISCOVERY</b></span><span class="cc-screen-live"><i></i> LIVE PREVIEW</span></div>
-     <div class="cc-screen-content">
-      <div class="cc-screen-copy"><small id="cc-screen-index">01 / DISCOVER</small><h3 id="cc-screen-title">Find your<br><em>next connection.</em></h3></div>
-      <div class="cc-screen-ui" id="cc-screen-ui"><div class="cc-mini-head"><b>DISCOVER / PEOPLE</b><span>⌕ &nbsp; Filter</span></div><div class="cc-mini-search">⌕ &nbsp; Search people, creators, brands...</div><div class="cc-mini-filters"><i>All</i><i>Artists</i><i>Creators</i><i>Brands</i></div><div class="cc-mini-list"><div><b class="cc-mini-avatar blue">M</b><span><strong>Mira S.</strong><small>Artist · Pop / R&amp;B</small></span><em>VIEW ↗</em></div><div><b class="cc-mini-avatar pink">J</b><span><strong>Jin Studio</strong><small>Creator · Lifestyle</small></span><em>VIEW ↗</em></div><div><b class="cc-mini-avatar dark">K</b><span><strong>Kindred Co.</strong><small>Brand · Beauty</small></span><em>VIEW ↗</em></div></div></div>
-     </div>
-     <div class="cc-screen-bottom"><span>ONE ACCOUNT · EVERY ROLE CONNECTED</span><span id="cc-screen-foot">DISCOVER / CONNECT / GROW</span></div>
+   <div class="cc-mobile-showcase" aria-label="CONNECTCS mobile feature previews">
+    <div class="cc-showcase-kicker"><span></span> CONNECTCS / ONE CONNECTED NETWORK</div>
+    <div class="cc-phone-stage" id="cc-phone-stage" aria-live="off">
+     <article class="cc-phone-card side-left" aria-hidden="true"></article>
+     <article class="cc-phone-card active" aria-label="Feature preview"></article>
+     <article class="cc-phone-card side-right" aria-hidden="true"></article>
     </div>
-    <div class="cc-demo-cursor" aria-hidden="true"><i></i></div>
-    <div class="cc-module-dock-wrap"><div class="cc-dock-heading"><span>EXPLORE WORKSPACES</span><span>01 — 06</span></div><div class="cc-module-dock" role="tablist" aria-label="CONNECTCS workspaces">
-     <button class="cc-module-spine active" type="button" data-module="discover" role="tab" aria-selected="true"><i>01</i><b>DISCOVER</b><small>PEOPLE</small></button>
-     <button class="cc-module-spine" type="button" data-module="creator" role="tab" aria-selected="false"><i>02</i><b>CREATOR</b><small>STUDIO</small></button>
-     <button class="cc-module-spine" type="button" data-module="brand" role="tab" aria-selected="false"><i>03</i><b>BRAND</b><small>CAMPAIGNS</small></button>
-     <button class="cc-module-spine" type="button" data-module="fan" role="tab" aria-selected="false"><i>04</i><b>FAN</b><small>COMMUNITY</small></button>
-     <button class="cc-module-spine" type="button" data-module="events" role="tab" aria-selected="false"><i>05</i><b>EVENTS</b><small>EXPERIENCES</small></button>
-     <button class="cc-module-spine" type="button" data-module="market" role="tab" aria-selected="false"><i>06</i><b>MARKET</b><small>COMMERCE</small></button>
-    </div></div>
+    <div class="cc-showcase-controls">
+     <button class="cc-showcase-arrow" type="button" id="cc-showcase-prev" aria-label="Previous feature">←</button>
+     <div class="cc-showcase-progress"><span id="cc-showcase-count">01 / 08</span><div class="cc-showcase-track"><i id="cc-showcase-progress-fill"></i></div><span id="cc-showcase-name">DISCOVER</span></div>
+     <button class="cc-showcase-arrow" type="button" id="cc-showcase-next" aria-label="Next feature">→</button>
+    </div>
+    <p class="cc-showcase-hint">AUTO PREVIEW · DRAG OR USE ARROWS</p>
    </div>
    <div class="premium-scroll-cue"><span>SCROLL TO EXPLORE</span><b>↓</b></div>
   </section>
@@ -120,24 +113,40 @@ function home(){
   <section class="premium-closing" data-reveal><div class="premium-eyebrow"><span class="eyebrow-rule"></span> YOUR INDUSTRY. ONE NETWORK.</div><h2>Make your next<br><em>move together.</em></h2><p>Create your space. Publish your work. Meet the people who move it forward.</p><div class="premium-actions centered"><a class="premium-cta premium-cta-dark" href="/account-access.html">Join CONNECTCS <span>↗</span></a><a class="premium-text-link" href="/network-workspace.html">Explore Network Hub <span>↗</span></a></div></section>
  </main>`);
 
- const moduleData={
- discover:["01","GLOBAL DISCOVERY","Find your<br><em>next connection.</em>","Discover artists, creators, brands and opportunities across one connected network.","/global-discovery.html","Explore Discover","DISCOVER / PEOPLE","Search people, creators, brands...",["All","Artists","Creators","Brands"],[["M","Mira S.","Artist · Pop / R&B"],["J","Jin Studio","Creator · Lifestyle"],["K","Kindred Co.","Brand · Beauty"]]],
- creator:["02","CREATOR STUDIO","Make your work<br><em>work harder.</em>","Build your creative identity, showcase your portfolio and connect with meaningful opportunities.","/creator-studio.html","Explore Creator","CREATOR STUDIO / MY WORK","Search projects and portfolio...",["Portfolio","Music","Video","Design"],[["A","Ari N.","Portfolio · 12 projects"],["L","Luna V.","Music · 8 releases"],["S","Studio K.","Visual · 24 works"]]],
- brand:["03","BRAND WORKSPACE","Build campaigns<br><em>with purpose.</em>","Bring briefs, creator discovery and campaign activity into one connected workspace.","/business-hub.html?role=brand","Explore Brand","BRAND / CAMPAIGN OVERVIEW","Search campaigns and creators...",["Campaigns","Creators","Briefs","Reports"],[["01","Summer Glow","Creator campaign"],["02","New Voices","Artist partnership"],["03","Culture Lab","Brand activation"]]],
- fan:["04","FAN COMMUNITY","Be closer to<br><em>what you love.</em>","Follow artists, join communities and take part in experiences that bring fans and culture closer.","/fan-economy.html","Explore Fan","FAN COMMUNITY / MEMBERS","Find artists and communities...",["Following","Communities","Membership","Updates"],[["M","Mira's Circle","2.4k members"],["L","Luna Updates","New release"],["★","Fan Club","Membership open"]]],
- events:["05","LIVE EXPERIENCES","Turn moments<br><em>into memories.</em>","Discover live experiences and connect organizers, artists, partners and audiences.","/live-experiences.html","Explore Events","LIVE EXPERIENCES / CALENDAR","Search events and experiences...",["All events","Music","Meetups","Online"],[["LIVE","City Sessions","22 DEC · BANGKOK"],["ART","Creative Meet","04 JAN · ONLINE"],["POP","Pop Culture Fest","18 JAN · BANGKOK"]]],
- market:["06","CULTURE MARKET","Move culture<br><em>into commerce.</em>","Connect products, services and creative intellectual property with people and communities.","/commerce-ip-market.html","Explore Market","CULTURE MARKET / COLLECTIONS","Search products and IP...",["Products","Services","Merch","Licensing"],[["01","Studio Goods","Merchandise"],["02","Creator Pack","Digital product"],["03","Culture IP","Licensing"]]]
- };
- const stage=document.querySelector(".cc-record-stage");
- if(stage)stage.querySelectorAll(".cc-module-spine").forEach(btn=>btn.addEventListener("click",()=>{const d=moduleData[btn.dataset.module];if(!d)return;stage.querySelectorAll(".cc-module-spine").forEach(b=>{b.classList.toggle("active",b===btn);b.setAttribute("aria-selected",String(b===btn))});const screen=stage.querySelector(".cc-product-screen");screen?.classList.add("is-changing");stage.classList.add("is-pulling");setTimeout(()=>{const ids=["cc-screen-index","cc-screen-category","cc-screen-title"];const vals=[`${d[0]} / ${d[1]}`,d[1],d[2]];ids.forEach((id,i)=>{const el=stage.querySelector("#"+id);if(el)el.innerHTML=vals[i]});stage.querySelector("#cc-screen-foot").textContent=d[6];const ui=stage.querySelector("#cc-screen-ui");ui.querySelector(".cc-mini-head b").textContent=d[6];ui.querySelector(".cc-mini-search").textContent="⌕  "+d[7];ui.querySelector(".cc-mini-filters").innerHTML=d[8].map((x,i)=>`<i class="${i===0?"selected":""}">${x}</i>`).join("");ui.querySelector(".cc-mini-list").innerHTML=d[9].map((r,i)=>`<div><b class="cc-mini-avatar ${["blue","pink","dark"][i]}">${r[0]}</b><span><strong>${r[1]}</strong><small>${r[2]}</small></span><em>OPEN ↗</em></div>`).join("");screen?.classList.remove("is-changing");setTimeout(()=>stage.classList.remove("is-pulling"),700)},260)}));
+ const featureSlides = [
+  {key:"discover",name:"Discover",tag:"GLOBAL DISCOVERY",title:"Find the right people.",sub:"People · Creators · Brands",metric:"Explore the network",rows:[["M","Mira S.","Artist · Pop / R&B"],["J","Jin Studio","Creator · Lifestyle"],["K","Kindred Co.","Brand · Beauty"]],href:"/global-discovery.html"},
+  {key:"fan",name:"Fan",tag:"FAN COMMUNITY",title:"Your people. Your world.",sub:"Communities · Memberships",metric:"Your communities",rows:[["M","Mira's Circle","2.4k members"],["L","Luna Updates","New release"],["★","Fan Club","Membership open"]],href:"/fan-economy.html"},
+  {key:"artist",name:"Artist",tag:"ARTIST PROFILE",title:"Make your work visible.",sub:"Profile · Releases · Audience",metric:"Artist dashboard",rows:[["01","Latest release","New single"],["02","Audience","12.8k followers"],["03","Media kit","Updated profile"]],href:"/fan-economy.html?role=artist"},
+  {key:"creator",name:"Creator",tag:"CREATOR STUDIO",title:"Turn work into opportunity.",sub:"Portfolio · Projects · Briefs",metric:"My creative studio",rows:[["A","Ari N.","Portfolio · 12 projects"],["L","Luna V.","Music · 8 releases"],["S","Studio K.","Visual · 24 works"]],href:"/creator-studio.html"},
+  {key:"brand",name:"Brand",tag:"BRAND PARTNERSHIPS",title:"Build better campaigns.",sub:"Briefs · Creator match",metric:"Campaign overview",rows:[["01","Summer Glow","Creator campaign"],["02","New Voices","Artist partnership"],["03","Culture Lab","Brand activation"]],href:"/business-hub.html?role=brand"},
+  {key:"business",name:"Business",tag:"BUSINESS NETWORK",title:"Work better together.",sub:"Partners · Projects · Growth",metric:"Business workspace",rows:[["01","Partner network","12 new matches"],["02","Active projects","04 in progress"],["03","Team space","06 members"]],href:"/business-hub.html"},
+  {key:"events",name:"Events",tag:"LIVE EXPERIENCES",title:"Bring moments to life.",sub:"Events · Schedule · Booking",metric:"Upcoming experiences",rows:[["LIVE","City Sessions","22 DEC · BANGKOK"],["ART","Creative Meet","04 JAN · ONLINE"],["POP","Culture Fest","18 JAN · BANGKOK"]],href:"/live-experiences.html"},
+  {key:"market",name:"Market",tag:"CULTURE COMMERCE",title:"Move culture into commerce.",sub:"Products · Services · IP",metric:"Explore the market",rows:[["01","Studio Goods","Merchandise"],["02","Creator Pack","Digital product"],["03","Culture IP","Licensing"]],href:"/commerce-ip-market.html"}
+ ];
+ const stage=document.querySelector(".cc-mobile-showcase");
  if(stage){
-  const tabs=[...stage.querySelectorAll(".cc-module-spine")];
-  let activeIndex=0, timer=null;
-  const startAuto=()=>{if(reduce||timer)return;timer=setInterval(()=>{activeIndex=(activeIndex+1)%tabs.length;tabs[activeIndex]?.click()},5200)};
-  tabs.forEach((btn,i)=>btn.addEventListener("click",()=>{activeIndex=i;stage.dataset.activeModule=btn.dataset.module;}));
-  // The showcase keeps demonstrating itself; hover/focus never pauses the product tour.
-  startAuto();
+  const cards=[...stage.querySelectorAll(".cc-phone-card")];
+  const prev=stage.querySelector("#cc-showcase-prev"),next=stage.querySelector("#cc-showcase-next");
+  const count=stage.querySelector("#cc-showcase-count"),name=stage.querySelector("#cc-showcase-name"),fill=stage.querySelector("#cc-showcase-progress-fill");
+  let index=0,timer=null,animating=false,startX=0,startY=0,dragging=false;
+  const makeCard=(d,position)=>`<div class="cc-phone-shell"><div class="cc-phone-notch"></div><div class="cc-phone-status"><span>9:41</span><span>● ● ●</span></div><div class="cc-phone-brand">CONNECT<span>CS</span><b>⌕</b></div><div class="cc-phone-meta">${d.tag}</div><h3>${d.title}</h3><p class="cc-phone-sub">${d.sub}</p><div class="cc-phone-panel"><div class="cc-phone-panel-head"><b>${d.metric}</b><span>VIEW ALL</span></div><div class="cc-phone-search">⌕ &nbsp; Search ${d.name.toLowerCase()}...</div><div class="cc-phone-filter"><i>All</i><i>Featured</i><i>Latest</i></div><div class="cc-phone-list">${d.rows.map((r,i)=>`<div class="cc-phone-row"><b class="cc-phone-avatar a${i}">${r[0]}</b><span><strong>${r[1]}</strong><small>${r[2]}</small></span><em>↗</em></div>`).join("")}</div></div><div class="cc-phone-bottom"><span>HOME</span><span>DISCOVER</span><span>NETWORK</span><span>PROFILE</span></div><a class="cc-phone-cta" href="${d.href}">Explore ${d.name}<span>↗</span></a></div>`;
+  const wrap=(i)=>featureSlides[(i+featureSlides.length)%featureSlides.length];
+  const paint=()=>{
+   const positions=[index-1,index,index+1];
+   cards.forEach((card,i)=>{const d=wrap(positions[i]);card.innerHTML=makeCard(d,i);card.className=`cc-phone-card ${["side-left","active","side-right"][i]}`;card.dataset.feature=d.key;card.setAttribute("aria-hidden",String(i!==1));const link=card.querySelector(".cc-phone-cta");if(link)link.tabIndex=i===1?0:-1;});
+   count.textContent=`${String(index+1).padStart(2,"0")} / 08`;name.textContent=wrap(index).name.toUpperCase();fill.style.width=`${((index+1)/featureSlides.length)*100}%`;
+  };
+  const move=(dir)=>{if(animating)return;animating=true;stage.classList.add("is-moving",dir>0?"move-next":"move-prev");index=(index+dir+featureSlides.length)%featureSlides.length;window.setTimeout(()=>{paint();stage.classList.remove("is-moving","move-next","move-prev");animating=false;},620);resetTimer();};
+  const resetTimer=()=>{if(timer)clearInterval(timer);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>move(1),2000);};
+  prev?.addEventListener("click",()=>move(-1));next?.addEventListener("click",()=>move(1));
+  stage.addEventListener("pointerdown",e=>{startX=e.clientX;startY=e.clientY;dragging=true;stage.setPointerCapture?.(e.pointerId);if(timer)clearInterval(timer);});
+  stage.addEventListener("pointerup",e=>{if(!dragging)return;dragging=false;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);else resetTimer();});
+  stage.addEventListener("pointercancel",()=>{dragging=false;resetTimer();});
+  stage.addEventListener("keydown",e=>{if(e.key==="ArrowRight")move(1);if(e.key==="ArrowLeft")move(-1);});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){if(timer)clearInterval(timer);}else resetTimer();});
+  paint();resetTimer();
  }
+
 }
 function networkHub(){
  const types=[["content","Content post"],["product","Product / service"],["event","Event / schedule"],["booking","Booking availability"],["vote","Poll / vote"],["project","Project idea / brief"],["collaboration","Collaboration request"]];
