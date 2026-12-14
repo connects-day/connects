@@ -115,3 +115,13 @@ Payment checkout, subscription billing, media uploads, privileged role administr
 The member workspace adapts its management language and workflows to Fan, Artist, Creator, Brand, Business and Organizer roles. Members can create, view, complete, archive and delete their own role-related workspace records. Account preferences include country code, language preference and preferred currency; the interface itself is currently English-first, not fully translated. The starter tier supports a limited number of persistent workspace records per month. Migration `0002_role_workspaces_and_entitlements.sql` adds row-level security and server-side quota enforcement. Active non-free subscription records can bypass the starter quota, but a trusted payment webhook and entitlement administration must be implemented before accepting payments. Advanced analytics, team permissions, ticketing, CRM automation, exports and paid-plan checkout are presented as upgrade capabilities, not falsely represented as live services.
 
 The named root HTML files (for example `creator-studio.html`) are the maintainable page entry points. Existing folder `index.html` files are intentionally retained as legacy clean-route entry points so existing links do not break; they are not accidental duplicate source pages.
+
+
+## Global Network Hub update (V3)
+
+- Homepage refreshed around the CONNECTCS music and entertainment ecosystem using the requested cyan / ice-blue / pink / wine / midnight palette on white.
+- Added `public/network-workspace.html` as the shared publishing and discovery hub.
+- Added `supabase/migrations/0003_global_network_hub.sql` for posts, bookings, polls, opt-in matching preferences, reports and server-metered usage events.
+- Apply migrations 0001, 0002 and 0003 in order. Configure `public/config.js` with the Supabase project URL and publishable key.
+- The shared publishing/feed flow requires an authenticated Supabase user. Do not deploy publicly until RLS, moderation, privacy and legal review are complete.
+- Payments, webhooks, full booking/poll interfaces, matching engine and advanced reports are foundations or planned modules, not yet complete production services. See `FEATURE_ACCESS_MODEL.md`.
