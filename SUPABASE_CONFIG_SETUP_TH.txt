@@ -1,0 +1,18 @@
+CONNECTCS — SUPABASE CONFIGURATION
+
+The ZIP cannot contain your real Supabase project credentials because they were not provided.
+Before deployment, edit public/config.js and set:
+
+1) SUPABASE_URL: Supabase Dashboard > Project Settings > API > Project URL
+2) SUPABASE_PUBLISHABLE_KEY: the public Publishable key (sb_publishable_...)
+   OR SUPABASE_ANON_KEY: legacy anon public key.
+
+You only need to fill ONE of the two public key fields. The app accepts either.
+Do not use service_role or any secret key in browser JavaScript or GitHub Pages.
+
+If your current live public/config.js already contains the correct URL and public key,
+keep those real values when copying the update. Do not overwrite them with the placeholders
+from this package. No new API key is required if the existing project credentials are valid.
+
+After deployment, open https://connects.day/login/ and confirm the message
+"Supabase is not configured" no longer appears. Then test sign-up/login.

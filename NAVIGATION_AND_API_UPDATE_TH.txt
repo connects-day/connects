@@ -1,0 +1,22 @@
+CONNECTCS — PUBLIC NAVIGATION & SUPABASE CONFIG UPDATE
+
+WHAT CHANGED
+- Standardized the public navigation on the homepage and all app-routed pages.
+- Public navigation contains exactly: Connects Day, Explore Network, Login, Join CONNECTS.
+- Removed Central Hub from the public navigation. Central Hub remains an authenticated members-only route.
+- Removed Discover / Global Discovery from the public navigation dropdown.
+- Mobile uses the same hamburger menu pattern on the homepage and routed pages.
+- Mobile menu closes after navigation, outside click, or Escape.
+- Preserved the Join CONNECTS arrow on desktop and mobile.
+- Supabase client now accepts either SUPABASE_PUBLISHABLE_KEY or legacy SUPABASE_ANON_KEY.
+
+SUPABASE CONFIGURATION REQUIRED
+The package does not contain the actual Supabase project URL or public key because they were not supplied.
+Edit public/config.js before deployment:
+- SUPABASE_URL: Project URL from Supabase > Project Settings > API
+- Fill either SUPABASE_PUBLISHABLE_KEY or SUPABASE_ANON_KEY.
+Do not put service_role or secret keys in frontend code.
+If the live repository already has real credentials, preserve those values when applying this update.
+
+NO DATABASE MIGRATION REQUIRED for these navigation and frontend configuration changes.
+Existing migrations 0001–0005 remain unchanged.

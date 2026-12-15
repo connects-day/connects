@@ -2,7 +2,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const CFG=window.CONNECTCS_CONFIG||{};
 const $=s=>document.querySelector(s);
-const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&!CFG.SUPABASE_URL.includes("YOUR_"))?createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+const SUPABASE_PUBLIC_KEY=[CFG.SUPABASE_PUBLISHABLE_KEY,CFG.SUPABASE_ANON_KEY].find(k=>typeof k==="string"&&k.trim()&&!k.includes("YOUR_"))||"";
+const sb=(typeof CFG.SUPABASE_URL==="string"&&CFG.SUPABASE_URL.trim()&&!CFG.SUPABASE_URL.includes("YOUR_")&&SUPABASE_PUBLIC_KEY)?createClient(CFG.SUPABASE_URL.trim(),SUPABASE_PUBLIC_KEY.trim()):null;
 const rawPath=(location.pathname.replace(/\/+$/,"" ).replace(/\.html$/,"" )||"/").toLowerCase();
 const path=({"/home":"/","/explorenetwork":"/explore-network","/centralhub":"/central-hub","/network-workspace":"/network-workspace","/fan-economy":"/fan","/creator-studio":"/creator","/business-hub":"/business","/live-experiences":"/events","/commerce-ip-market":"/market","/global-discovery":"/discover","/account-access":"/login","/member-workspace":"/dashboard","/listing-manager":"/dashboard/listings","/platform-control":"/admin","/about-connectcs":"/about","/privacy-center":"/privacy","/terms-of-use":"/terms","/audienceprofile":"/audience-profile","/audienceinsights":"/audience-insights"}[rawPath]||rawPath);
 const modules={
@@ -13,16 +14,20 @@ const modules={
  "/market":["COMMERCE & IP","Let culture move beyond the moment.","A foundation for entertainment commerce connecting products, merchandise and licensed intellectual property.",["Discover products and merchandise","Support creator commerce","Build licensed IP experiences"]]
 };
 function nav(){
- return `<header class="premium-nav">
+ return `<header class="premium-nav" aria-label="CONNECTCS public navigation">
   <a class="premium-wordmark" href="/" aria-label="CONNECTCS home">CONNECT<span>CS</span><sup>®</sup></a>
   <nav class="premium-links" aria-label="Main navigation">
    <a href="/#connects-day">Connects Day</a>
    <a href="/ExploreNetwork/">Explore Network</a>
-   <a href="/CentralHub/">Central Hub</a>
   </nav>
-  <div class="premium-nav-actions"><a class="premium-login" href="/login/">Login</a><a class="premium-cta premium-cta-dark" href="/login/">Join CONNECTS <span>↗</span></a></div>
-  <button class="premium-menu-toggle" id="premium-mobile-toggle" type="button" aria-expanded="false" aria-controls="premium-mobile-menu">Menu <span>☰</span></button>
-  <div class="premium-mobile-menu" id="premium-mobile-menu" hidden><a href="/ExploreNetwork/">Explore Network ↗</a><a href="/CentralHub/">Central Hub ↗</a><a href="/global-discovery.html">Global Discovery</a><a href="/login/">Login / Join CONNECTCS</a></div>
+  <div class="premium-nav-actions"><a class="premium-login" href="/login/">Login</a><a class="premium-cta premium-cta-dark" href="/login/">Join CONNECTS <span class="nav-arrow">↗</span></a></div>
+  <button class="premium-menu-toggle" id="premium-mobile-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="premium-mobile-menu"><span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <nav class="premium-mobile-menu" id="premium-mobile-menu" aria-label="Mobile navigation" hidden>
+   <a href="/#connects-day">Connects Day</a>
+   <a href="/ExploreNetwork/">Explore Network</a>
+   <a href="/login/">Login</a>
+   <a class="mobile-join-link" href="/login/">Join CONNECTS <span class="nav-arrow">↗</span></a>
+  </nav>
  </header>`;
 }
 function footer(){
@@ -35,7 +40,7 @@ function footer(){
 function shell(body){
  $("#app").innerHTML=nav()+body+footer();
  initMotion();
- const mobileToggle=$("#premium-mobile-toggle"),mobileMenu=$("#premium-mobile-menu");if(mobileToggle&&mobileMenu){mobileToggle.onclick=()=>{mobileMenu.hidden=!mobileMenu.hidden;mobileToggle.setAttribute("aria-expanded",String(!mobileMenu.hidden))}}
+ const mobileToggle=$("#premium-mobile-toggle"),mobileMenu=$("#premium-mobile-menu");if(mobileToggle&&mobileMenu){const closeMenu=()=>{mobileMenu.hidden=true;mobileToggle.setAttribute("aria-expanded","false");mobileToggle.setAttribute("aria-label","Open navigation menu")};mobileToggle.onclick=()=>{const opening=mobileMenu.hidden;mobileMenu.hidden=!opening;mobileToggle.setAttribute("aria-expanded",String(opening));mobileToggle.setAttribute("aria-label",opening?"Close navigation menu":"Open navigation menu")};mobileMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeMenu));document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});document.addEventListener("click",e=>{if(!mobileMenu.hidden&&!mobileMenu.contains(e.target)&&!mobileToggle.contains(e.target))closeMenu()})}
  const featureTrack=$(".premium-ecosystem-grid");
  if(featureTrack){featureTrack.classList.add("cc-feature-grid-ready");}
  const motionBanner=$(".cc-feature-motion");

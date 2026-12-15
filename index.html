@@ -136,17 +136,25 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 .connects-day-company strong{color:#ddd;font-weight:600}
 @media(max-width:700px){.connects-day{padding:54px 22px 38px}.connects-day h2 br{display:none}}
 .connects-day-mantra{font-size:clamp(20px,3vw,30px);font-weight:600;letter-spacing:-.03em;margin:34px 0 16px;color:#f5f5f5}
-.home-nav{height:76px;padding:0 clamp(20px,4vw,64px);display:flex;align-items:center;justify-content:space-between;background:#050505;position:relative;z-index:10}
-.home-wordmark{font-size:18px;letter-spacing:.12em;font-weight:600;color:#f5f5f5;text-decoration:none}.home-wordmark span{color:#aeefff}.home-wordmark sup{font-size:8px;margin-left:3px}
-.home-nav nav{display:flex;align-items:center;gap:clamp(16px,3vw,36px)}.home-nav nav a{font-size:11px;font-weight:400;letter-spacing:.06em;color:#ddd;text-decoration:none;transition:color .2s}.home-nav nav a:hover{color:#aeefff}.home-nav nav .home-join{padding:11px 16px;background:#f5f5f5;color:#050505;font-weight:600}.home-nav nav .home-join:hover{background:#aeefff;color:#050505}
-@media(max-width:760px){.home-nav{height:auto;min-height:66px;padding:12px 16px;gap:12px;flex-wrap:wrap}.home-wordmark{font-size:15px}.home-nav nav{gap:clamp(7px,2vw,13px);flex-wrap:wrap;justify-content:flex-end}.home-nav nav a{font-size:clamp(8px,1.7vw,10px);letter-spacing:.03em}.home-nav nav .home-join{padding:8px 9px}}
+.home-nav{height:82px;padding:0 clamp(22px,5vw,84px);display:flex;align-items:center;justify-content:space-between;gap:28px;background:#050505;position:relative;z-index:100;border-bottom:1px solid #222}
+.home-wordmark{font-size:24px;letter-spacing:-1.9px;font-weight:800;color:#f5f5f5;text-decoration:none;white-space:nowrap}.home-wordmark span{color:#aeefff;font-weight:300}.home-wordmark sup{font-size:8px;margin-left:3px}
+.home-nav .home-desktop-links{display:flex;align-items:center;gap:clamp(20px,3vw,44px);margin-left:auto}
+.home-nav nav a{font-family:"Prompt",Arial,sans-serif;font-size:11px;font-weight:300;letter-spacing:.06em;color:#ddd;text-decoration:none;transition:color .2s}.home-nav nav a:hover{color:#aeefff}.home-nav nav .home-join{display:inline-flex;align-items:center;gap:24px;padding:0 20px;min-height:50px;border:1px solid #aeefff;color:#fff;font-weight:500}.home-nav nav .home-join:hover{background:#aeefff;color:#050505}
+.home-menu-toggle{display:none;background:none;border:0;color:#fff;padding:10px;cursor:pointer}
+.hamburger-icon{width:22px;height:16px;display:flex;flex-direction:column;justify-content:space-between}.hamburger-icon i{height:1px;width:100%;display:block;background:currentColor;transition:transform .2s,opacity .2s}
+.home-mobile-menu{display:none;position:absolute;top:81px;left:0;right:0;padding:12px 22px 22px;background:#050505;border-bottom:1px solid #292929;box-shadow:0 18px 30px #0008}
+.home-mobile-menu:not([hidden]){display:grid;gap:0}.home-mobile-menu a{padding:15px 0;border-bottom:1px solid #292929}.home-mobile-menu .mobile-join-link{display:flex;justify-content:space-between;align-items:center;color:#fff}
+.nav-arrow{display:inline-block;font-size:16px;font-weight:300;line-height:1;transition:transform .2s}.home-join:hover .nav-arrow,.mobile-join-link:hover .nav-arrow{transform:translate(3px,-3px)}
+@media(max-width:720px){.home-nav{height:70px;padding:0 20px}.home-wordmark{font-size:24px}.home-nav .home-desktop-links{display:none}.home-menu-toggle{display:block}.home-mobile-menu{top:69px}.home-nav nav a{font-size:11px;font-weight:300;letter-spacing:.06em}}
 
 </style>
 </head>
 <body>
-<header class="home-nav" aria-label="Main navigation">
+<header class="home-nav" aria-label="CONNECTCS public navigation">
  <a class="home-wordmark" href="/" aria-label="CONNECTCS home">CONNECT<span>CS</span><sup>®</sup></a>
- <nav><a href="#connects-day">Connects Day</a><a href="/ExploreNetwork/">Explore Network</a><a href="/CentralHub/">Central Hub</a><a href="/login/">Login</a><a class="home-join" href="/login/">Join CONNECTS <span>↗</span></a></nav>
+ <nav class="home-desktop-links" aria-label="Main navigation"><a href="/#connects-day">Connects Day</a><a href="/ExploreNetwork/">Explore Network</a><a href="/login/">Login</a><a class="home-join" href="/login/">Join CONNECTS <span class="nav-arrow">↗</span></a></nav>
+ <button class="home-menu-toggle" id="home-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="home-mobile-menu"><span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
+ <nav class="home-mobile-menu" id="home-mobile-menu" aria-label="Mobile navigation" hidden><a href="/#connects-day">Connects Day</a><a href="/ExploreNetwork/">Explore Network</a><a href="/login/">Login</a><a class="mobile-join-link" href="/login/">Join CONNECTS <span class="nav-arrow">↗</span></a></nav>
 </header>
 <main>
 <section class="shell" id="ecosystem">
@@ -277,6 +285,9 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
  let startX=0;stage.addEventListener("touchstart",e=>startX=e.changedTouches[0].clientX,{passive:true});stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(current+(dx<0?1:-1))},{passive:true});
  render();restart();
 })();
+</script>
+<script>
+(()=>{const b=document.getElementById('home-menu-toggle'),m=document.getElementById('home-mobile-menu');if(!b||!m)return;const close=()=>{m.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))close()})})();
 </script>
 </body>
 </html>
