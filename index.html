@@ -206,7 +206,6 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
   <p class="connects-day-lede">CONNECTCS is a platform that brings people, artists, creators, brands, businesses and entertainment experiences together in one connected ecosystem.</p>
   <div class="connects-day-mantra">Discover. Connect. Create.</div>
   <p class="connects-day-purpose">Discover what inspires you, build meaningful connections and turn every connection into new opportunities.</p>
-  <div class="connects-day-company">A platform by <strong>T POP ENTERTAINMENT CONNECTS CO., LTD.</strong></div>
  </div>
 </section>
 
@@ -289,5 +288,12 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 <script>
 (()=>{const b=document.getElementById('home-menu-toggle'),m=document.getElementById('home-mobile-menu');if(!b||!m)return;const close=()=>{m.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))close()})})();
 </script>
+
+<footer class="connects-global-footer" aria-label="CONNECTCS legal footer">
+ <div class="connects-global-footer-inner">
+  <div class="connects-global-footer-credit">A platform by <strong>T POP ENTERTAINMENT CONNECTS CO., LTD.</strong></div>
+  <nav class="connects-global-footer-legal" aria-label="Legal links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+ </div>
+</footer>
 </body>
 </html>

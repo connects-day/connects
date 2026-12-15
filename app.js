@@ -31,10 +31,11 @@ function nav(){
  </header>`;
 }
 function footer(){
- return `<footer class="premium-footer">
-  <div class="premium-footer-main"><div><a class="premium-wordmark footer-mark" href="/">CONNECT<span>CS</span><sup>®</sup></a><p>A connected ecosystem for creativity, culture and commerce.</p></div>
-  <div class="premium-footer-links"><div><b>CONNECT</b><a href="/about-connectcs.html">About CONNECTCS</a><a href="/login/">Login</a><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></div></div></div>
-  <div class="premium-footer-bottom"><span>© ${new Date().getFullYear()} CONNECTCS. ALL RIGHTS RESERVED.</span><span>BUILT FOR CONNECTION.</span></div>
+ return `<footer class="connects-global-footer" aria-label="CONNECTCS legal footer">
+  <div class="connects-global-footer-inner">
+   <div class="connects-global-footer-credit">A platform by <strong>T POP ENTERTAINMENT CONNECTS CO., LTD.</strong></div>
+   <nav class="connects-global-footer-legal" aria-label="Legal links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+  </div>
  </footer>`;
 }
 function shell(body){

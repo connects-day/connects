@@ -1280,3 +1280,14 @@ button,.static-btn,.premium-cta{font-family:"Prompt",Arial,sans-serif!important;
  #app .audience-signup-block{padding:16px 0!important}
  #app .premium-module-hero,#app .central-section,#app .central-live-grid{row-gap:24px!important}
 }
+
+
+/* Unified legal footer — shared by every CONNECTCS page */
+.connects-global-footer{width:100%;background:#030405;color:#dce3e7;border-top:1px solid #252b30;padding:21px clamp(22px,6vw,88px);margin-top:auto}
+.connects-global-footer-inner{width:100%;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:24px}
+.connects-global-footer-credit{font-size:11px;line-height:1.6;letter-spacing:.025em;color:#9da8ae}
+.connects-global-footer-credit strong{color:#f2f5f6;font-weight:650}
+.connects-global-footer-legal{display:flex;align-items:center;gap:27px;flex-shrink:0}
+.connects-global-footer-legal a{font-size:11px;line-height:1.6;color:#dce3e7;text-decoration:none;transition:color .2s ease}
+.connects-global-footer-legal a:hover{color:#aeefff}
+@media(max-width:600px){.connects-global-footer{padding:18px 20px}.connects-global-footer-inner{align-items:flex-start;gap:12px;flex-direction:column}.connects-global-footer-credit{font-size:10px}.connects-global-footer-legal{gap:22px}.connects-global-footer-legal a{font-size:10px}}
