@@ -1290,4 +1290,4 @@ button,.static-btn,.premium-cta{font-family:"Prompt",Arial,sans-serif!important;
 .connects-global-footer-legal{display:flex;align-items:center;gap:27px;flex-shrink:0}
 .connects-global-footer-legal a{font-size:11px;line-height:1.6;color:#dce3e7;text-decoration:none;transition:color .2s ease}
 .connects-global-footer-legal a:hover{color:#aeefff}
-@media(max-width:600px){.connects-global-footer{padding:18px 20px}.connects-global-footer-inner{align-items:flex-start;gap:12px;flex-direction:column}.connects-global-footer-credit{font-size:10px}.connects-global-footer-legal{gap:22px}.connects-global-footer-legal a{font-size:10px}}
+@media(max-width:600px){.connects-global-footer{padding:18px 20px}.connects-global-footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:0}.connects-global-footer-credit{font-size:10px;min-width:0;overflow-wrap:anywhere}.connects-global-footer-legal{justify-self:end;gap:16px}.connects-global-footer-legal a{font-size:10px;white-space:nowrap}}
