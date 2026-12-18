@@ -1594,3 +1594,14 @@ body.cd-privacy-page #app .static-content td,body.cd-terms-page #app .static-con
  body.cd-privacy-page #app .static-content,body.cd-terms-page #app .static-content{width:calc(100% - 36px)!important}
  .cd-site-footer{padding:26px 18px 24px!important}
 }
+
+
+/* CONNECTS.DAY V1.30 — one canonical footer matching the landing page on every shared-shell page */
+.cd-site-footer{width:100%;padding:30px clamp(20px,5vw,72px) 26px!important;background:#050505!important;color:#f4f5f5!important;border-top:1px solid #20272b!important}
+.cd-footer-inner{width:min(1440px,100%)!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)!important;align-items:center!important;column-gap:24px!important;row-gap:14px!important}
+.cd-footer-brand{justify-self:start!important;color:#fff!important;text-decoration:none!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.5px!important;white-space:nowrap!important}
+.cd-footer-copy{display:block!important;justify-self:center!important;text-align:center!important;max-width:620px!important;width:100%!important;font-size:11px!important;line-height:1.65!important;letter-spacing:.025em!important;color:#aeb8bd!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.cd-footer-inner nav{justify-self:end!important;display:flex!important;align-items:center!important;gap:22px!important}
+.cd-footer-inner nav a{color:#aeb8bd!important;text-decoration:none!important;font-size:11px!important;white-space:nowrap!important}
+.cd-footer-inner nav a:hover{color:#aeefff!important}
+@media(max-width:720px){.cd-site-footer{padding:26px 18px max(24px,env(safe-area-inset-bottom))!important}.cd-footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important}.cd-footer-brand{font-size:20px!important}.cd-footer-copy{order:2!important;width:min(100%,420px)!important;font-size:10px!important;line-height:1.7!important;padding:0 8px!important}.cd-footer-inner nav{order:3!important;justify-self:auto!important;gap:24px!important}.cd-footer-inner nav a{font-size:11px!important}}

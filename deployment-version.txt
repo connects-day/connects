@@ -1,1 +1,1 @@
-CONNECTS.DAY V1.28 - Premium responsive legal layout, centered company credit, compact spaced arrow controls
+CONNECTS.DAY V1.30 - Unified landing-page footer across all public pages
