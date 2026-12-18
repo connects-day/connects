@@ -172,8 +172,3 @@ See `PUBLISHING_METRICS_SETUP_TH.md` for migration, deployment, provider capabil
 See `SYSTEM_ALIGNMENT_V1_18_TH.md` for the shared design-system update. The shared stylesheet is loaded last on all public HTML pages to keep visual tokens consistent while preserving page-specific layouts and behavior.
 
 V1.18 also restores `public/app.js` for the shell-only feature routes and adds a `/login/` alias to the existing `login.html` page.
-
-
-## V1.19 account and system alignment
-
-See `SYSTEM_ALIGNMENT_V1_19_TH.md` for login routing, account/session handling, workspace data integration, and the unified responsive design system.
