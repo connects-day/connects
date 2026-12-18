@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://connects.day/</loc></url>
+  <url><loc>https://connects.day/global-entertainment.html</loc></url>
   <url><loc>https://connects.day/discover/</loc></url>
   <url><loc>https://connects.day/fan/</loc></url>
   <url><loc>https://connects.day/creator/</loc></url>
@@ -12,4 +13,7 @@
   <url><loc>https://connects.day/terms/</loc></url>
   <url><loc>https://connects.day/ExploreNetwork/</loc></url>
   <url><loc>https://connects.day/CentralHub/</loc></url>
+  <url><loc>https://connects.day/social-connections.html</loc></url>
+  <url><loc>https://connects.day/publishing.html</loc></url>
+  <url><loc>https://connects.day/performance-reports.html</loc></url>
 </urlset>

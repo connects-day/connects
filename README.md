@@ -137,3 +137,31 @@ The named root HTML files (for example `creator-studio.html`) are the maintainab
 - Unified legacy colour styles to the CONNECTCS CI: #12B6E9, #AEEFFF, #FFD6E0, #FF88A5, black and white.
 - Removed legacy violet/lavender treatments and replaced cyan button fills with white/black controls; cyan remains a typography accent.
 - Preserved the existing Supabase, navigation, workspace and migration files.
+
+## Global Entertainment Foundation (v1.2.0)
+
+See `GLOBAL_ENTERTAINMENT_FOUNDATION_TH.md` for the new Global Entertainment page, additive Supabase migration `0006`, data model, RLS boundaries and deployment steps. The new page is available at `/global-entertainment.html`. The migration reuses the existing `profiles` and `organizations` tables. External social APIs, music distribution and payment/payout providers are not marked as live integrations.
+
+
+## Social API connection foundation (v1.3)
+
+- Added `public/social-connections.html` for Facebook Pages, Instagram Professional, TikTok, YouTube, X and SoundCloud account authorization.
+- Added `supabase/functions/social-oauth/` for OAuth start/callback/status/disconnect. Provider tokens are encrypted server-side with AES-256-GCM.
+- Added `supabase/migrations/0007_social_connections.sql`; token and OAuth state tables have RLS enabled with no browser grants.
+- Added `SOCIAL_API_SETUP_TH.md` and `supabase/functions/.env.example` for deployment setup.
+- This is the secure account-connection foundation only. Publishing queues, metrics collection, provider-specific token refresh and webhooks remain separate implementation phases.
+
+
+## V1.4 Publishing & Metrics foundation
+
+See `PUBLISHING_METRICS_SETUP_TH.md` for migration, deployment, provider capability limits, and test steps. This release adds a server-side publishing job queue, attempt history, provider metric snapshots, and the Publishing Studio page. Provider execution remains subject to credentials, scopes, account eligibility, API access tier and app review. Scheduled publishing is not automated yet.
+
+
+## V1.5 Unified Performance & Reports
+
+- Added `supabase/migrations/0009_unified_performance_reporting.sql` after migration 0008. It creates a private saved-report table and a canonical latest-metrics view over published jobs and immutable provider snapshots.
+- Extended `supabase/functions/social-publishing/` with authenticated `performance`, `report_create`, and `reports_list` actions. Performance and saved reports use the same server-side aggregation/normalization function and the same source records.
+- Added `public/performance-reports.html` with date filters, cross-platform totals, per-platform breakdown, published-post metrics and saved report snapshots.
+- Publishing Studio now links to Performance & Reports.
+- Metrics remain provider-reported; unsupported/missing metrics are represented as zero for aggregate arithmetic while each post separately flags whether a real provider snapshot exists. Provider metric definitions can differ, so totals are not a substitute for a provider-specific audited analytics export.
+- Apply migration 0009 after confirming 0001–0008 are already applied, then redeploy the `social-publishing` Edge Function and publish the updated `public/` directory. No live deployment or provider-account test is performed by creating this ZIP.
