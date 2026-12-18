@@ -1,0 +1,95 @@
+/* V1.21 — Discover reference restoration. Scoped to the homepage showcase only. */
+html, body { background:#050505 !important; color:#f5f5f5 !important; }
+#ecosystem.shell {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) 340px !important;
+  gap:18px !important;
+  min-height:min(690px,calc(100vh - 36px)) !important;
+  border:0 !important;
+  border-radius:0 !important;
+  padding:16px 0 !important;
+  background:#050505 !important;
+  overflow:hidden !important;
+}
+#ecosystem .stage {
+  min-height:650px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#050505 !important;
+}
+#ecosystem .sidebar {
+  background:#050505 !important;
+  border:0 !important;
+  border-left:1px solid #252525 !important;
+  border-radius:0 !important;
+  padding:18px 8px 14px 22px !important;
+}
+#ecosystem .back {
+  width:42px !important;height:42px !important;
+  border:1px solid #353535 !important;
+  border-radius:50% !important;
+  background:#111 !important;color:#fff !important;
+}
+#ecosystem .thumb-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:9px !important;
+  background:transparent !important;
+}
+#ecosystem #thumbs .thumb,
+#ecosystem .thumb-grid > button.thumb {
+  min-width:0 !important;
+  min-height:78px !important;
+  padding:11px !important;
+  border:1px solid #303030 !important;
+  border-radius:9px !important;
+  background:linear-gradient(145deg,#151515,#090909) !important;
+  color:#f5f5f5 !important;
+  box-shadow:none !important;
+  text-align:left !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  opacity:1 !important;
+}
+#ecosystem #thumbs .thumb small,
+#ecosystem .thumb-grid > button.thumb small {
+  color:#8e9ba0 !important;
+  background:transparent !important;
+  font-size:9px !important;
+}
+#ecosystem #thumbs .thumb b,
+#ecosystem .thumb-grid > button.thumb b {
+  color:#fff !important;
+  background:transparent !important;
+  font-size:13px !important;
+}
+#ecosystem #thumbs .thumb:hover,
+#ecosystem #thumbs .thumb.active,
+#ecosystem .thumb-grid > button.thumb:hover,
+#ecosystem .thumb-grid > button.thumb.active {
+  border-color:#aeefff !important;
+  background:linear-gradient(145deg,#192126,#0a0a0a) !important;
+  color:#fff !important;
+}
+#ecosystem .primary {
+  border-radius:30px !important;
+  background:#f1f1f1 !important;
+  color:#050505 !important;
+  border:1px solid #f1f1f1 !important;
+}
+#ecosystem .primary:hover {background:#aeefff !important;border-color:#aeefff !important;}
+@media(max-width:1050px) {
+  #ecosystem.shell {grid-template-columns:minmax(0,1fr) 280px !important;}
+}
+@media(max-width:760px) {
+  #ecosystem.shell {display:flex !important;flex-direction:column !important;padding:9px !important;}
+  #ecosystem .stage {min-height:620px !important;}
+  #ecosystem .sidebar {border-left:0 !important;padding:15px 10px !important;}
+  #ecosystem .thumb-grid {grid-template-columns:repeat(4,minmax(0,1fr)) !important;}
+  #ecosystem #thumbs .thumb {min-height:70px !important;}
+  #ecosystem #thumbs .thumb b {font-size:11px !important;}
+}
+@media(max-width:430px) {
+  #ecosystem .thumb-grid {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+}
