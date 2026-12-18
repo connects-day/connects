@@ -1,6 +1,6 @@
 {
   "name": "connects-day-global-platform",
-  "version": "1.18.0",
+  "version": "1.13.0",
   "private": true,
   "description": "connects.day global entertainment platform frontend and Supabase migrations",
   "scripts": {

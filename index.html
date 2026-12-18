@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
-<title>connects.day — Global Connection Platform</title>
+<title>connects.day — Index</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&display=swap" rel="stylesheet">
@@ -182,8 +182,6 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 @media(max-width:520px){.cd-site-footer{padding:18px 20px}.cd-footer-copy{font-size:9px}.cd-site-footer nav a{font-size:10px}}
 body{min-height:100vh}
 </style>
-<link rel="stylesheet" href="/styles.css?v=1.21.0">
-<link rel="stylesheet" href="/discover-reference.css?v=1.21.0">
 </head>
 <body>
 <header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true">↗</span></a></nav></div></header>
@@ -279,7 +277,7 @@ body{min-height:100vh}
   $("preview-kicker").textContent="GLOBAL ENTERTAINMENT ECOSYSTEM";
   $("preview-number").textContent=String(n+1).padStart(2,"0")+" / 06";
   const list=x.roles.map((role)=>`<span class="demo-chip">${role}</span>`).join("");
-  $("preview-content").innerHTML=`<h2>${x.name}</h2><p class="preview-lede">${x.intro}</p><div class="demo-board"><div class="demo-board-head"><b>${x.cat.toUpperCase()}</b><span class="demo-chip">CONNECTED DOMAIN</span></div><div class="tags">${list}</div><p class="demo-message">All six areas share connected profiles, discovery and relevant information with appropriate permissions.</p></div><div class="demo-actions"><a class="preview-join" href="/global-entertainment.html#${x.anchor}">Explore this ecosystem ↗</a><a class="demo-secondary" href="/login.html">Join connects.day ↗</a></div>`;
+  $("preview-content").innerHTML=`<h2>${x.name}</h2><p class="preview-lede">${x.intro}</p><div class="demo-board"><div class="demo-board-head"><b>${x.cat.toUpperCase()}</b><span class="demo-chip">CONNECTED DOMAIN</span></div><div class="tags">${list}</div><p class="demo-message">All six areas share connected profiles, discovery and relevant information with appropriate permissions.</p></div><div class="demo-actions"><a class="preview-join" href="/global-entertainment.html#${x.anchor}">Explore this ecosystem ↗</a><a class="demo-secondary" href="/login/">Join connects.day ↗</a></div>`;
  }
  $("prev").onclick=()=>go(current-1);$("next").onclick=()=>go(current+1);
  thumbs.forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));
@@ -302,7 +300,5 @@ body{min-height:100vh}
 <footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">A global entertainment ecosystem by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
 
 <script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n||b.dataset.cdBound)return;b.dataset.cdBound='1';const close=()=>{n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(n.classList.contains('cd-open')&&!n.contains(e.target)&&!b.contains(e.target))close()})})();</script>
-
-<script src="/config.js"></script><script src="/account-bridge.js" defer></script>
 </body>
 </html>
