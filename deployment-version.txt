@@ -1,1 +1,1 @@
-CONNECTS.DAY V1.30 - Unified landing-page footer across all public pages
+CONNECTS.DAY V1.31 - Exact landing-page footer layout unified across all public pages
