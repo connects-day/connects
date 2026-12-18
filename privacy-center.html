@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/styles.css">
-<script src="/config.js"></script>
-<script type="module" src="/app.js"></script>
+
+
 
 <style id="connects-day-global-shell">
 .cd-site-header,.cd-site-footer{background:#050505;color:#f4f4f4;font-family:Prompt,Arial,sans-serif;box-sizing:border-box}
@@ -100,7 +100,59 @@ body{min-height:100vh}
 </style>
 </head>
 <body class="cd-privacy-page">
-<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header><div id="app"><main class="static-content"><p>Loading connects.day…</p></main></div><footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">Entertainment ecosystem by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
+<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header><main class="legal-page" id="main-content">
+      <div class="legal-container">
+        <nav class="legal-breadcrumb" aria-label="Breadcrumb"><a href="/">CONNECTS.DAY</a><span>/</span><span>PRIVACY CENTER</span></nav>
+        <section class="legal-hero" aria-labelledby="legal-title">
+          <div class="legal-hero-copy">
+            <p class="legal-kicker">POLICIES &amp; INFORMATION</p>
+            <h1 id="legal-title">Privacy Center</h1>
+            <p class="legal-lead">Understand and manage how your information is handled.</p>
+            <div class="legal-rule"></div>
+            <p class="legal-intro">Review the privacy information and controls available across the platform.</p>
+            <a class="legal-text-link" href="#ecosystem">Explore the ecosystem <span class="cd-arrow-circle" aria-hidden="true">→</span></a>
+          </div>
+          <aside class="legal-side-note">
+            <span class="legal-side-index">CONNECTS.DAY</span>
+            <span class="legal-side-title">A connected ecosystem.</span>
+            <span class="legal-side-copy">Entertainment · Business · Creative opportunities</span>
+            <span class="legal-side-line"></span>
+          </aside>
+        </section>
+        <section class="legal-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+          <div class="legal-section-heading">
+            <div><p class="legal-kicker">THE ECOSYSTEM</p><h2 id="ecosystem-title">Your information. Clearer connections.</h2></div>
+            <p class="legal-section-copy">Explore the platform and the spaces where your connects.day experience takes place.</p>
+          </div>
+          <div class="legal-ecosystem-grid" aria-label="Explore the connects.day ecosystem">
+            <a class="legal-ecosystem-card" href="/global-entertainment.html">
+          <span class="legal-card-name">Global Entertainment</span>
+          <span class="cd-arrow-circle" aria-hidden="true">→</span>
+        </a>
+<a class="legal-ecosystem-card" href="/fan-economy.html">
+          <span class="legal-card-name">Fan Economy</span>
+          <span class="cd-arrow-circle" aria-hidden="true">→</span>
+        </a>
+<a class="legal-ecosystem-card" href="/creator-studio.html">
+          <span class="legal-card-name">Creator Studio</span>
+          <span class="cd-arrow-circle" aria-hidden="true">→</span>
+        </a>
+<a class="legal-ecosystem-card" href="/live-experiences.html">
+          <span class="legal-card-name">Live Experiences</span>
+          <span class="cd-arrow-circle" aria-hidden="true">→</span>
+        </a>
+<a class="legal-ecosystem-card" href="/commerce-ip-market.html">
+          <span class="legal-card-name">Commerce &amp; IP</span>
+          <span class="cd-arrow-circle" aria-hidden="true">→</span>
+        </a>
+<a class="legal-ecosystem-card" href="/global-discovery.html">
+          <span class="legal-card-name">Global Discovery</span>
+          <span class="cd-arrow-circle" aria-hidden="true">→</span>
+        </a>
+          </div>
+        </section>
+      </div>
+    </main><footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">Entertainment ecosystem by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
 <script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n||b.dataset.cdBound)return;b.dataset.cdBound='1';const close=()=>{n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(n.classList.contains('cd-open')&&!n.contains(e.target)&&!b.contains(e.target))close()})})();</script>
 
 
@@ -371,5 +423,77 @@ body.cd-privacy-page #app .static-content td,body.cd-terms-page #app .static-con
  .cd-site-footer{padding:26px 18px 24px!important}
 }
 </style>
+
+<style id="connects-day-legal-final">
+/* V1.29 — self-contained editorial legal pages */
+html,body{background:#050607!important;color:#f4f6f7!important}
+body.cd-terms-page,body.cd-privacy-page{min-height:100vh;display:flex;flex-direction:column}
+.cd-site-header{flex:0 0 auto}
+#app{flex:1 0 auto;width:100%;min-width:0}
+.legal-page{width:100%;padding:clamp(30px,5vw,68px) 0 clamp(64px,8vw,104px);background:#050607;color:#f4f6f7}
+.legal-container{width:min(1120px,calc(100% - 64px));margin:0 auto}
+.legal-breadcrumb{display:flex;align-items:center;gap:12px;color:#7f8a90;font:500 10px/1.5 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 clamp(42px,6vw,76px)}
+.legal-breadcrumb a{color:#aeb9be;text-decoration:none}
+.legal-breadcrumb a:hover{color:#aeefff}
+.legal-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.55fr);gap:clamp(34px,7vw,100px);align-items:end;padding:0 0 clamp(48px,7vw,86px);border-bottom:1px solid #252d31}
+.legal-hero-copy{min-width:0;max-width:760px}
+.legal-kicker{margin:0 0 20px;color:#aeefff;font:500 10px/1.5 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.legal-hero h1{margin:0 0 24px;color:#f7f8f8;font:600 clamp(44px,7vw,82px)/.98 Arial,sans-serif;letter-spacing:-.065em}
+.legal-lead{max-width:650px;margin:0;color:#c1c9cd;font:400 clamp(18px,2vw,23px)/1.55 Arial,sans-serif;letter-spacing:-.015em}
+.legal-rule{width:56px;height:2px;background:#aeefff;margin:30px 0 24px}
+.legal-intro{max-width:600px;margin:0 0 26px;color:#aab4b9;font:400 15px/1.8 Arial,sans-serif}
+.legal-text-link{display:inline-flex;align-items:center;gap:14px;color:#f5f7f8;text-decoration:none;font:500 14px/1.4 Arial,sans-serif;transition:color .2s ease}
+.legal-text-link:hover{color:#aeefff}
+.legal-side-note{display:flex;flex-direction:column;gap:16px;min-height:220px;padding:26px;border:1px solid #27343a;border-radius:2px;background:linear-gradient(145deg,#0d1316,#080a0b 72%);justify-content:flex-end}
+.legal-side-index{color:#aeefff;font:500 10px/1.5 Arial,sans-serif;letter-spacing:.2em}
+.legal-side-title{color:#f4f6f7;font:600 clamp(22px,2.4vw,30px)/1.2 Arial,sans-serif;letter-spacing:-.04em}
+.legal-side-copy{color:#9da9ae;font:400 12px/1.7 Arial,sans-serif}
+.legal-side-line{display:block;width:100%;height:1px;background:#29343a;margin-top:8px}
+.legal-ecosystem{padding-top:clamp(48px,6vw,76px)}
+.legal-section-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:28px}
+.legal-section-heading .legal-kicker{margin-bottom:14px}
+.legal-section-heading h2{max-width:640px;margin:0;color:#f4f6f7;font:600 clamp(28px,4vw,46px)/1.08 Arial,sans-serif;letter-spacing:-.05em}
+.legal-section-copy{max-width:300px;margin:0;color:#9da8ad;font:400 13px/1.8 Arial,sans-serif}
+.legal-ecosystem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #293238;border-left:1px solid #293238}
+.legal-ecosystem-card{min-width:0;min-height:88px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-right:1px solid #293238;border-bottom:1px solid #293238;color:#e9eef0;text-decoration:none;background:#080a0b;transition:background .2s ease,border-color .2s ease}
+.legal-ecosystem-card:hover{background:#10191d}
+.legal-card-name{font:500 14px/1.45 Arial,sans-serif;letter-spacing:.005em}
+.cd-arrow-circle{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:22px!important;height:22px!important;min-width:22px!important;max-width:22px!important;flex:0 0 22px!important;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#f5f7f7!important;color:transparent!important;font-size:0!important;line-height:0!important;overflow:hidden!important}
+.cd-arrow-circle:before{content:""!important;position:absolute!important;left:6px!important;top:50%!important;width:9px!important;height:1px!important;background:#08090a!important;transform:translateY(-50%)!important}
+.cd-arrow-circle:after{content:""!important;position:absolute!important;left:11px!important;top:50%!important;width:4px!important;height:4px!important;border-top:1px solid #08090a!important;border-right:1px solid #08090a!important;transform:translateY(-50%) rotate(45deg)!important}
+.cd-site-footer{width:100%;margin-top:0!important;padding:30px 24px 34px!important;border-top:1px solid #252d31!important;background:#050505!important}
+.cd-footer-inner{width:min(1120px,100%)!important;max-width:1120px!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important}
+.cd-footer-brand{font-size:16px!important}
+.cd-footer-copy{display:block!important;width:100%!important;text-align:center!important;font-size:11px!important;line-height:1.7!important;letter-spacing:.035em!important;color:#9da8ad!important;overflow-wrap:anywhere!important}
+.cd-site-footer nav{display:flex!important;justify-content:center!important;gap:24px!important;margin-top:4px}
+.cd-site-footer nav a{font-size:11px!important;color:#dce3e7!important}
+@media(max-width:760px){
+ .legal-container{width:calc(100% - 40px)}
+ .legal-breadcrumb{font-size:9px;gap:9px;margin-bottom:38px;letter-spacing:.12em}
+ .legal-hero{grid-template-columns:1fr;gap:28px;padding-bottom:42px}
+ .legal-hero h1{font-size:clamp(42px,12vw,58px);margin-bottom:18px}
+ .legal-lead{font-size:18px;line-height:1.55}
+ .legal-rule{margin:24px 0 18px}
+ .legal-intro{font-size:14px;line-height:1.8;margin-bottom:22px}
+ .legal-side-note{min-height:160px;padding:21px}
+ .legal-section-heading{display:block;margin-bottom:22px}
+ .legal-section-heading h2{font-size:32px;line-height:1.12}
+ .legal-section-copy{margin-top:14px;font-size:13px}
+ .legal-ecosystem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .legal-ecosystem-card{min-height:76px;padding:16px 14px;gap:10px}
+ .legal-card-name{font-size:12px}
+ .cd-site-footer{padding:28px 20px 32px!important}
+ .cd-footer-inner{gap:11px!important}
+ .cd-footer-copy{max-width:420px;font-size:10px!important}
+}
+@media(max-width:420px){
+ .legal-container{width:calc(100% - 32px)}
+ .legal-ecosystem-grid{grid-template-columns:1fr}
+ .legal-ecosystem-card{min-height:66px;padding:15px 16px}
+ .legal-section-heading h2{font-size:29px}
+ .legal-side-note{min-height:145px}
+}
+</style>
+
 </body>
 </html>
