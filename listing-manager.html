@@ -69,17 +69,28 @@ body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
 .cd-site-footer nav a{white-space:nowrap!important;font-size:10px!important}
 .connects-global-footer-inner{display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;align-items:center!important;gap:clamp(14px,2.5vw,30px)!important}
 .connects-global-footer-credit{min-width:0!important;overflow-wrap:anywhere!important}
-/* Shared arrow treatment: quiet, thin arrow inside a crisp white circle. */
+/* Unified arrow: white circle + one consistent, fine black right arrow.
+   The arrow is drawn with CSS so device fonts/emoji cannot change its appearance. */
 .cd-arrow-circle{
- display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
  width:27px!important;height:27px!important;min-width:27px!important;flex:0 0 27px!important;
- padding:0!important;border:0!important;border-radius:50%!important;background:#f5f6f7!important;
- color:#08090a!important;font-family:Arial,Helvetica,sans-serif!important;font-size:15px!important;
- font-weight:300!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;
- box-shadow:none!important;vertical-align:middle!important;transition:transform .22s ease,background .22s ease!important
+ padding:0!important;border:0!important;border-radius:50%!important;background:#fff!important;
+ color:transparent!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;
+ box-shadow:none!important;vertical-align:middle!important;overflow:hidden!important;
+ transition:transform .22s ease,background .22s ease!important
 }
-#app a:hover .premium-card-arrow,#app a:hover .tool-arrow,#app a:hover .premium-text-link span,#app a:hover .text-cta span,
-.cd-main-nav .cd-join:hover>span{transform:translate(2px,-2px)!important;background:#fff!important}
+.cd-arrow-circle::before{
+ content:""!important;position:absolute!important;left:8px!important;top:50%!important;
+ width:10px!important;height:1px!important;background:#08090a!important;
+ transform:translateY(-50%)!important;border:0!important
+}
+.cd-arrow-circle::after{
+ content:""!important;position:absolute!important;left:14px!important;top:50%!important;
+ width:5px!important;height:5px!important;border-top:1px solid #08090a!important;
+ border-right:1px solid #08090a!important;background:transparent!important;
+ transform:translateY(-50%) rotate(45deg)!important
+}
+#app a:hover .cd-arrow-circle,.cd-main-nav .cd-join:hover .cd-arrow-circle{transform:translate(2px,-2px)!important;background:#fff!important}
 .cd-main-nav .cd-join{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important}
 @media(max-width:900px){
  .premium-hero{grid-template-columns:minmax(0,1fr)!important;min-height:0!important;height:auto!important;padding:clamp(42px,7vw,68px) var(--cd-mobile-gutter) 46px!important;gap:24px!important}
@@ -176,7 +187,7 @@ body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
 @media(prefers-reduced-motion:reduce){#app *,#app *::before,#app *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 </style>
-<script id="connects-day-arrow-system-v1-23">
+<script id="connects-day-arrow-system-v1-24">
 (()=>{
   const arrowPattern=/[↗↘→←↑↓]/g;
   const skipTags=new Set(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA','INPUT','OPTION']);
@@ -199,7 +210,7 @@ body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
       parts.forEach(part=>{
         if(!part)return;
         if(/^[↗↘→←↑↓]$/.test(part)){
-          const span=document.createElement('span');span.className='cd-arrow-circle';span.setAttribute('aria-hidden','true');span.textContent=part;fragment.appendChild(span);
+          const span=document.createElement('span');span.className='cd-arrow-circle';span.setAttribute('aria-hidden','true');span.textContent='';fragment.appendChild(span);
         }else fragment.appendChild(document.createTextNode(part));
       });
       node.parentNode&&node.parentNode.replaceChild(fragment,node);
@@ -216,7 +227,7 @@ body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
     }
   });
   observer.observe(document.documentElement,{childList:true,subtree:true});
-  // Keep observing: page modules may render or update after asynchronous data loads.
+  setTimeout(()=>observer.disconnect(),12000);
 })();
 
 </script>
