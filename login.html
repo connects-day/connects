@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><title>Join connects.day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;background:#050505;color:#f5f5f5;font-family:Prompt,Arial,sans-serif}
+.login-wrap{min-height:calc(100vh - 145px);display:grid;place-items:center;padding:64px 20px;background:radial-gradient(ellipse at 50% 0%,#15232a 0%,#050505 58%)}
+.login-card{width:min(100%,460px);padding:clamp(28px,5vw,48px);border:1px solid #30383c;background:rgba(13,16,18,.94);box-shadow:0 24px 90px #0008}
+.login-eyebrow{font-size:10px;letter-spacing:.18em;color:#aeefff}.login-card h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:12px 0}.login-card p{color:#aab2b8;font-size:13px;line-height:1.7}
+.login-tabs{display:flex;gap:20px;margin:26px 0 20px;border-bottom:1px solid #30383c}.login-tabs button{background:none;border:0;color:#9ca6ad;padding:0 0 12px;cursor:pointer}.login-tabs button[aria-selected=true]{color:#aeefff;border-bottom:2px solid #aeefff}
+.login-form label{display:block;font-size:11px;color:#cbd2d6;margin:15px 0 7px}.login-form input{width:100%;padding:14px 13px;border:1px solid #3b454b;background:#080b0d;color:white;outline:none}.login-form input:focus{border-color:#aeefff}
+.login-submit,.social-btn{width:100%;min-height:48px;margin-top:18px;border:1px solid #aeefff;background:#aeefff;color:#050505;font:500 12px Prompt;cursor:pointer}.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.social-btn{margin:0;background:transparent;color:#e8edef;border-color:#3b454b}.login-status{min-height:22px;color:#aeefff;font-size:12px;margin-top:14px}.login-note{font-size:10px!important;color:#77838a!important}
+@media(max-width:480px){.login-wrap{padding:36px 16px}.socials{grid-template-columns:1fr}}
+</style><style id="connects-day-global-shell">
+.cd-site-header,.cd-site-footer{background:#050505;color:#f4f4f4;font-family:Prompt,Arial,sans-serif;box-sizing:border-box}
+.cd-site-header *,.cd-site-footer *{box-sizing:border-box}
+.cd-site-header{position:relative;z-index:1000;width:100%;border-bottom:1px solid #292929}
+.cd-header-inner{width:min(1440px,calc(100% - 48px));min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.cd-wordmark,.cd-footer-brand{font-size:24px;font-weight:700;letter-spacing:-1px;color:#f5f5f5;text-decoration:none;white-space:nowrap}
+.cd-main-nav{display:flex;align-items:center;gap:clamp(22px,3vw,44px);margin-left:auto}
+.cd-main-nav a{font-size:11px;font-weight:300;letter-spacing:.06em;color:#ddd;text-decoration:none;white-space:nowrap;transition:color .2s ease}
+.cd-main-nav a:hover{color:#aeefff}
+.cd-main-nav .cd-join{display:inline-flex;align-items:center;gap:24px;padding:0 20px;min-height:50px;border:1px solid #aeefff;color:#fff;font-weight:500}
+.cd-main-nav .cd-join:hover{background:#aeefff;color:#050505}
+.cd-menu-toggle{display:none;background:transparent;border:0;padding:10px;color:#fff;cursor:pointer}
+.cd-menu-toggle span{display:block;width:22px;height:1px;background:currentColor;margin:5px}
+.cd-site-footer{border-top:1px solid #252b30;margin-top:0;padding:21px clamp(22px,6vw,88px)}
+.cd-footer-inner{width:100%;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:24px}
+.cd-footer-brand{font-size:15px;letter-spacing:-.3px}
+.cd-footer-copy{font-size:11px;line-height:1.6;letter-spacing:.025em;color:#9da8ae}
+.cd-site-footer nav{display:flex;align-items:center;gap:27px;flex-shrink:0}
+.cd-site-footer nav a{font-size:11px;line-height:1.6;color:#dce3e7;text-decoration:none;white-space:nowrap}
+.cd-site-footer nav a:hover{color:#aeefff}
+@media(max-width:720px){.cd-header-inner{min-height:70px;width:calc(100% - 40px)}.cd-wordmark{font-size:24px}.cd-menu-toggle{display:block;order:2}.cd-main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#050505;border-bottom:1px solid #292929;padding:12px 20px 20px;flex-direction:column;align-items:stretch;gap:0}.cd-main-nav.cd-open{display:flex}.cd-main-nav a{padding:15px 0;border-bottom:1px solid #222}.cd-main-nav .cd-join{margin-top:12px;justify-content:space-between;padding:0 18px;border:1px solid #aeefff}.cd-footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:0}.cd-footer-copy{font-size:10px;min-width:0;overflow-wrap:anywhere}.cd-site-footer nav{justify-self:end;gap:16px}}
+@media(max-width:520px){.cd-site-footer{padding:18px 20px}.cd-footer-copy{font-size:9px}.cd-site-footer nav a{font-size:10px}}
+body{min-height:100vh}
+</style>
+<link rel="stylesheet" href="/styles.css?v=1.18">
+<link rel="stylesheet" href="/styles.css?v=1.19">
+</head><body>
+<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true">↗</span></a></nav></div></header>
+<main class="login-wrap"><section class="login-card"><div class="login-eyebrow">YOUR GLOBAL CONNECTION STARTS HERE</div><h1 id="form-title">Join connects.day.</h1><p>Connect with the global entertainment ecosystem. Sign in or create your account to continue.</p>
+<div class="login-tabs" role="tablist"><button type="button" id="signin-tab" aria-selected="true">Sign in</button><button type="button" id="signup-tab" aria-selected="false">Create account</button></div>
+<form class="login-form" id="auth-form"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><button class="login-submit" id="submit-btn" type="submit">Sign in</button></form>
+<div class="socials"><button class="social-btn" type="button" data-provider="google">Google</button><button class="social-btn" type="button" data-provider="facebook">Facebook</button><button class="social-btn" type="button" data-provider="twitter">X</button></div>
+<div class="login-status" id="status" role="status" aria-live="polite"></div><p class="login-note">Social sign-in requires the provider to be enabled in your Supabase project.</p></section></main>
+<footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">A global entertainment ecosystem by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
+<script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n||b.dataset.cdBound)return;b.dataset.cdBound='1';const close=()=>{n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(n.classList.contains('cd-open')&&!n.contains(e.target)&&!b.contains(e.target))close()})})();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script>
+<script>
+(()=>{const cfg=window.CONNECTCS_CONFIG||{};const url=cfg.SUPABASE_URL;const key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;const status=document.getElementById('status');let mode='signin';let client=null;
+if(window.supabase&&url&&key&&!url.includes('YOUR_')&&!key.includes('YOUR_'))client=window.supabase.createClient(url,key);
+const tabs=[document.getElementById('signin-tab'),document.getElementById('signup-tab')];function setMode(next){mode=next;tabs[0].setAttribute('aria-selected',String(mode==='signin'));tabs[1].setAttribute('aria-selected',String(mode==='signup'));document.getElementById('form-title').textContent=mode==='signin'?'Welcome back.':'Create your account.';document.getElementById('submit-btn').textContent=mode==='signin'?'Sign in':'Create account';document.getElementById('password').autocomplete=mode==='signin'?'current-password':'new-password';status.textContent=''}tabs[0].onclick=()=>setMode('signin');tabs[1].onclick=()=>setMode('signup');
+document.getElementById('auth-form').addEventListener('submit',async e=>{e.preventDefault();if(!client){status.textContent='Authentication is not configured yet. Add your Supabase URL and publishable key in config.js.';return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;status.textContent='Please wait…';const result=mode==='signin'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{emailRedirectTo:(cfg.SITE_URL||location.origin)+'/member-workspace.html'}});if(result.error){status.textContent=result.error.message;return}if(mode==='signup'&&!result.data.session){status.textContent='Account created. Check your email to confirm your address.';return}location.href='/member-workspace.html'});
+document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',async()=>{if(!client){status.textContent='Authentication is not configured yet. Add your Supabase URL and publishable key in config.js.';return}status.textContent='Redirecting…';const {error}=await client.auth.signInWithOAuth({provider:b.dataset.provider,options:{redirectTo:(cfg.SITE_URL||location.origin)+'/member-workspace.html'}});if(error)status.textContent=error.message}));
+})();
+</script></body></html>

@@ -165,3 +165,15 @@ See `PUBLISHING_METRICS_SETUP_TH.md` for migration, deployment, provider capabil
 - Publishing Studio now links to Performance & Reports.
 - Metrics remain provider-reported; unsupported/missing metrics are represented as zero for aggregate arithmetic while each post separately flags whether a real provider snapshot exists. Provider metric definitions can differ, so totals are not a substitute for a provider-specific audited analytics export.
 - Apply migration 0009 after confirming 0001–0008 are already applied, then redeploy the `social-publishing` Edge Function and publish the updated `public/` directory. No live deployment or provider-account test is performed by creating this ZIP.
+
+
+## V1.18 system alignment
+
+See `SYSTEM_ALIGNMENT_V1_18_TH.md` for the shared design-system update. The shared stylesheet is loaded last on all public HTML pages to keep visual tokens consistent while preserving page-specific layouts and behavior.
+
+V1.18 also restores `public/app.js` for the shell-only feature routes and adds a `/login/` alias to the existing `login.html` page.
+
+
+## V1.19 account and system alignment
+
+See `SYSTEM_ALIGNMENT_V1_19_TH.md` for login routing, account/session handling, workspace data integration, and the unified responsive design system.

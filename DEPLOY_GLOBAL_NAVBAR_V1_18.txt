@@ -1,0 +1,10 @@
+CONNECTS.DAY V1.18 — SYSTEM ALIGNMENT
+
+- Shared dark visual system is loaded last on all public HTML pages.
+- Cyan #12B6E9 is reserved for restrained text/highlight accents; primary controls remain neutral.
+- Restored the missing shared app.js page renderer for shell-only routes.
+- Added /login/ alias to the existing login.html flow.
+- Preserved existing authentication, Supabase, publishing and reporting implementations.
+- Version marker: public/deployment-version.txt
+
+Deploy the contents of this ZIP to the repository root, then verify GitHub Actions and https://connects.day/deployment-version.txt.
