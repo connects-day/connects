@@ -158,22 +158,6 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 .connects-global-footer-legal a{font-size:11px;line-height:1.6;color:#dce3e7;text-decoration:none;transition:color .2s ease}
 .connects-global-footer-legal a:hover{color:#aeefff}
 @media(max-width:600px){.connects-global-footer{padding:18px 20px}.connects-global-footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:0}.connects-global-footer-credit{font-size:10px;min-width:0;overflow-wrap:anywhere}.connects-global-footer-legal{justify-self:end;gap:16px}.connects-global-footer-legal a{font-size:10px;white-space:nowrap}}
-
-/* Mobile polish V1.21 */
-@media(max-width:760px){
-  .cd-main-nav.cd-open{padding:14px 18px 18px;gap:10px}
-  .cd-main-nav.cd-open>a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 16px;margin:0;border:1px solid #343d43;background:#0b0e10;color:#f5f7f8;font-size:12px;letter-spacing:.07em}
-  .cd-main-nav.cd-open>.cd-join{border-color:var(--ice);background:#101619;padding:0 14px 0 16px}
-  .cd-main-nav .cd-join span{width:30px;height:30px;min-width:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#f5f5f5;color:#050505;font:700 16px/1 Arial,sans-serif}
-  .cd-footer-inner{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:9px;min-height:0}
-  .cd-footer-brand{font-size:17px;line-height:1.25}.cd-footer-copy{display:block;max-width:100%;font-size:10px;line-height:1.55;overflow-wrap:anywhere}
-  .cd-site-footer nav{display:flex;align-self:flex-start;justify-self:auto;gap:20px;margin-top:3px}
-  .stage{min-height:610px}.stage-next{width:66px;height:66px;border-radius:50%;background:#fff;color:#050505;display:flex;align-items:center;justify-content:center;font:400 30px/1 Arial,sans-serif;box-shadow:0 8px 28px #0008}
-  .stage-next:hover{background:#fff;color:#050505}
-  .hero-copy{left:6%;right:6%;gap:12px}.hero-sub{max-width:75%;font-size:11px}
-}
-@media(max-width:430px){.stage{min-height:570px}.stage-next{width:60px;height:60px;font-size:27px}.cd-site-footer{padding:18px 16px}}
-
 </style>
 <style id="connects-day-global-shell">
 .cd-site-header,.cd-site-footer{background:#050505;color:#f4f4f4;font-family:Prompt,Arial,sans-serif;box-sizing:border-box}
@@ -201,7 +185,7 @@ body{min-height:100vh}
 </style>
 </head>
 <body>
-<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true">↗</span></a></nav></div></header>
+<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header>
 
 <main>
 <section class="shell" id="ecosystem">
@@ -213,12 +197,12 @@ body{min-height:100vh}
       <div class="counter" id="counter">01 / 06</div>
     </div>
     <div class="cards-scene" id="scene">
-      <article class="feature-card" data-index="0" role="button" tabindex="0" aria-label="Discover"><div class="card-index">01 / DISCOVERY</div><div><div class="card-name">Discover</div><p class="card-desc">Explore people, content, entertainment and opportunities across one connected network.</p></div><div class="card-foot"><span>DISCOVERY</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="1" role="button" tabindex="0" aria-label="Fan"><div class="card-index">02 / COMMUNITY</div><div><div class="card-name">Fan</div><p class="card-desc">Follow artists and creators, join communities and access fan experiences.</p></div><div class="card-foot"><span>FAN EXPERIENCE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="2" role="button" tabindex="0" aria-label="Artist"><div class="card-index">03 / ARTIST</div><div><div class="card-name">Artist</div><p class="card-desc">One artist identity for singers, actors, DJs, musicians and music labels.</p></div><div class="card-foot"><span>ARTIST IDENTITY</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="3" role="button" tabindex="0" aria-label="Creator"><div class="card-index">04 / CREATOR</div><div><div class="card-name">Creator</div><p class="card-desc">Profiles for models, influencers, bloggers, publishers and digital media.</p></div><div class="card-foot"><span>CREATOR NETWORK</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="4" role="button" tabindex="0" aria-label="Experiences"><div class="card-index">05 / EXPERIENCES</div><div><div class="card-name">Experiences</div><p class="card-desc">Discover concerts, events, film and live experiences, tickets and schedules.</p></div><div class="card-foot"><span>EVENTS & LIVE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="5" role="button" tabindex="0" aria-label="Brand and Business"><div class="card-index">06 / BUSINESS</div><div><div class="card-name">Brand &amp; Business</div><p class="card-desc">Promote brands, explore industry data and connect with fans, talent and experiences.</p></div><div class="card-foot"><span>BUSINESS ECOSYSTEM</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="0" role="button" tabindex="0" aria-label="Discover"><div class="card-index">01 / DISCOVERY</div><div><div class="card-name">Discover</div><p class="card-desc">Explore people, content, entertainment and opportunities across one connected network.</p></div><div class="card-foot"><span>DISCOVERY</span><span><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></div></article>
+      <article class="feature-card" data-index="1" role="button" tabindex="0" aria-label="Fan"><div class="card-index">02 / COMMUNITY</div><div><div class="card-name">Fan</div><p class="card-desc">Follow artists and creators, join communities and access fan experiences.</p></div><div class="card-foot"><span>FAN EXPERIENCE</span><span><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></div></article>
+      <article class="feature-card" data-index="2" role="button" tabindex="0" aria-label="Artist"><div class="card-index">03 / ARTIST</div><div><div class="card-name">Artist</div><p class="card-desc">One artist identity for singers, actors, DJs, musicians and music labels.</p></div><div class="card-foot"><span>ARTIST IDENTITY</span><span><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></div></article>
+      <article class="feature-card" data-index="3" role="button" tabindex="0" aria-label="Creator"><div class="card-index">04 / CREATOR</div><div><div class="card-name">Creator</div><p class="card-desc">Profiles for models, influencers, bloggers, publishers and digital media.</p></div><div class="card-foot"><span>CREATOR NETWORK</span><span><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></div></article>
+      <article class="feature-card" data-index="4" role="button" tabindex="0" aria-label="Experiences"><div class="card-index">05 / EXPERIENCES</div><div><div class="card-name">Experiences</div><p class="card-desc">Discover concerts, events, film and live experiences, tickets and schedules.</p></div><div class="card-foot"><span>EVENTS & LIVE</span><span><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></div></article>
+      <article class="feature-card" data-index="5" role="button" tabindex="0" aria-label="Brand and Business"><div class="card-index">06 / BUSINESS</div><div><div class="card-name">Brand &amp; Business</div><p class="card-desc">Promote brands, explore industry data and connect with fans, talent and experiences.</p></div><div class="card-foot"><span>BUSINESS ECOSYSTEM</span><span><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></div></article>
     </div>
     <button class="stage-next" id="next" aria-label="Next feature">→</button>
     <div class="autoplay"><i></i><span id="play-label">AUTOPLAY ON</span></div>
@@ -230,7 +214,7 @@ body{min-height:100vh}
   <aside class="sidebar">
     <div class="side-heading"><h1 id="side-title">Discover.</h1><p id="side-category">Discovery</p></div>
     <p class="side-intro" id="side-intro">Explore the people and opportunities shaping entertainment and culture.</p>
-    <a class="primary" id="primary-link" href="#discover">Explore Discover <span>↗</span></a>
+    <a class="primary" id="primary-link" href="#discover">Explore Discover <span><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a>
     <div class="appearances">
       <div class="appearances-head"><strong>ECOSYSTEM</strong><span>06 CONNECTED AREAS</span></div>
       <div class="thumb-grid" id="thumbs">
@@ -283,7 +267,7 @@ body{min-height:100vh}
   $("counter").textContent=num+" / "+String(total).padStart(2,"0");
   $("kicker").textContent=x.kicker;$("hero-title").textContent=x.name.toUpperCase();$("hero-sub").textContent=x.desc;$("hero-number").textContent=num;
   $("side-title").textContent=x.name;$("side-category").textContent=x.cat;$("side-intro").textContent=x.intro;
-  $("primary-link").href="/global-entertainment.html#"+x.anchor;$("primary-link").innerHTML="Explore "+x.name+" <span>↗</span>";
+  $("primary-link").href="/global-entertainment.html#"+x.anchor;$("primary-link").innerHTML="Explore "+x.name+" <span><span class=\'cd-arrow-circle\' aria-hidden=\'true\'>↗</span></span>";
   thumbs.forEach((b,i)=>b.classList.toggle("active",i===current));
  }
  function restart(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&$("preview").hidden)step(current+1)},6800)}
@@ -294,7 +278,7 @@ body{min-height:100vh}
   $("preview-kicker").textContent="GLOBAL ENTERTAINMENT ECOSYSTEM";
   $("preview-number").textContent=String(n+1).padStart(2,"0")+" / 06";
   const list=x.roles.map((role)=>`<span class="demo-chip">${role}</span>`).join("");
-  $("preview-content").innerHTML=`<h2>${x.name}</h2><p class="preview-lede">${x.intro}</p><div class="demo-board"><div class="demo-board-head"><b>${x.cat.toUpperCase()}</b><span class="demo-chip">CONNECTED DOMAIN</span></div><div class="tags">${list}</div><p class="demo-message">All six areas share connected profiles, discovery and relevant information with appropriate permissions.</p></div><div class="demo-actions"><a class="preview-join" href="/global-entertainment.html#${x.anchor}">Explore this ecosystem ↗</a><a class="demo-secondary" href="/login.html">Join connects.day ↗</a></div>`;
+  $("preview-content").innerHTML=`<h2>${x.name}</h2><p class="preview-lede">${x.intro}</p><div class="demo-board"><div class="demo-board-head"><b>${x.cat.toUpperCase()}</b><span class="demo-chip">CONNECTED DOMAIN</span></div><div class="tags">${list}</div><p class="demo-message">All six areas share connected profiles, discovery and relevant information with appropriate permissions.</p></div><div class="demo-actions"><a class="preview-join" href="/global-entertainment.html#${x.anchor}">Explore this ecosystem <span class="cd-arrow-circle" aria-hidden="true">↗</span></a><a class="demo-secondary" href="/login.html">Join connects.day <span class="cd-arrow-circle" aria-hidden="true">↗</span></a></div>`;
  }
  $("prev").onclick=()=>go(current-1);$("next").onclick=()=>go(current+1);
  thumbs.forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));
