@@ -46,6 +46,45 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 @media(max-width:360px){body footer.cd-site-footer{padding-left:15px!important;padding-right:15px!important}body footer.cd-site-footer nav{gap:12px!important}}
 </style>
 
+
+<style id="cd-footer-mobile-alignment-fix-v134">
+/* V1.34: preserve left/right footer alignment on narrow screens. */
+@media (max-width: 640px) {
+  body footer.cd-site-footer .cd-footer-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    column-gap: 12px !important;
+    row-gap: 11px !important;
+    text-align: initial !important;
+  }
+  body footer.cd-site-footer .cd-footer-brand {
+    grid-column: 1 !important; grid-row: 1 !important;
+    justify-self: start !important; align-self: center !important;
+    width: max-content !important; max-width: 100% !important;
+    margin: 0 !important; text-align: left !important;
+  }
+  body footer.cd-site-footer nav {
+    grid-column: 2 !important; grid-row: 1 !important;
+    justify-self: end !important; align-self: center !important;
+    width: max-content !important; margin: 0 !important;
+    text-align: right !important;
+  }
+  body footer.cd-site-footer .cd-footer-copy {
+    grid-column: 1 / -1 !important; grid-row: 2 !important;
+    justify-self: stretch !important; width: 100% !important;
+    margin: 0 !important; text-align: center !important;
+  }
+}
+@media (max-width: 380px) {
+  body footer.cd-site-footer { padding-left: 15px !important; padding-right: 15px !important; }
+  body footer.cd-site-footer .cd-footer-inner { column-gap: 8px !important; }
+  body footer.cd-site-footer nav { gap: 12px !important; }
+}
+</style>
+
 </head><body>
 <header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header><main class="wrap"><section class="hero"><div class="eyebrow">CREATOR OPERATIONS</div><h1>Publishing studio.</h1><p class="lede">Create a post job, review its status, publish when ready, and collect metrics returned by the connected platform. API capabilities vary by provider and approval status.</p></section><div class="notice" id="notice" role="status" aria-live="polite">Checking your session…</div><section class="panel"><h2>Create publishing job</h2><form id="composer"><div class="fields"><div class="field"><label for="provider">Platform</label><select id="provider"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="x">X</option><option value="facebook">Facebook</option><option value="youtube">YouTube</option><option value="soundcloud">SoundCloud</option></select></div><div class="field"><label for="type">Content type</label><select id="type"><option value="text">Text</option><option value="image">Image</option><option value="video">Video</option><option value="audio">Audio</option></select></div><div class="field full"><label for="caption">Caption / description</label><textarea id="caption" maxlength="5000" placeholder="Write your caption…"></textarea></div><div class="field full"><label for="media">Public media URL (HTTPS), if required</label><input id="media" type="url" placeholder="https://…"><span class="hint">Instagram image and TikTok video publishing require a publicly accessible URL. TikTok also requires a verified domain.</span></div><div class="field"><label for="privacy">TikTok privacy level</label><select id="privacy"><option value="">Select only if publishing to TikTok</option><option value="PUBLIC_TO_EVERYONE">Public</option><option value="MUTUAL_FOLLOW_FRIENDS">Friends</option><option value="SELF_ONLY">Only me</option></select></div><div class="field"><label for="schedule">Schedule time (local time)</label><input id="schedule" type="datetime-local"></div></div><p class="hint">Unsupported formats remain visible as failed jobs with a clear reason; the system will not report a post as published unless the provider confirms it.</p><button class="btn" id="create" type="submit">Create post job</button></form></section><section class="panel"><div class="jobtop"><h2>Publishing history</h2><button class="btn alt" id="refresh" type="button">Refresh</button></div><div class="jobs" id="jobs"><p class="hint">Loading jobs…</p></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script>

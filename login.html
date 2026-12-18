@@ -62,11 +62,50 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 @media(max-width:360px){body footer.cd-site-footer{padding-left:15px!important;padding-right:15px!important}body footer.cd-site-footer nav{gap:12px!important}}
 </style>
 
+
+<style id="cd-footer-mobile-alignment-fix-v134">
+/* V1.34: preserve left/right footer alignment on narrow screens. */
+@media (max-width: 640px) {
+  body footer.cd-site-footer .cd-footer-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    column-gap: 12px !important;
+    row-gap: 11px !important;
+    text-align: initial !important;
+  }
+  body footer.cd-site-footer .cd-footer-brand {
+    grid-column: 1 !important; grid-row: 1 !important;
+    justify-self: start !important; align-self: center !important;
+    width: max-content !important; max-width: 100% !important;
+    margin: 0 !important; text-align: left !important;
+  }
+  body footer.cd-site-footer nav {
+    grid-column: 2 !important; grid-row: 1 !important;
+    justify-self: end !important; align-self: center !important;
+    width: max-content !important; margin: 0 !important;
+    text-align: right !important;
+  }
+  body footer.cd-site-footer .cd-footer-copy {
+    grid-column: 1 / -1 !important; grid-row: 2 !important;
+    justify-self: stretch !important; width: 100% !important;
+    margin: 0 !important; text-align: center !important;
+  }
+}
+@media (max-width: 380px) {
+  body footer.cd-site-footer { padding-left: 15px !important; padding-right: 15px !important; }
+  body footer.cd-site-footer .cd-footer-inner { column-gap: 8px !important; }
+  body footer.cd-site-footer nav { gap: 12px !important; }
+}
+</style>
+
 </head><body>
 <header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header>
 <main class="login-wrap"><section class="login-card"><div class="login-eyebrow">YOUR GLOBAL CONNECTION STARTS HERE</div><h1 id="form-title">Join connects.day.</h1><p>Connect with the global entertainment ecosystem. Sign in or create your account to continue.</p>
 <div class="login-tabs" role="tablist"><button type="button" id="signin-tab" aria-selected="true">Sign in</button><button type="button" id="signup-tab" aria-selected="false">Create account</button></div>
-<form class="login-form" id="auth-form"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="password">Password</label><div class="password-control"><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><button class="password-toggle" id="password-toggle" type="button" aria-controls="password" aria-pressed="false">โชว์</button></div><button class="login-submit" id="submit-btn" type="submit">Sign in</button></form>
+<form class="login-form" id="auth-form"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"><label for="password">Password</label><div class="password-control"><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"><button class="password-toggle" id="password-toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Show password" title="Show password">Show</button></div><button class="login-submit" id="submit-btn" type="submit">Sign in</button></form>
 <div class="socials"><button class="social-btn" type="button" data-provider="google">Google</button><button class="social-btn" type="button" data-provider="facebook">Facebook</button><button class="social-btn" type="button" data-provider="twitter">X</button></div>
 <div class="login-status" id="status" role="status" aria-live="polite"></div><p class="login-note">Social sign-in requires the provider to be enabled in your Supabase project.</p></section></main>
 <footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
@@ -75,7 +114,7 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 <script>
 (()=>{const cfg=window.CONNECTCS_CONFIG||{};const url=cfg.SUPABASE_URL;const key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;const status=document.getElementById('status');let mode='signin';let client=null;
 if(window.supabase&&url&&key&&!url.includes('YOUR_')&&!key.includes('YOUR_'))client=window.supabase.createClient(url,key);
-const passwordInput=document.getElementById('password'),passwordToggle=document.getElementById('password-toggle');passwordToggle.addEventListener('click',()=>{const show=passwordInput.type==='password';passwordInput.type=show?'text':'password';passwordToggle.textContent=show?'ซ่อน':'โชว์';passwordToggle.setAttribute('aria-pressed',String(show));passwordToggle.setAttribute('aria-label',show?'ซ่อนรหัสผ่าน':'โชว์รหัสผ่าน')});
+const passwordInput=document.getElementById('password'),passwordToggle=document.getElementById('password-toggle');passwordToggle.addEventListener('click',()=>{const show=passwordInput.type==='password';passwordInput.type=show?'text':'password';passwordToggle.textContent=show?'Hide':'Show';passwordToggle.setAttribute('aria-pressed',String(show));passwordToggle.setAttribute('aria-label',show?'Hide password':'Show password');passwordToggle.setAttribute('title',show?'Hide password':'Show password')});
 const tabs=[document.getElementById('signin-tab'),document.getElementById('signup-tab')];function setMode(next){mode=next;tabs[0].setAttribute('aria-selected',String(mode==='signin'));tabs[1].setAttribute('aria-selected',String(mode==='signup'));document.getElementById('form-title').textContent=mode==='signin'?'Welcome back.':'Create your account.';document.getElementById('submit-btn').textContent=mode==='signin'?'Sign in':'Create account';document.getElementById('password').autocomplete=mode==='signin'?'current-password':'new-password';status.textContent=''}tabs[0].onclick=()=>setMode('signin');tabs[1].onclick=()=>setMode('signup');
 document.getElementById('auth-form').addEventListener('submit',async e=>{e.preventDefault();if(!client){status.textContent='Authentication is not configured yet. Add your Supabase URL and publishable key in config.js.';return}const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;status.textContent='Please wait…';const result=mode==='signin'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{emailRedirectTo:(cfg.SITE_URL||location.origin)+'/member-workspace.html'}});if(result.error){status.textContent=result.error.message;return}if(mode==='signup'&&!result.data.session){status.textContent='Account created. Check your email to confirm your address.';return}location.href='/member-workspace.html'});
 document.querySelectorAll('[data-provider]').forEach(b=>b.addEventListener('click',async()=>{if(!client){status.textContent='Authentication is not configured yet. Add your Supabase URL and publishable key in config.js.';return}status.textContent='Redirecting…';const {error}=await client.auth.signInWithOAuth({provider:b.dataset.provider,options:{redirectTo:(cfg.SITE_URL||location.origin)+'/member-workspace.html'}});if(error)status.textContent=error.message}));

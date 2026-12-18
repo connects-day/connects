@@ -63,6 +63,45 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 @media(max-width:360px){body footer.cd-site-footer{padding-left:15px!important;padding-right:15px!important}body footer.cd-site-footer nav{gap:12px!important}}
 </style>
 
+
+<style id="cd-footer-mobile-alignment-fix-v134">
+/* V1.34: preserve left/right footer alignment on narrow screens. */
+@media (max-width: 640px) {
+  body footer.cd-site-footer .cd-footer-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    grid-template-rows: auto auto !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    column-gap: 12px !important;
+    row-gap: 11px !important;
+    text-align: initial !important;
+  }
+  body footer.cd-site-footer .cd-footer-brand {
+    grid-column: 1 !important; grid-row: 1 !important;
+    justify-self: start !important; align-self: center !important;
+    width: max-content !important; max-width: 100% !important;
+    margin: 0 !important; text-align: left !important;
+  }
+  body footer.cd-site-footer nav {
+    grid-column: 2 !important; grid-row: 1 !important;
+    justify-self: end !important; align-self: center !important;
+    width: max-content !important; margin: 0 !important;
+    text-align: right !important;
+  }
+  body footer.cd-site-footer .cd-footer-copy {
+    grid-column: 1 / -1 !important; grid-row: 2 !important;
+    justify-self: stretch !important; width: 100% !important;
+    margin: 0 !important; text-align: center !important;
+  }
+}
+@media (max-width: 380px) {
+  body footer.cd-site-footer { padding-left: 15px !important; padding-right: 15px !important; }
+  body footer.cd-site-footer .cd-footer-inner { column-gap: 8px !important; }
+  body footer.cd-site-footer nav { gap: 12px !important; }
+}
+</style>
+
 </head>
 <body>
 <header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header><div id="app"><main class="static-content"><p>Loading connects.day…</p></main></div><footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>

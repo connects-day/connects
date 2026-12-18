@@ -1,2 +1,2 @@
-CONNECTS.DAY V1.33
-Footer alignment: connects.day left / by T POP ENTERTAINMENT CONNECTS CO., LTD. centered / Privacy and Terms right
+CONNECTS.DAY V1.35
+Password visibility control: inline Show / Hide toggle inside the password field, available on desktop and mobile.
