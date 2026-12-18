@@ -176,12 +176,12 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
       <div class="counter" id="counter">01 / 06</div>
     </div>
     <div class="cards-scene" id="scene">
-      <article class="feature-card" data-index="0" role="button" tabindex="0" aria-label="Preview Discover"><div class="card-index">01</div><div><div class="card-name">Discover.</div><p class="card-desc">Find the right people, talent and opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="1" role="button" tabindex="0" aria-label="Preview Fan"><div class="card-index">02</div><div><div class="card-name">Fan.</div><p class="card-desc">Belong, participate and support.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="2" role="button" tabindex="0" aria-label="Preview Artist"><div class="card-index">03</div><div><div class="card-name">Artist.</div><p class="card-desc">Manage your profile, releases and audience.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="3" role="button" tabindex="0" aria-label="Preview Creator"><div class="card-index">04</div><div><div class="card-name">Creator.</div><p class="card-desc">Turn your work into opportunity.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="4" role="button" tabindex="0" aria-label="Preview Experiences"><div class="card-index">05</div><div><div class="card-name">Experiences.</div><p class="card-desc">Bring culture to life through events.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
-      <article class="feature-card" data-index="5" role="button" tabindex="0" aria-label="Preview Brand and Business"><div class="card-index">06</div><div><div class="card-name">Brand &amp; Business.</div><p class="card-desc">Build partnerships, campaigns and business opportunities.</p></div><div class="card-foot"><span>EXPLORE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="0" role="button" tabindex="0" aria-label="Discover"><div class="card-index">01 / DISCOVERY</div><div><div class="card-name">Discover</div><p class="card-desc">Explore people, content, entertainment and opportunities across one connected network.</p></div><div class="card-foot"><span>DISCOVERY</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="1" role="button" tabindex="0" aria-label="Fan"><div class="card-index">02 / COMMUNITY</div><div><div class="card-name">Fan</div><p class="card-desc">Follow artists and creators, join communities and access fan experiences.</p></div><div class="card-foot"><span>FAN EXPERIENCE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="2" role="button" tabindex="0" aria-label="Artist"><div class="card-index">03 / ARTIST</div><div><div class="card-name">Artist</div><p class="card-desc">One artist identity for singers, actors, DJs, musicians and music labels.</p></div><div class="card-foot"><span>ARTIST IDENTITY</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="3" role="button" tabindex="0" aria-label="Creator"><div class="card-index">04 / CREATOR</div><div><div class="card-name">Creator</div><p class="card-desc">Profiles for models, influencers, bloggers, publishers and digital media.</p></div><div class="card-foot"><span>CREATOR NETWORK</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="4" role="button" tabindex="0" aria-label="Experiences"><div class="card-index">05 / EXPERIENCES</div><div><div class="card-name">Experiences</div><p class="card-desc">Discover concerts, events, film and live experiences, tickets and schedules.</p></div><div class="card-foot"><span>EVENTS & LIVE</span><span>↗</span></div></article>
+      <article class="feature-card" data-index="5" role="button" tabindex="0" aria-label="Brand and Business"><div class="card-index">06 / BUSINESS</div><div><div class="card-name">Brand &amp; Business</div><p class="card-desc">Promote brands, explore industry data and connect with fans, talent and experiences.</p></div><div class="card-foot"><span>BUSINESS ECOSYSTEM</span><span>↗</span></div></article>
     </div>
     <button class="stage-next" id="next" aria-label="Next feature">→</button>
     <div class="autoplay"><i></i><span id="play-label">AUTOPLAY ON</span></div>
@@ -195,7 +195,7 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
     <p class="side-intro" id="side-intro">Explore the people and opportunities shaping entertainment and culture.</p>
     <a class="primary" id="primary-link" href="#discover">Explore Discover <span>↗</span></a>
     <div class="appearances">
-      <div class="appearances-head"><strong>ECOSYSTEM</strong><span>06 EXPERIENCES</span></div>
+      <div class="appearances-head"><strong>ECOSYSTEM</strong><span>06 CONNECTED AREAS</span></div>
       <div class="thumb-grid" id="thumbs">
         <button class="thumb active" data-go="0"><small>01</small><b>Discover</b></button>
         <button class="thumb" data-go="1"><small>02</small><b>Fan</b></button>
@@ -222,7 +222,7 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 <div class="preview-backdrop" id="preview" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
   <div class="preview-panel">
     <button class="preview-close" id="preview-close" type="button" aria-label="Close preview">×</button>
-    <div class="preview-meta"><span id="preview-kicker">FEATURE PREVIEW</span><span id="preview-number">01 / 06</span></div>
+    <div class="preview-meta"><span id="preview-kicker">FEATURE PREVIEW</span><span id="preview-number">01 / 08</span></div>
     <div class="preview-content" id="preview-content"></div>
   </div>
 </div>
@@ -230,63 +230,40 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 <script>
 (() => {
  const data=[
-  {name:"Discover.",cat:"Discovery",kicker:"01 / DISCOVERY",desc:"A better way to find the right people.",intro:"Explore people, talent and opportunities across CONNECTCS.",role:"fan"},
-  {name:"Fan.",cat:"Fan Community",kicker:"02 / COMMUNITY",desc:"Belong, participate and support.",intro:"Follow artists, join communities and save experiences.",role:"fan"},
-  {name:"Artist.",cat:"Artist Workspace",kicker:"03 / ARTIST",desc:"Own your profile, releases and audience.",intro:"Manage your artist identity, releases and booking enquiries.",role:"artist"},
-  {name:"Creator.",cat:"Creator Studio",kicker:"04 / CREATOR",desc:"Turn your work into opportunity.",intro:"Build a portfolio, manage briefs and connect with partners.",role:"creator"},
-  {name:"Experiences.",cat:"Live Experiences",kicker:"05 / EXPERIENCES",desc:"Bring culture to life through events.",intro:"Discover events or manage schedules and attendee activity.",role:"organizer"},
-  {name:"Brand & Business.",cat:"Brand & Business",kicker:"06 / BRAND & BUSINESS",desc:"Build partnerships, campaigns and business opportunities.",intro:"Discover partners, manage briefs and organize opportunities.",role:"brand"}
+  {name:"Discover",cat:"Entertainment Discovery",kicker:"01 / DISCOVERY",desc:"Discover people, stories and experiences across entertainment.",intro:"Explore artists, creators, fans, music, film, live events, brands and business opportunities from one connected discovery point.",anchor:"discover",roles:["Artists & Talent","Fans & Communities","Creators & Media","Music & Audio","Film & Live Events","Brands & Business"]},
+  {name:"Fan",cat:"Fan Experience & Community",kicker:"02 / COMMUNITY",desc:"Follow what you love. Be part of the experience.",intro:"A space for the public to create a Fan account, follow singers, actors, DJs and creators, join communities, discover updates and access fan experiences.",anchor:"fan",roles:["Fan Profiles","Follow Artists & Creators","Fan Communities","Updates & Exclusive Content","Fan Activities","Fan Engagement"]},
+  {name:"Artist",cat:"Artist Identity & Music Ecosystem",kicker:"03 / ARTIST",desc:"One connected identity for every artist career.",intro:"For singers, musicians, actors, performers, DJs and music labels. Profiles connect roles, credits, releases, discography and authorized external music and social platforms.",anchor:"artist",roles:["Singers & Musicians","Actors & Performers","DJs & Producers","Music Labels","Discography & Releases","Spotify · Apple Music · SoundCloud · YouTube Music"]},
+  {name:"Creator",cat:"Creator & Digital Media",kicker:"04 / CREATOR",desc:"Make creative work discoverable and connected.",intro:"For models, influencers, bloggers, online media, publishers and content creators. Bring portfolios, channels, content, audience context and collaborations together.",anchor:"creator",roles:["Models & Fashion","Influencers","Bloggers & Publishers","Online Media Pages","Content Creators","Social Channels & Portfolios"]},
+  {name:"Experiences",cat:"Events, Film & Live Experiences",kicker:"05 / EXPERIENCES",desc:"Find, attend and experience entertainment.",intro:"A connected destination for online and offline experiences including concerts, events, film, screenings and live shows, with event schedules, ticket sales and reservations where enabled.",anchor:"experiences",roles:["Concerts & Festivals","Film & Screenings","Live Shows & Streams","Online & Offline Events","Tickets & Reservations","Event Calendars & Schedules"]},
+  {name:"Brand & Business",cat:"Entertainment Industry & Business",kicker:"06 / BUSINESS",desc:"Connect brands, audiences, talent and opportunities.",intro:"For brands, agencies, companies, labels, organizers and industry partners to promote businesses, explore permitted data and insights, discover talent and creators, and build campaigns, partnerships and global business connections.",anchor:"business",roles:["Brands & Agencies","Entertainment Companies","Talent & Creator Discovery","Campaigns & Partnerships","Audience & Industry Insights","Global Business Opportunities"]}
  ];
  const cards=[...document.querySelectorAll(".feature-card")], thumbs=[...document.querySelectorAll(".thumb")], $=id=>document.getElementById(id);
  let current=0,timer=null,paused=false;
- const roleUrl=role=>"/login/?role="+encodeURIComponent(role);
  function render(){
-  cards.forEach((el,i)=>{const d=(i-current+6)%6;el.className="feature-card "+(d===0?"pos-center":d===1?"pos-right":d===5?"pos-left":d===2?"pos-farright":d===4?"pos-farleft":"hidden");});
-  const x=data[current];$("counter").textContent=String(current+1).padStart(2,"0")+" / 06";
-  $("kicker").textContent=x.kicker;$("hero-title").textContent=x.name.toUpperCase();$("hero-sub").textContent=x.desc;$("hero-number").textContent=String(current+1).padStart(2,"0");
+  const total=data.length;
+  cards.forEach((el,i)=>{const d=(i-current+total)%total;el.className="feature-card "+(d===0?"pos-center":d===1?"pos-right":d===total-1?"pos-left":d===2?"pos-farright":d===total-2?"pos-farleft":"hidden");});
+  const x=data[current],num=String(current+1).padStart(2,"0");
+  $("counter").textContent=num+" / "+String(total).padStart(2,"0");
+  $("kicker").textContent=x.kicker;$("hero-title").textContent=x.name.toUpperCase();$("hero-sub").textContent=x.desc;$("hero-number").textContent=num;
   $("side-title").textContent=x.name;$("side-category").textContent=x.cat;$("side-intro").textContent=x.intro;
-  $("primary-link").href="#preview";$("primary-link").innerHTML="See live preview <span>↗</span>";
+  $("primary-link").href="/global-entertainment.html#"+x.anchor;$("primary-link").innerHTML="Explore "+x.name+" <span>↗</span>";
   thumbs.forEach((b,i)=>b.classList.toggle("active",i===current));
  }
  function restart(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&$("preview").hidden)step(current+1)},6800)}
- function step(n){current=(n+6)%6;render()}
+ function step(n){current=(n+data.length)%data.length;render()}
  function go(n){step(n);restart()}
- function openPreview(n=current,addon=""){
-  current=n;render();$("preview").hidden=false;clearInterval(timer);
-  $("preview-kicker").textContent=addon?"OPTIONAL PAID TOOL":"FEATURE PREVIEW";$("preview-number").textContent=String(n+1).padStart(2,"0")+" / 06";
-  const signup=(r,label)=>`<a class="preview-join" href="${roleUrl(r)}">${label} ↗</a>`;
-  const row=(title,sub,action,attr)=>`<div class="demo-row"><div><strong>${title}</strong><small>${sub}</small></div><button type="button" ${attr}>${action}</button></div>`;
-  const common=(title,desc,tag,body,ctas)=>`<h2>${title}</h2><p class="preview-lede">${desc}</p><div class="demo-board"><div class="demo-board-head"><b>${tag}</b><span class="demo-chip">SAMPLE WORKSPACE</span></div>${body}<div class="demo-message" id="demo-message"></div></div><div class="demo-actions">${ctas}</div>`;
-  let body="";
-  const views=[
-   {title:"Discover what matters.",desc:"Search a sample network of creators, artists, events and business opportunities.",tag:"NETWORK DISCOVERY",body:`<input class="demo-search" id="demo-search" placeholder="Search creators, artists or events…"><div class="demo-list" id="demo-results">${row("Mira Studio","Creator · Bangkok","View profile",'data-demo="Mira Studio"')}${row("Northside Live","Event · Music","View event",'data-demo="Northside Live"')}${row("Orbit Records","Artist · Label","View profile",'data-demo="Orbit Records"')}</div>`,cta:signup("fan","Join free to connect")},
-   {title:"Your culture, your community.",desc:"Follow artists, join communities, save events and take part in the things you love.",tag:"FAN COMMUNITY",body:`<div class="demo-stats"><div class="demo-stat"><b>12</b><small>Following</small></div><div class="demo-stat"><b>04</b><small>Communities</small></div><div class="demo-stat"><b>03</b><small>Saved events</small></div></div><div class="demo-list" style="margin-top:12px">${row("Indie Music Circle","Community · 2.4k members","Follow",'data-toggle="follow"')}${row("Mira Studio","Artist updates · New release","Follow",'data-toggle="follow"')}</div>`,cta:signup("fan","Create free Fan account")},
-   {title:"Your artist workspace.",desc:"Manage your public identity, releases, audience and booking enquiries.",tag:"ARTIST OVERVIEW",body:`<div class="demo-stats"><div class="demo-stat"><b>8.4k</b><small>Profile views</small></div><div class="demo-stat"><b>1.2k</b><small>Followers</small></div><div class="demo-stat"><b>06</b><small>Releases</small></div></div><div class="demo-list" style="margin-top:12px">${row("Midnight Drive — Single","Release · Published","Manage",'data-demo="Release manager"')}${row("Booking availability","Next available · 18 Jan","Edit",'data-demo="Availability editor"')}</div>`,cta:signup("artist","Create free Artist account")},
-   {title:"Make your work discoverable.",desc:"Build a creator portfolio, organize brand enquiries and keep campaign deliverables together.",tag:"CREATOR STUDIO",body:`<div class="demo-stats"><div class="demo-stat"><b>18.6k</b><small>Sample reach</small></div><div class="demo-stat"><b>4.8%</b><small>Engagement</small></div><div class="demo-stat"><b>03</b><small>Open briefs</small></div></div><div class="demo-list" style="margin-top:12px">${row("Summer Culture Campaign","Brand brief · Reviewing","Open brief",'data-demo="Campaign brief"')}${row("Creator Media Kit","Portfolio · Draft","Preview kit",'data-demo="Media kit preview"')}</div>`,cta:signup("creator","Create free Creator account")},
-   {title:"Bring experiences to life.",desc:"Discover events as a fan, or create and manage experiences as an organizer.",tag:"UPCOMING EXPERIENCES",body:`<div class="demo-list">${row("Culture Connect Live","Bangkok · 24 Jan","I'm interested",'data-toggle="interest"')}${row("Creator Meet-up","Online · 29 Jan","I'm interested",'data-toggle="interest"')}${row("Indie Night Market","Bangkok · 02 Feb","I'm interested",'data-toggle="interest"')}</div>`,cta:`${signup("organizer","Create free Organizer account")}<a class="demo-secondary" href="${roleUrl("fan")}">Join as a Fan</a>`},
-   {title:"From partnership to performance.",desc:"A shared workspace for brands and businesses to build briefs, shortlist partners and track campaign activity.",tag:"CAMPAIGN WORKSPACE",body:`<div class="demo-stats"><div class="demo-stat"><b>03</b><small>Active campaigns</small></div><div class="demo-stat"><b>12</b><small>Shortlisted partners</small></div><div class="demo-stat"><b>76%</b><small>Deliverables tracked</small></div></div><div class="demo-list" style="margin-top:12px">${row("New Product Launch","Campaign · In progress","Open",'data-demo="Campaign overview"')}${row("Creator shortlist","12 potential partners","View list",'data-demo="Partner shortlist"')}</div>`,cta:`${signup("brand","Create free Brand account")}<a class="demo-secondary" href="${roleUrl("business")}">Join as Business</a>`}
-  ];
-  const v=views[n];
-  const paidOptions=[
-   ["Featured discovery placement","Boost a listing or profile for stronger placement.","Visibility Boost"],
-   ["Fan membership extras","Optional paid fan experiences, community perks and exclusive access.","Fan Extras"],
-   ["Artist promotion","Promote releases, profile visibility and booking opportunities.","Artist Promotion"],
-   ["Creator campaign tools","Boost portfolio visibility and access enhanced campaign insights.","Creator Boost & Insights"],
-   ["Event promotion","Promote an experience and access attendee and campaign reporting.","Event Promotion & Reports"],
-   ["Campaign advertising","Run sponsored placements and unlock campaign analytics and exports.","Ads & Business Intelligence"]
-  ][n];
-  const paidBlock=`<div class="addon-callout"><b>Optional tools for this feature</b><p>${paidOptions[0]} — ${paidOptions[1]} Pricing and availability are shown inside your workspace before purchase.</p><p style="margin-top:8px;color:#aeefff">${paidOptions[2]}</p></div>`;
-  const signupRole=n===5?"brand":(n===4?"organizer":(n===2?"artist":(n===3?"creator":"fan")));
-  const freeCta=`<a class="preview-join" href="${roleUrl(signupRole)}">Create free ${signupRole} account ↗</a>`;
-  $("preview-content").innerHTML=common(v.title,v.desc,v.tag,v.body+paidBlock,freeCta+(n===5?`<a class="demo-secondary" href="${roleUrl("business")}">Join as Business ↗</a>`:""));
-  $("preview-content").querySelectorAll("[data-demo]").forEach(b=>b.onclick=()=>{$("demo-message").textContent=b.dataset.demo+" opened in this interactive sample."});
-  $("preview-content").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));b.textContent=on?(b.dataset.toggle==="follow"?"Following":"Interested ✓"):(b.dataset.toggle==="follow"?"Follow":"I'm interested");$("demo-message").textContent=on?"Saved in this sample preview.":"Removed from this sample preview."});
-  const search=$("demo-search");if(search)search.oninput=()=>{const q=search.value.toLowerCase();document.querySelectorAll("#demo-results .demo-row").forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));$("demo-message").textContent="Filtering sample network…"};
+ function openPreview(n=current){
+  current=n;render();const x=data[n];$("preview").hidden=false;clearInterval(timer);
+  $("preview-kicker").textContent="GLOBAL ENTERTAINMENT ECOSYSTEM";
+  $("preview-number").textContent=String(n+1).padStart(2,"0")+" / 06";
+  const list=x.roles.map((role)=>`<span class="demo-chip">${role}</span>`).join("");
+  $("preview-content").innerHTML=`<h2>${x.name}</h2><p class="preview-lede">${x.intro}</p><div class="demo-board"><div class="demo-board-head"><b>${x.cat.toUpperCase()}</b><span class="demo-chip">CONNECTED DOMAIN</span></div><div class="tags">${list}</div><p class="demo-message">All six areas share connected profiles, discovery and relevant information with appropriate permissions.</p></div><div class="demo-actions"><a class="preview-join" href="/global-entertainment.html#${x.anchor}">Explore this ecosystem ↗</a><a class="demo-secondary" href="/login/">Join connects.day ↗</a></div>`;
  }
  $("prev").onclick=()=>go(current-1);$("next").onclick=()=>go(current+1);
  thumbs.forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));
  cards.forEach((c,i)=>{c.onclick=()=>openPreview(i);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPreview(i)}}});
- $("primary-link").onclick=e=>{e.preventDefault();openPreview(current)};
+ $("primary-link").onclick=e=>{e.preventDefault();GenUIFallback();};
+ function GenUIFallback(){window.location.href="/global-entertainment.html#"+data[current].anchor}
  $("preview-close").onclick=()=>{$("preview").hidden=true;restart()};
  $("preview").onclick=e=>{if(e.target===$("preview")){$("preview").hidden=true;restart()}};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("preview").hidden){$("preview").hidden=true;restart()}});
