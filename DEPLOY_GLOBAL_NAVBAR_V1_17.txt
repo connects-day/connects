@@ -1,0 +1,18 @@
+CONNECTS.DAY V1.17 — GLOBAL NAVIGATION / FOOTER
+
+This ZIP is structured as a GitHub repository root. Upload the CONTENTS of this ZIP to the root of the existing repository (not the ZIP's containing folder).
+
+Single source of truth:
+- public/index.html provides the canonical Header, Footer, shared CSS, and mobile-menu behavior.
+- All 18 HTML pages now contain the exact same Header/Footer markup, CSS, and menu behavior from public/index.html.
+- Page-specific content and page-specific scripts are preserved.
+
+Deploy:
+1. Replace the repository files with the contents of this ZIP. Keep .github/ and public/ at repository root.
+2. Commit and push to main.
+3. GitHub Actions must run the workflow in .github/workflows/pages.yml and deploy the public/ directory.
+4. Confirm Actions is green, then open https://connects.day/deployment-version.txt. It must display V1.17.
+5. Open https://connects.day/login/ and hard-refresh (Ctrl+Shift+R).
+
+Important diagnostic:
+If deployment-version.txt does NOT show V1.17 after a successful deployment, the live domain is not serving this repository's GitHub Pages deployment (for example, another Pages project, Worker/route, or deployment target is serving the domain). A source ZIP alone cannot change Cloudflare routing.

@@ -1,0 +1,2 @@
+CONNECTS.DAY GLOBAL NAVBAR + FOOTER V1.17
+Source of truth: public/index.html
