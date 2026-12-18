@@ -287,5 +287,89 @@ body{width:100%;max-width:100%;min-width:320px;overflow-x:clip}
 })();
 
 </script>
+<style id="connects-day-v1-28-final-overrides">
+/* CONNECTS.DAY V1.28 — editorial legal layout, centered footer, properly spaced compact arrows */
+.cd-arrow-circle{
+  box-sizing:border-box!important;display:inline-flex!important;position:relative!important;
+  width:18px!important;height:18px!important;min-width:18px!important;max-width:18px!important;
+  flex:0 0 18px!important;border-radius:50%!important;padding:0!important;margin:0 .48em!important;
+  vertical-align:middle!important;align-items:center!important;justify-content:center!important;
+  background:#f7f8f8!important;color:transparent!important;font-size:0!important;line-height:0!important;
+  overflow:hidden!important;transform:none!important;box-shadow:none!important;
+}
+.cd-arrow-circle::before{content:""!important;position:absolute!important;left:4px!important;top:50%!important;width:8px!important;height:1px!important;background:#08090a!important;transform:translateY(-50%)!important}
+.cd-arrow-circle::after{content:""!important;position:absolute!important;left:9px!important;top:50%!important;width:4px!important;height:4px!important;border-top:1px solid #08090a!important;border-right:1px solid #08090a!important;background:transparent!important;transform:translateY(-50%) rotate(45deg)!important}
+/* Contextual sizing: cards and navigation get a slightly larger but still restrained control. */
+.feature-card .cd-arrow-circle,.cd-main-nav .cd-arrow-circle,.card-foot .cd-arrow-circle{width:23px!important;height:23px!important;min-width:23px!important;max-width:23px!important;flex-basis:23px!important;margin:0!important}
+.feature-card .cd-arrow-circle::before,.cd-main-nav .cd-arrow-circle::before,.card-foot .cd-arrow-circle::before{left:6px!important;width:10px!important}
+.feature-card .cd-arrow-circle::after,.cd-main-nav .cd-arrow-circle::after,.card-foot .cd-arrow-circle::after{left:12px!important;width:5px!important;height:5px!important}
+.cd-main-nav .cd-join{gap:16px!important}
+.cd-site-footer{padding:30px clamp(20px,5vw,72px) 26px!important}
+.cd-footer-inner{width:min(1440px,100%)!important;margin:0 auto!important;display:grid!important;grid-template-columns:1fr auto 1fr!important;align-items:center!important;column-gap:24px!important;row-gap:14px!important}
+.cd-footer-brand{justify-self:start!important}
+.cd-footer-copy{display:block!important;justify-self:center!important;text-align:center!important;max-width:620px!important;width:100%!important;font-size:11px!important;line-height:1.65!important;letter-spacing:.025em!important;color:#aeb8bd!important;white-space:normal!important}
+.cd-footer-inner nav{justify-self:end!important;display:flex!important;align-items:center!important;gap:22px!important}
+.cd-footer-inner nav a{white-space:nowrap!important}
+/* Legal pages: measured reading column and deliberate typographic rhythm. */
+body.cd-privacy-page,body.cd-terms-page{background:#050505!important;color:#f4f5f5!important}
+body.cd-privacy-page #app .static-content,body.cd-terms-page #app .static-content{
+  box-sizing:border-box!important;width:min(880px,calc(100% - 64px))!important;max-width:880px!important;
+  margin:0 auto!important;padding:clamp(58px,7vw,94px) 0 clamp(76px,9vw,120px)!important;
+  min-height:72vh!important;color:#eef1f2!important
+}
+body.cd-privacy-page #app .static-content h1,body.cd-terms-page #app .static-content h1{
+  max-width:760px!important;margin:0 0 28px!important;font-size:clamp(42px,6vw,68px)!important;
+  line-height:1.02!important;letter-spacing:-.055em!important;font-weight:650!important;color:#f5f6f6!important;text-wrap:balance!important
+}
+body.cd-privacy-page #app .static-content h2,body.cd-terms-page #app .static-content h2{
+  margin:52px 0 17px!important;padding-top:4px!important;font-size:clamp(22px,2.7vw,30px)!important;
+  line-height:1.25!important;letter-spacing:-.035em!important;font-weight:600!important;color:#f2f5f5!important
+}
+body.cd-privacy-page #app .static-content h3,body.cd-terms-page #app .static-content h3{
+  margin:30px 0 11px!important;font-size:17px!important;line-height:1.4!important;font-weight:600!important;color:#e9eff0!important
+}
+body.cd-privacy-page #app .static-content p,body.cd-terms-page #app .static-content p,
+body.cd-privacy-page #app .static-content li,body.cd-terms-page #app .static-content li{
+  max-width:72ch!important;font-size:15px!important;line-height:1.9!important;letter-spacing:.005em!important;color:#b9c2c6!important
+}
+body.cd-privacy-page #app .static-content p,body.cd-terms-page #app .static-content p{margin:0 0 19px!important}
+body.cd-privacy-page #app .static-content ul,body.cd-terms-page #app .static-content ul,
+body.cd-privacy-page #app .static-content ol,body.cd-terms-page #app .static-content ol{padding-left:25px!important;margin:14px 0 28px!important}
+body.cd-privacy-page #app .static-content li,body.cd-terms-page #app .static-content li{padding-left:6px!important;margin:0 0 11px!important}
+body.cd-privacy-page #app .static-content a,body.cd-terms-page #app .static-content a{color:#aeefff!important;text-underline-offset:4px;overflow-wrap:anywhere}
+body.cd-privacy-page #app .static-content hr,body.cd-terms-page #app .static-content hr{border:0!important;border-top:1px solid #293238!important;margin:42px 0!important}
+body.cd-privacy-page #app .static-content .static-card,body.cd-terms-page #app .static-content .static-card{
+  box-sizing:border-box!important;padding:clamp(24px,3.5vw,38px)!important;margin:28px 0!important;
+  border:1px solid #293238!important;border-radius:12px!important;background:#0c0f10!important;box-shadow:none!important
+}
+body.cd-privacy-page #app .static-content table,body.cd-terms-page #app .static-content table{display:block!important;max-width:100%!important;overflow-x:auto!important;border-collapse:collapse!important}
+body.cd-privacy-page #app .static-content th,body.cd-terms-page #app .static-content th,
+body.cd-privacy-page #app .static-content td,body.cd-terms-page #app .static-content td{padding:13px 15px!important;border-bottom:1px solid #293238!important;vertical-align:top!important}
+@media(max-width:720px){
+ .cd-arrow-circle{width:16px!important;height:16px!important;min-width:16px!important;max-width:16px!important;flex-basis:16px!important;margin:0 .42em!important}
+ .cd-arrow-circle::before{left:3px!important;width:7px!important}
+ .cd-arrow-circle::after{left:7px!important;width:4px!important;height:4px!important}
+ .feature-card .cd-arrow-circle,.cd-main-nav .cd-arrow-circle,.card-foot .cd-arrow-circle{width:20px!important;height:20px!important;min-width:20px!important;max-width:20px!important;flex-basis:20px!important;margin:0!important}
+ .feature-card .cd-arrow-circle::before,.cd-main-nav .cd-arrow-circle::before,.card-foot .cd-arrow-circle::before{left:5px!important;width:9px!important}
+ .feature-card .cd-arrow-circle::after,.cd-main-nav .cd-arrow-circle::after,.card-foot .cd-arrow-circle::after{left:10px!important;width:4px!important;height:4px!important}
+ .cd-footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important}
+ .cd-footer-brand{justify-self:auto!important;font-size:20px!important}
+ .cd-footer-copy{order:2!important;justify-self:auto!important;width:min(100%,420px)!important;text-align:center!important;font-size:10px!important;line-height:1.7!important;padding:0 8px!important}
+ .cd-footer-inner nav{order:3!important;justify-self:auto!important;gap:24px!important}
+ body.cd-privacy-page #app .static-content,body.cd-terms-page #app .static-content{width:calc(100% - 40px)!important;max-width:620px!important;padding:42px 0 72px!important}
+ body.cd-privacy-page #app .static-content h1,body.cd-terms-page #app .static-content h1{font-size:clamp(36px,10vw,48px)!important;line-height:1.08!important;margin-bottom:22px!important;letter-spacing:-.05em!important}
+ body.cd-privacy-page #app .static-content h2,body.cd-terms-page #app .static-content h2{font-size:22px!important;line-height:1.3!important;margin:38px 0 13px!important}
+ body.cd-privacy-page #app .static-content h3,body.cd-terms-page #app .static-content h3{font-size:16px!important;margin:25px 0 9px!important}
+ body.cd-privacy-page #app .static-content p,body.cd-terms-page #app .static-content p,
+ body.cd-privacy-page #app .static-content li,body.cd-terms-page #app .static-content li{font-size:13.5px!important;line-height:1.85!important}
+ body.cd-privacy-page #app .static-content ul,body.cd-terms-page #app .static-content ul,
+ body.cd-privacy-page #app .static-content ol,body.cd-terms-page #app .static-content ol{padding-left:21px!important}
+ body.cd-privacy-page #app .static-content .static-card,body.cd-terms-page #app .static-content .static-card{padding:22px!important;margin:22px 0!important;border-radius:10px!important}
+}
+@media(max-width:390px){
+ body.cd-privacy-page #app .static-content,body.cd-terms-page #app .static-content{width:calc(100% - 36px)!important}
+ .cd-site-footer{padding:26px 18px 24px!important}
+}
+</style>
 </body>
 </html>
