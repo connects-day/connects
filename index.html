@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
-<title>CONNECTCS — Culture Moves</title>
+<title>connects.day — Index</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;600&display=swap" rel="stylesheet">
@@ -148,7 +148,7 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 @media(max-width:720px){.home-nav{height:70px;padding:0 20px}.home-wordmark{font-size:24px}.home-nav .home-desktop-links{display:none}.home-menu-toggle{display:block}.home-mobile-menu{top:69px}.home-nav nav a{font-size:11px;font-weight:300;letter-spacing:.06em}}
 
 
-/* Match the shared CONNECTCS footer on the standalone home page. */
+/* Match the shared connects.day footer on the standalone home page. */
 .connects-global-footer{width:100%;background:#030405;color:#dce3e7;border-top:1px solid #252b30;padding:21px clamp(22px,6vw,88px);margin-top:auto}
 .connects-global-footer-inner{width:100%;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:24px}
 .connects-global-footer-credit{font-size:11px;line-height:1.6;letter-spacing:.025em;color:#9da8ae}
@@ -158,20 +158,17 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 .connects-global-footer-legal a:hover{color:#aeefff}
 @media(max-width:600px){.connects-global-footer{padding:18px 20px}.connects-global-footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:0}.connects-global-footer-credit{font-size:10px;min-width:0;overflow-wrap:anywhere}.connects-global-footer-legal{justify-self:end;gap:16px}.connects-global-footer-legal a{font-size:10px;white-space:nowrap}}
 </style>
+<style id="connects-day-global-shell">.cd-site-header,.cd-site-footer{background:#050505;color:#f4f4f4;font-family:Prompt,Arial,sans-serif;box-sizing:border-box}.cd-site-header *,.cd-site-footer *{box-sizing:border-box}.cd-site-header{position:relative;z-index:1000;width:100%;border-bottom:1px solid #292929}.cd-header-inner{width:min(1440px,calc(100% - 48px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}.cd-wordmark,.cd-footer-brand{font-size:21px;font-weight:700;letter-spacing:-1px;color:#f5f5f5;text-decoration:none;white-space:nowrap}.cd-main-nav{display:flex;align-items:center;gap:clamp(13px,2vw,27px)}.cd-main-nav a,.cd-site-footer a{font-size:11px;letter-spacing:.025em;color:#c5c5c5;text-decoration:none;white-space:nowrap}.cd-main-nav a:hover,.cd-site-footer a:hover{color:#aeefff}.cd-main-nav .cd-login{border:1px solid #555;padding:10px 17px;color:#fff}.cd-menu-toggle{display:none;background:transparent;border:0;padding:10px;color:#fff}.cd-menu-toggle span{display:block;width:22px;height:1px;background:currentColor;margin:5px}.cd-site-footer{border-top:1px solid #292929;margin-top:0}.cd-footer-inner{width:min(1440px,calc(100% - 48px));min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.cd-footer-brand{font-size:15px}.cd-footer-copy{font-size:10px;line-height:1.7;color:#858585}.cd-site-footer nav{display:flex;gap:22px}@media(max-width:900px){.cd-header-inner{min-height:68px}.cd-menu-toggle{display:block;order:2}.cd-main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#050505;border-bottom:1px solid #292929;padding:12px 24px 20px;flex-direction:column;align-items:stretch;gap:0}.cd-main-nav.cd-open{display:flex}.cd-main-nav a{padding:13px 0;border-bottom:1px solid #222}.cd-main-nav .cd-login{margin-top:12px;text-align:center;padding:12px}.cd-footer-inner{padding:18px 0;min-height:0;display:grid;grid-template-columns:1fr auto;gap:10px}.cd-footer-copy{grid-column:1/-1;grid-row:2}.cd-site-footer nav{grid-column:2;grid-row:1;gap:16px}}@media(max-width:520px){.cd-header-inner,.cd-footer-inner{width:calc(100% - 32px)}.cd-wordmark{font-size:19px}.cd-footer-copy{font-size:9px}}body{min-height:100vh} </style>
 </head>
 <body>
-<header class="home-nav" aria-label="CONNECTCS public navigation">
- <a class="home-wordmark" href="/" aria-label="CONNECTCS home">CONNECT<span>CS</span><sup>®</sup></a>
- <nav class="home-desktop-links" aria-label="Main navigation"><a href="/#connects-day">Connects Day</a><a href="/ExploreNetwork/">Explore Network</a><a href="/global-entertainment.html">Entertainment</a><a href="/login/">Login</a><a class="home-join" href="/login/">Join CONNECTS <span class="nav-arrow">↗</span></a></nav>
- <button class="home-menu-toggle" id="home-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="home-mobile-menu"><span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
- <nav class="home-mobile-menu" id="home-mobile-menu" aria-label="Mobile navigation" hidden><a href="/#connects-day">Connects Day</a><a href="/ExploreNetwork/">Explore Network</a><a href="/global-entertainment.html">Entertainment</a><a href="/login/">Login</a><a class="mobile-join-link" href="/login/">Join CONNECTS <span class="nav-arrow">↗</span></a></nav>
-</header>
+<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a href="/global-entertainment.html#fan">Fan</a><a href="/global-entertainment.html#artist">Artist</a><a href="/global-entertainment.html#creator">Creator</a><a href="/global-entertainment.html#experiences">Experiences</a><a href="/global-entertainment.html#business">Brand &amp; Business</a><a class="cd-login" href="/login/">Sign in</a></nav></div></header>
+
 <main>
 <section class="shell" id="ecosystem">
-  <div class="stage" aria-label="CONNECTCS feature showcase">
+  <div class="stage" aria-label="connects.day feature showcase">
     <div class="stage-top">
       <button class="back" aria-label="Previous feature" id="prev">←</button>
-      <div class="stage-brand">CONNECTCS&nbsp; / &nbsp;ECOSYSTEM</div>
+      <div class="stage-brand">connects.day&nbsp; / &nbsp;ECOSYSTEM</div>
 
       <div class="counter" id="counter">01 / 06</div>
     </div>
@@ -211,9 +208,9 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 
 <section class="connects-day" id="connects-day" aria-labelledby="connects-day-title">
  <div class="connects-day-inner">
-  <div class="connects-day-eyebrow">CONNECTS DAY / THE IDEA</div>
+  <div class="connects-day-eyebrow">connects.day / THE IDEA</div>
   <h2 id="connects-day-title">Where entertainment, people<br>and opportunities connect.</h2>
-  <p class="connects-day-lede">CONNECTCS is a platform that brings people, artists, creators, brands, businesses and entertainment experiences together in one connected ecosystem.</p>
+  <p class="connects-day-lede">connects.day is a platform that brings people, artists, creators, brands, businesses and entertainment experiences together in one connected ecosystem.</p>
   <div class="connects-day-mantra">Discover. Connect. Create.</div>
   <p class="connects-day-purpose">Discover what inspires you, build meaningful connections and turn every connection into new opportunities.</p>
  </div>
@@ -276,11 +273,8 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
 (()=>{const b=document.getElementById('home-menu-toggle'),m=document.getElementById('home-mobile-menu');if(!b||!m)return;const close=()=>{m.hidden=true;b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))close()})})();
 </script>
 
-<footer class="connects-global-footer" aria-label="CONNECTCS legal footer">
- <div class="connects-global-footer-inner">
-  <div class="connects-global-footer-credit">A platform by <strong>T POP ENTERTAINMENT CONNECTS CO., LTD.</strong></div>
-  <nav class="connects-global-footer-legal" aria-label="Legal links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
- </div>
-</footer>
+
+<footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">A global entertainment ecosystem by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
+<script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n)return;b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close menu':'Open menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a')){n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open menu')}})})();</script>
 </body>
 </html>
