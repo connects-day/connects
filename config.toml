@@ -1,0 +1,8 @@
+[functions.social-oauth]
+# The OAuth callback is a provider redirect without a Supabase JWT.
+# User-initiated actions still validate the caller's JWT inside the function.
+verify_jwt = false
+
+[functions.social-publishing]
+# Auth is validated inside the function before any user-scoped operation.
+verify_jwt = false
