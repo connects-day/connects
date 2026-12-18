@@ -214,6 +214,9 @@ main{max-width:1760px;margin:0 auto;padding:18px clamp(16px,2vw,34px) 48px}
   .hero-number{font-size:52px}
 }
 
+
+/* V1.32: add a little breathing room beneath each feature-card arrow. */
+.feature-card .card-foot .cd-arrow-circle{position:relative!important;top:6px!important}
 </style>
 <style id="connects-day-global-shell">
 .cd-site-header,.cd-site-footer{background:#050505;color:#f4f4f4;font-family:Prompt,Arial,sans-serif;box-sizing:border-box}
@@ -375,7 +378,7 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 </script>
 
 
-<footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">Entertainment ecosystem by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
+<footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
 
 <script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n||b.dataset.cdBound)return;b.dataset.cdBound='1';const close=()=>{n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(n.classList.contains('cd-open')&&!n.contains(e.target)&&!b.contains(e.target))close()})})();</script>
 

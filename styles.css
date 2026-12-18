@@ -1605,3 +1605,22 @@ body.cd-privacy-page #app .static-content td,body.cd-terms-page #app .static-con
 .cd-footer-inner nav a{color:#aeb8bd!important;text-decoration:none!important;font-size:11px!important;white-space:nowrap!important}
 .cd-footer-inner nav a:hover{color:#aeefff!important}
 @media(max-width:720px){.cd-site-footer{padding:26px 18px max(24px,env(safe-area-inset-bottom))!important}.cd-footer-inner{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;text-align:center!important}.cd-footer-brand{font-size:20px!important}.cd-footer-copy{order:2!important;width:min(100%,420px)!important;font-size:10px!important;line-height:1.7!important;padding:0 8px!important}.cd-footer-inner nav{order:3!important;justify-self:auto!important;gap:24px!important}.cd-footer-inner nav a{font-size:11px!important}}
+
+
+/* CONNECTS.DAY V1.33 — exact three-part footer alignment on every page */
+.cd-site-footer{width:100%!important;padding:30px clamp(20px,5vw,72px) 26px!important;background:#050505!important;color:#f4f5f5!important;border-top:1px solid #20272b!important}
+.cd-footer-inner{width:min(1440px,100%)!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)!important;align-items:center!important;column-gap:24px!important;row-gap:14px!important}
+.cd-footer-brand{grid-column:1!important;justify-self:start!important;color:#fff!important;text-decoration:none!important;font-size:18px!important;font-weight:700!important;letter-spacing:-.5px!important;white-space:nowrap!important}
+.cd-footer-copy{grid-column:2!important;justify-self:center!important;display:block!important;width:100%!important;max-width:620px!important;text-align:center!important;font-size:11px!important;line-height:1.65!important;letter-spacing:.025em!important;color:#aeb8bd!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.cd-footer-inner nav{grid-column:3!important;justify-self:end!important;display:flex!important;align-items:center!important;gap:22px!important}
+.cd-footer-inner nav a{color:#aeb8bd!important;text-decoration:none!important;font-size:11px!important;white-space:nowrap!important}
+.cd-footer-inner nav a:hover{color:#aeefff!important}
+@media(max-width:720px){
+ .cd-site-footer{padding:22px 18px max(22px,env(safe-area-inset-bottom))!important}
+ .cd-footer-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;align-items:center!important;column-gap:14px!important;row-gap:12px!important;text-align:initial!important}
+ .cd-footer-brand{grid-column:1!important;grid-row:1!important;justify-self:start!important;font-size:17px!important}
+ .cd-footer-inner nav{grid-column:2!important;grid-row:1!important;justify-self:end!important;gap:16px!important}
+ .cd-footer-inner nav a{font-size:11px!important}
+ .cd-footer-copy{grid-column:1/-1!important;grid-row:2!important;justify-self:center!important;width:100%!important;max-width:440px!important;padding:0 4px!important;text-align:center!important;font-size:10px!important;line-height:1.65!important}
+}
+@media(max-width:380px){.cd-footer-inner{column-gap:10px!important}.cd-footer-brand{font-size:15px!important}.cd-footer-inner nav{gap:12px!important}.cd-footer-inner nav a{font-size:10px!important}.cd-footer-copy{font-size:9px!important}}

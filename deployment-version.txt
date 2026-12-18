@@ -1,1 +1,2 @@
-CONNECTS.DAY V1.31 - Exact landing-page footer layout unified across all public pages
+CONNECTS.DAY V1.33
+Footer alignment: connects.day left / by T POP ENTERTAINMENT CONNECTS CO., LTD. centered / Privacy and Terms right
