@@ -21,38 +21,60 @@ const titles = {
  'home':['Your Workspace','Your connected workspace for projects, opportunities and activity.']
 };
 const css = `<style>
-:root{--cd-accent:#12B6E9;--cd-ink:#17232b;--cd-muted:#74818a;--cd-canvas:#f4f7f8}
-body:has(#app){background:var(--cd-canvas)!important;color:var(--cd-ink)!important}
-body:has(#app) .cd-site-header{background:#fff!important;color:var(--cd-ink)!important;border-bottom:1px solid #e7edef!important}
-body:has(#app) .cd-wordmark{color:var(--cd-ink)!important}
-body:has(#app) .cd-main-nav a{color:#43515a!important}
-body:has(#app) .cd-site-footer{background:#fff!important;color:var(--cd-ink)!important;border-top:1px solid #e7edef!important}
-#app .cd-app{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(18px,4vw,32px) 80px;color:#17232b;font-family:inherit}
-#app .cd-kicker{color:#078db8;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-#app .cd-app h1{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.04em;margin:10px 0;color:#17232b}
-#app .cd-lead{color:#74818a;max-width:680px;line-height:1.75;margin:0 0 30px}
+:root{--cd-accent:#12B6E9;--cd-ink:#f4f7f8;--cd-muted:#9aa6ad;--cd-canvas:#050505;--cd-panel:#101416;--cd-line:#252d31}
+body:has(#app){background:var(--cd-canvas)!important;color:#f4f7f8!important}
+body:has(#app) .cd-site-header{background:#050505!important;color:#f4f7f8!important;border-bottom:1px solid #252d31!important}
+body:has(#app) .cd-wordmark{color:#f4f7f8!important}
+body:has(#app) .cd-main-nav a{color:#dce4e8!important}
+body:has(#app) .cd-site-footer{background:#050505!important;color:#f4f7f8!important;border-top:1px solid #252d31!important}
+#app .cd-app{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(18px,4vw,32px) 80px;color:#f4f7f8;font-family:inherit}
+#app .cd-kicker{color:#12B6E9;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+#app .cd-app h1{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.04em;margin:10px 0;color:#f4f7f8}
+#app .cd-lead{color:#9aa6ad;max-width:680px;line-height:1.75;margin:0 0 30px}
 #app .cd-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0}
-#app .cd-field{background:#fff;border:1px solid #dfe7ea;color:#17232b;border-radius:12px;padding:13px 14px;min-width:0;width:100%;font:inherit}
+#app .cd-field{background:#0b0f11;border:1px solid #303a40;color:#f4f7f8;border-radius:12px;padding:13px 14px;min-width:0;width:100%;font:inherit}
 #app .cd-search{flex:1 1 260px} #app .cd-btn{border:1px solid #12B6E9;background:#12B6E9;color:#fff;padding:11px 17px;font:600 12px inherit;cursor:pointer;border-radius:999px}
-#app .cd-btn.alt{background:#fff;color:#33434d;border-color:#dfe7ea} #app .cd-btn:disabled{opacity:.45;cursor:wait}
+#app .cd-btn.alt{background:#111719;color:#e6eef1;border-color:#354047} #app .cd-btn:disabled{opacity:.45;cursor:wait}
 #app .cd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
-#app .cd-card{background:#fff;border:1px solid #e8eef0;padding:20px;min-width:0;border-radius:18px;box-shadow:0 4px 18px #17232b08}
-#app .cd-card h3{font-size:18px;line-height:1.3;margin:8px 0;color:#17232b} #app .cd-meta{color:#078db8;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-#app .cd-card p{color:#74818a;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
-#app .cd-empty,#app .cd-status{border:1px solid #e8eef0;background:#fff;padding:17px 19px;color:#74818a;line-height:1.7;border-radius:14px}
-#app .cd-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 24px;padding:20px;border:1px solid #e8eef0;background:#fff;border-radius:18px}
-#app .cd-form label{display:grid;gap:7px;color:#53616a;font-size:11px} #app .cd-form .wide{grid-column:1/-1}
-#app .cd-section{margin-top:34px} #app .cd-section h2{font-size:21px;margin:0 0 12px;color:#17232b}
-#app .cd-link{color:#078db8;text-decoration:none} #app .cd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#app .cd-card{background:#101416;border:1px solid #293238;padding:20px;min-width:0;border-radius:18px;box-shadow:0 4px 18px #17232b08}
+#app .cd-card h3{font-size:18px;line-height:1.3;margin:8px 0;color:#f4f7f8} #app .cd-meta{color:#12B6E9;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+#app .cd-card p{color:#9aa6ad;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+#app .cd-empty,#app .cd-status{border:1px solid #e8eef0;background:#fff;padding:17px 19px;color:#9aa6ad;line-height:1.7;border-radius:14px}
+#app .cd-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 24px;padding:20px;border:1px solid #293238;background:#101416;border-radius:18px}
+#app .cd-form label{display:grid;gap:7px;color:#b8c3c8;font-size:11px} #app .cd-form .wide{grid-column:1/-1}
+#app .cd-section{margin-top:34px} #app .cd-section h2{font-size:21px;margin:0 0 12px;color:#f4f7f8}
+#app .cd-link{color:#12B6E9;text-decoration:none} #app .cd-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 #app .cd-btn:hover{transform:translateY(-1px);box-shadow:0 7px 18px #12b6e933}
 #app .cd-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px #17232b12}
-#app .cd-global-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 18px;margin:0 0 20px;border-bottom:1px solid #e6edef;scrollbar-width:thin}
-#app .cd-global-nav a{white-space:nowrap;text-decoration:none;color:#53616a;background:#fff;border:1px solid #e6edef;border-radius:999px;padding:9px 14px;font-size:11px;font-weight:600}
-#app .cd-global-nav a:hover,#app .cd-global-nav a[aria-current=page]{background:#e8f8fd;border-color:#bdeaf7;color:#087da2}
+#app .cd-global-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 0 18px;margin:0 0 20px;border-bottom:1px solid #293238;scrollbar-width:thin}
+#app .cd-global-nav a{white-space:nowrap;text-decoration:none;color:#d0d9dd;background:#101416;border:1px solid #293238;border-radius:999px;padding:9px 14px;font-size:11px;font-weight:600}
+#app .cd-global-nav a:hover,#app .cd-global-nav a[aria-current=page]{background:#10232b;border-color:#12B6E9;color:#12B6E9}
 #app .cd-app .cd-status{font-size:11px;min-height:0;margin:0 0 22px}
 @media(max-width:760px){#app .cd-grid{grid-template-columns:1fr}#app .cd-form{grid-template-columns:1fr}#app .cd-form .wide{grid-column:auto}#app .cd-global-nav{margin-left:-18px;margin-right:-18px;padding-left:18px;padding-right:18px}}
+
+#app .cd-workspace-top{display:flex;align-items:center;gap:14px;margin:0 0 26px;padding-bottom:14px;border-bottom:1px solid #252d31}
+#app .cd-back,#app .cd-home-link{display:inline-flex;align-items:center;gap:8px;border:1px solid #303a40;background:#101416;color:#e8eef1;border-radius:999px;padding:9px 14px;font:600 11px inherit;text-decoration:none;cursor:pointer}
+#app .cd-back:hover,#app .cd-home-link:hover{border-color:#12B6E9;color:#12B6E9}
+#app .cd-workspace-label{color:#8f9ba1;font-size:9px;letter-spacing:.14em;margin-right:auto}
+#app .cd-global-nav{gap:6px;padding:7px 0 16px}
+#app .cd-global-nav a{border-radius:10px;padding:10px 14px}
+@media(max-width:600px){#app .cd-workspace-top{gap:8px}#app .cd-workspace-label{font-size:8px}#app .cd-back,#app .cd-home-link{padding:8px 10px}}
 </style>`;
-function shell(title,desc,body=''){const nav=[['global-discovery.html','Discover'],['network-workspace.html','Network'],['fan-economy.html','Fan Space'],['creator-studio.html','Creator Studio'],['live-experiences.html','Events'],['commerce-ip-market.html','Market'],['home.html','My Space']];return `${css}<main class="cd-app"><div class="cd-kicker">CONNECTS.DAY · ONE CONNECTED NETWORK</div><h1>${esc(title)}</h1><p class="cd-lead">${esc(desc)}</p><nav class="cd-global-nav" aria-label="Your connects.day modules">${nav.map(([href,label])=>`<a href="/${href}" ${page===href.replace('.html','')?'aria-current="page"':''}>${label}</a>`).join('')}</nav><div id="cd-alert" class="cd-status" role="status" aria-live="polite">Connecting to platform services…</div>${body}</main>`}
+function shell(title,desc,body=''){
+ const groups={
+  discovery:[['global-discovery.html','Discover'],['global-entertainment.html','Entertainment'],['network-workspace.html','Network'],['fan-economy.html','Fan Space']],
+  creator:[['creator-studio.html','Studio'],['network-workspace.html','Network'],['live-experiences.html','Events'],['home.html','My Space']],
+  business:[['commerce-ip-market.html','Market'],['listing-manager.html','Listings'],['live-experiences.html','Events'],['home.html','My Space']],
+  account:[['home.html','My Space'],['fan-economy.html','Fan Space'],['network-workspace.html','Network'],['creator-studio.html','Studio']]
+ };
+ const group=['global-discovery','global-entertainment'].includes(page)?'discovery':['creator-studio','network-workspace'].includes(page)?'creator':['commerce-ip-market','listing-manager'].includes(page)?'business':'account';
+ const nav=groups[group];
+ return `${css}<main class="cd-app">
+ <div class="cd-workspace-top"><button class="cd-back" type="button" onclick="if(history.length>1){history.back()}else{location.href='/index.html'}" aria-label="Go back">← <span>Back</span></button><span class="cd-workspace-label">CONNECTS.DAY · ${group.toUpperCase()} SPACE</span><a class="cd-home-link" href="/index.html">Home</a></div>
+ <div class="cd-kicker">YOUR CONNECTED NETWORK</div><h1>${esc(title)}</h1><p class="cd-lead">${esc(desc)}</p>
+ <nav class="cd-global-nav" aria-label="${group} workspace navigation">${nav.map(([href,label])=>`<a href="/${href}" ${page===href.replace('.html','')?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
+ <div id="cd-alert" class="cd-status" role="status" aria-live="polite">Connecting to platform services…</div>${body}</main>`;
+}
 function alertMsg(s){const el=document.querySelector('#cd-alert');if(el)el.textContent=s;}
 function cards(items,render){return items?.length?`<div class="cd-grid">${items.map(render).join('')}</div>`:'<div class="cd-empty">No live records are available yet. New content will appear here when members publish it.</div>'}
 function card(title,desc,meta='',extra=''){return `<article class="cd-card"><div class="cd-meta">${esc(meta)}</div><h3>${esc(title)}</h3><p>${esc(desc||'')}</p>${extra}</article>`}
