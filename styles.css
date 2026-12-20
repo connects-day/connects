@@ -1624,3 +1624,89 @@ body.cd-privacy-page #app .static-content td,body.cd-terms-page #app .static-con
  .cd-footer-copy{grid-column:1/-1!important;grid-row:2!important;justify-self:center!important;width:100%!important;max-width:440px!important;padding:0 4px!important;text-align:center!important;font-size:10px!important;line-height:1.65!important}
 }
 @media(max-width:380px){.cd-footer-inner{column-gap:10px!important}.cd-footer-brand{font-size:15px!important}.cd-footer-inner nav{gap:12px!important}.cd-footer-inner nav a{font-size:10px!important}.cd-footer-copy{font-size:9px!important}}
+
+
+/* CONNECTS.DAY — polished ecosystem navigation cards (V1.36)
+   Keep destination links visually distinct, evenly spaced and responsive. */
+.static-content{
+  width:min(1120px,calc(100% - 64px));
+  max-width:1120px;
+  margin:0 auto;
+  padding:clamp(42px,6vw,76px) 0;
+}
+.static-content :is(h1,h2,h3){color:#f4f6f7}
+.static-content :is(p,li){line-height:1.8}
+.static-content :has(> a[href="/global-entertainment.html"]),
+.static-content :has(> a[href="/fan-economy.html"]),
+.static-content :has(> a[href="/creator-studio.html"]){
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:0!important;
+  margin-top:26px!important;
+  border-top:1px solid #293238!important;
+  border-left:1px solid #293238!important;
+  width:100%!important;
+}
+.static-content :is(div,nav,section,ul,ol):has(> a[href="/global-entertainment.html"]) > a[href$=".html"],
+.static-content :is(div,nav,section,ul,ol):has(> a[href="/fan-economy.html"]) > a[href$=".html"],
+.static-content :is(div,nav,section,ul,ol):has(> a[href="/creator-studio.html"]) > a[href$=".html"]{
+  min-width:0!important;
+  min-height:92px!important;
+  padding:22px 24px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:18px!important;
+  border-right:1px solid #293238!important;
+  border-bottom:1px solid #293238!important;
+  background:linear-gradient(145deg,#0c1114,#080a0b)!important;
+  color:#edf2f4!important;
+  text-decoration:none!important;
+  font:500 14px/1.5 Arial,sans-serif!important;
+  letter-spacing:.01em!important;
+  transition:background .22s ease,border-color .22s ease,transform .22s ease!important;
+}
+.static-content :is(div,nav,section,ul,ol):has(> a[href="/global-entertainment.html"]) > a[href$=".html"]:hover,
+.static-content :is(div,nav,section,ul,ol):has(> a[href="/fan-economy.html"]) > a[href$=".html"]:hover,
+.static-content :is(div,nav,section,ul,ol):has(> a[href="/creator-studio.html"]) > a[href$=".html"]:hover{
+  background:#101b20!important;
+  color:#aeefff!important;
+}
+.static-content a[href$=".html"]:focus-visible{
+  outline:2px solid #aeefff!important;
+  outline-offset:3px!important;
+}
+.static-content .cd-arrow-circle{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 30px!important;
+  width:30px!important;
+  height:30px!important;
+  min-width:30px!important;
+  border:1px solid #aeefff!important;
+  border-radius:50%!important;
+  background:#aeefff!important;
+  color:#050607!important;
+  font-size:16px!important;
+  line-height:1!important;
+  transition:transform .22s ease,background .22s ease!important;
+}
+.static-content a[href$=".html"]:hover .cd-arrow-circle{transform:translateX(3px)!important}
+@media(max-width:760px){
+  .static-content{width:calc(100% - 40px);padding:38px 0}
+  .static-content :has(> a[href="/global-entertainment.html"]),
+  .static-content :has(> a[href="/fan-economy.html"]),
+  .static-content :has(> a[href="/creator-studio.html"]){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+  .static-content{width:calc(100% - 36px)}
+  .static-content :has(> a[href="/global-entertainment.html"]),
+  .static-content :has(> a[href="/fan-economy.html"]),
+  .static-content :has(> a[href="/creator-studio.html"]){grid-template-columns:minmax(0,1fr)!important}
+  .static-content :is(div,nav,section,ul,ol):has(> a[href="/global-entertainment.html"]) > a[href$=".html"],
+  .static-content :is(div,nav,section,ul,ol):has(> a[href="/fan-economy.html"]) > a[href$=".html"],
+  .static-content :is(div,nav,section,ul,ol):has(> a[href="/creator-studio.html"]) > a[href$=".html"]{
+    min-height:76px!important;padding:18px 19px!important
+  }
+}
