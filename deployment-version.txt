@@ -1,2 +1,2 @@
-CONNECTS.DAY V1.35
-Password visibility control: inline Show / Hide toggle inside the password field, available on desktop and mobile.
+CONNECTS.DAY V1.37
+Ecosystem navigation cards and clean public-facing status messages.
