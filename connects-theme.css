@@ -1,0 +1,23 @@
+/* CONNECTS.DAY V1.23 — shared visual language based on supplied index.html reference. */
+:root{color-scheme:dark;--cd-bg:#050505;--cd-surface:#101010;--cd-surface-2:#151515;--cd-line:#292929;--cd-text:#f5f5f5;--cd-muted:#a6a6a6;--cd-ice:#aeefff;--cd-accent:#aeefff;--cd-accent-secondary:#ffd6e0}
+html{background:#050505!important;color-scheme:dark;scrollbar-color:#353535 #050505}
+body{background:#050505!important;color:#f5f5f5!important;font-family:Prompt,Arial,sans-serif!important}
+body :where(h1,h2,h3,h4,h5,h6,strong,b){color:#f5f5f5}
+body :where(p,li,label,.muted,.description,.subtext,.lede,.helper-text){color:inherit}
+body :where(.cd-site-header,.site-header,.premium-nav,.home-nav){background:#050505!important;color:#f5f5f5!important;border-color:#292929!important;box-shadow:none!important;backdrop-filter:none!important}
+body :where(.cd-site-footer,.site-footer,.premium-footer,.connects-global-footer){background:#050505!important;color:#f5f5f5!important;border-color:#292929!important}
+body :where(.cd-wordmark,.home-wordmark,.wordmark,.cd-footer-brand){color:#f5f5f5!important}
+body :where(.cd-main-nav a,.main-nav a,.login-link,.cd-site-footer nav a,.premium-nav a){color:#dedede!important}
+body :where(a:hover,.cd-main-nav a:hover,.main-nav a:hover,.cd-site-footer nav a:hover){color:#aeefff!important}
+body :where(.eyebrow,.cd-kicker,.cd-meta,.status,.text-cta svg){color:#aeefff!important}
+body :where(.card,.panel,.form-card,.workspace-card,.cd-card,.premium-ecosystem-card,.product-card,.feature-panel,.settings-card,.stat-card){background:#101010!important;color:#f5f5f5!important;border-color:#292929!important;box-shadow:none}
+body :where(input,select,textarea,.cd-field){background:#0b0b0b!important;color:#f5f5f5!important;border-color:#353535!important}
+body :where(input,select,textarea)::placeholder{color:#858585!important}
+body :where(input,select,textarea):focus{border-color:#aeefff!important;outline-color:#aeefff!important;box-shadow:0 0 0 3px #aeefff20!important}
+body :where(button,.button,.primary,.cd-btn,.cd-join){font-family:inherit}
+body :where(.button,.primary,.cd-btn,.cd-main-nav .cd-join,.home-nav .home-join){background:#f1f1f1!important;color:#050505!important;border-color:#f1f1f1!important}
+body :where(.button:hover,.primary:hover,.cd-btn:hover,.cd-main-nav .cd-join:hover,.home-nav .home-join:hover){background:#aeefff!important;color:#050505!important;border-color:#aeefff!important}
+body :where(.button.alt,.cd-btn.alt,.demo-secondary,.secondary-button){background:#151515!important;color:#f5f5f5!important;border-color:#353535!important}
+body :where(.button.alt:hover,.cd-btn.alt:hover,.demo-secondary:hover,.secondary-button:hover){border-color:#aeefff!important;color:#aeefff!important}
+body :where(hr,.divider){border-color:#292929!important}
+@media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

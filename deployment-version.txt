@@ -1,2 +1,1 @@
-CONNECTS.DAY V1.15
-Artist Studio dedicated Supabase workflows: profile, releases, portfolio, credits and opportunity applications.
+CONNECTS.DAY V1.23 - Unified Reference Theme
