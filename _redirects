@@ -1,12 +1,2 @@
-/*    /index.html   200
-
-/network-hub /network-workspace.html 200
-
-/explore-network /explore-network/index.html 200
-/explore-network/ /explore-network/index.html 200
-/central-hub /central-hub/index.html 200
-/central-hub/ /central-hub/index.html 200
-/ExploreNetwork /ExploreNetwork/index.html 200
-/ExploreNetwork/ /ExploreNetwork/index.html 200
-/CentralHub /CentralHub/index.html 200
-/CentralHub/ /CentralHub/index.html 200
+/login.html /login 301
+/login /login.html 200

@@ -173,3 +173,11 @@ A private `/developer-console.html` entry point has been added. It uses the same
 Setup instructions and the one-time Owner bootstrap SQL are in `docs/OWNER_DEVELOPER_ACCESS_SETUP_TH.md`. Apply migration `0011_platform_developer_access.sql` after the existing migrations, configure `public/config.js` with the Supabase project URL and publishable/anon key, create and verify the owner account, then grant it in Supabase SQL Editor. Never place a service-role key or password in the public repository.
 
 The Developer Console is an authenticated access hub and test navigation page, not a claim that all product integrations are production-ready. Payment, social provider execution, automated publishing and external metrics still depend on separate credentials, server-side functions and provider approvals.
+
+
+## V1.22 Account setup and workspace refinement
+- Added signup display name, private date of birth and profile photo selection.
+- Profile photo is uploaded to Supabase Storage after authenticated sign-in; birthday is saved in owner-only account settings.
+- Flattened workspace forms and reduced nested panel framing.
+- Run migration `0014_private_birthday_profile_setup.sql` after `0013`.
+- Mission module is not present in the inspected V1.18/V1.21 source packages; it was not silently removed by this release.
