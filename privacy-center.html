@@ -158,61 +158,59 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 }
 </style>
 
+<style id="cd-legal-document-refinement-v138">
+/* V1.38 — legal pages are document destinations, not ecosystem landing pages. */
+body.cd-privacy-page {background:#050607!important}
+body.cd-privacy-page .legal-page.legal-document-page{
+  flex:1 0 auto!important;min-height:calc(100vh - 150px)!important;
+  padding:clamp(34px,5.5vw,76px) 0 clamp(76px,9vw,120px)!important;
+  background:#050607!important;
+}
+.legal-document-container{width:min(100% - 64px,1040px)!important}
+.legal-document-page .legal-breadcrumb{margin-bottom:clamp(48px,7vw,88px)!important}
+.legal-document-hero{max-width:860px;padding-bottom:clamp(38px,5vw,62px);border-bottom:1px solid #252d31}
+.legal-document-hero .legal-kicker{margin-bottom:18px}
+.legal-document-hero h1{margin:0 0 20px!important;color:#f7f8f8!important;font:600 clamp(46px,7.2vw,82px)/.98 Arial,sans-serif!important;letter-spacing:-.065em!important;overflow-wrap:anywhere}
+.legal-document-hero .legal-lead{max-width:680px!important;margin:0!important}
+.legal-document-card{max-width:860px;margin:clamp(34px,5vw,58px) 0 0 auto;border:1px solid #293238;background:linear-gradient(135deg,#0c1012 0%,#080a0b 100%);border-radius:3px;overflow:hidden}
+.legal-document-card-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 24px;border-bottom:1px solid #293238;color:#87949a;font:500 9px/1.5 Arial,sans-serif;letter-spacing:.16em}
+.legal-document-type{color:#aeefff}
+.legal-document-card-content{padding:clamp(24px,4vw,42px)}
+.legal-document-card-content .legal-kicker{margin-bottom:14px}
+.legal-document-card-content h2{max-width:680px;margin:0 0 16px!important;color:#f4f6f7!important;font:600 clamp(27px,3.8vw,42px)/1.12 Arial,sans-serif!important;letter-spacing:-.045em!important}
+.legal-document-summary{max-width:650px;margin:0!important;color:#c1c9cd!important;font:400 16px/1.8 Arial,sans-serif!important}
+.legal-document-divider{height:1px;background:#293238;margin:28px 0}
+.legal-document-body{max-width:650px;margin:0!important;color:#8f9ba1!important;font:400 13px/1.85 Arial,sans-serif!important}
+@media(max-width:760px){.legal-document-container{width:calc(100% - 40px)!important}.legal-document-page .legal-breadcrumb{margin-bottom:42px!important}.legal-document-hero{padding-bottom:34px}.legal-document-hero h1{font-size:clamp(42px,11vw,60px)!important}.legal-document-card{margin:28px 0 0}.legal-document-card-top{padding:15px 18px}.legal-document-card-content{padding:24px 20px}.legal-document-summary{font-size:14px!important}}
+@media(max-width:420px){.legal-document-container{width:calc(100% - 32px)!important}.legal-document-card-content{padding:21px 17px}.legal-document-card-top{font-size:8px;letter-spacing:.12em}}
+</style>
 </head>
 <body class="cd-privacy-page">
-<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header><main class="legal-page" id="main-content">
-      <div class="legal-container">
-        <nav class="legal-breadcrumb" aria-label="Breadcrumb"><a href="/">CONNECTS.DAY</a><span>/</span><span>PRIVACY CENTER</span></nav>
-        <section class="legal-hero" aria-labelledby="legal-title">
-          <div class="legal-hero-copy">
-            <p class="legal-kicker">POLICIES &amp; INFORMATION</p>
-            <h1 id="legal-title">Privacy Center</h1>
-            <p class="legal-lead">Understand and manage how your information is handled.</p>
-            <div class="legal-rule"></div>
-            <p class="legal-intro">Review the privacy information and controls available across the platform.</p>
-            <a class="legal-text-link" href="#ecosystem">Explore the ecosystem <span class="cd-arrow-circle" aria-hidden="true">→</span></a>
-          </div>
-          <aside class="legal-side-note">
-            <span class="legal-side-index">CONNECTS.DAY</span>
-            <span class="legal-side-title">A connected ecosystem.</span>
-            <span class="legal-side-copy">Entertainment · Business · Creative opportunities</span>
-            <span class="legal-side-line"></span>
-          </aside>
-        </section>
-        <section class="legal-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
-          <div class="legal-section-heading">
-            <div><p class="legal-kicker">THE ECOSYSTEM</p><h2 id="ecosystem-title">Your information. Clearer connections.</h2></div>
-            <p class="legal-section-copy">Explore the platform and the spaces where your connects.day experience takes place.</p>
-          </div>
-          <div class="legal-ecosystem-grid" aria-label="Explore the connects.day ecosystem">
-            <a class="legal-ecosystem-card" href="/global-entertainment.html">
-          <span class="legal-card-name">Global Entertainment</span>
-          <span class="cd-arrow-circle" aria-hidden="true">→</span>
-        </a>
-<a class="legal-ecosystem-card" href="/fan-economy.html">
-          <span class="legal-card-name">Fan Economy</span>
-          <span class="cd-arrow-circle" aria-hidden="true">→</span>
-        </a>
-<a class="legal-ecosystem-card" href="/creator-studio.html">
-          <span class="legal-card-name">Creator Studio</span>
-          <span class="cd-arrow-circle" aria-hidden="true">→</span>
-        </a>
-<a class="legal-ecosystem-card" href="/live-experiences.html">
-          <span class="legal-card-name">Live Experiences</span>
-          <span class="cd-arrow-circle" aria-hidden="true">→</span>
-        </a>
-<a class="legal-ecosystem-card" href="/commerce-ip-market.html">
-          <span class="legal-card-name">Commerce &amp; IP</span>
-          <span class="cd-arrow-circle" aria-hidden="true">→</span>
-        </a>
-<a class="legal-ecosystem-card" href="/global-discovery.html">
-          <span class="legal-card-name">Global Discovery</span>
-          <span class="cd-arrow-circle" aria-hidden="true">→</span>
-        </a>
-          </div>
-        </section>
+<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header><main class="legal-page legal-document-page" id="main-content">
+  <div class="legal-container legal-document-container">
+    <nav class="legal-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">CONNECTS.DAY</a><span aria-hidden="true">/</span><span>PRIVACY CENTER</span>
+    </nav>
+    <header class="legal-document-hero">
+      <p class="legal-kicker">PRIVACY & INFORMATION</p>
+      <h1 id="legal-title">Privacy Center</h1>
+      <p class="legal-lead">Understand how your information is handled across connects.day.</p>
+    </header>
+    <article class="legal-document-card" aria-labelledby="legal-document-heading">
+      <div class="legal-document-card-top">
+        <span class="legal-document-index">CONNECTS.DAY</span>
+        <span class="legal-document-type">PRIVACY CENTER</span>
       </div>
-    </main><footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
+      <div class="legal-document-card-content">
+        <p class="legal-kicker">YOUR PRIVACY</p>
+        <h2 id="legal-document-heading">Information, with clarity.</h2>
+        <p class="legal-document-summary">Review the privacy information and controls available across the platform.</p>
+        <div class="legal-document-divider"></div>
+        <p class="legal-document-body">This page is the central place for privacy information related to connects.day.</p>
+      </div>
+    </article>
+  </div>
+</main><footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
 <script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n||b.dataset.cdBound)return;b.dataset.cdBound='1';const close=()=>{n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(n.classList.contains('cd-open')&&!n.contains(e.target)&&!b.contains(e.target))close()})})();</script>
 
 
