@@ -19,7 +19,7 @@ body{margin:0;background:#050505;color:#f5f5f5;font-family:Prompt,Arial,sans-ser
 .developer-console-entry{margin-top:22px;padding-top:17px;border-top:1px solid #30383c;text-align:center}.developer-console-entry a{display:inline-flex;align-items:center;gap:9px;color:#aeefff;font-size:11px;font-weight:500;letter-spacing:.06em;text-decoration:none;transition:color .2s ease}.developer-console-entry a:hover{color:#fff}.developer-console-entry a:focus-visible{outline:2px solid #aeefff;outline-offset:5px}
 @media(max-width:480px){.login-wrap{padding:36px 16px}.socials{grid-template-columns:1fr}}
 
-.auth-help{display:flex;justify-content:flex-end;margin-top:12px}.auth-help button{border:0;background:none;color:#12B6E9;font:500 11px Prompt;cursor:pointer;padding:4px 0}.auth-help button:hover{color:#fff}.recovery-card[hidden]{display:none!important}.login-card[hidden]{display:none!important}
+.password-control.dynamic-password{margin-top:7px}.password-control.dynamic-password input{flex:1;min-width:0}.auth-help{display:flex;justify-content:flex-end;margin-top:12px}.auth-help button{border:0;background:none;color:#12B6E9;font:500 11px Prompt;cursor:pointer;padding:4px 0}.auth-help button:hover{color:#fff}.recovery-card[hidden]{display:none!important}.login-card[hidden]{display:none!important}
 </style><style id="connects-day-global-shell">
 .cd-site-header,.cd-site-footer{background:#050505;color:#f4f4f4;font-family:Prompt,Arial,sans-serif;box-sizing:border-box}
 .cd-site-header *,.cd-site-footer *{box-sizing:border-box}
@@ -140,6 +140,15 @@ if(window.supabase&&url&&key&&!url.includes('YOUR_')&&!key.includes('YOUR_'))cli
 const recoveryRequested=new URLSearchParams(location.search).get('mode')==='recovery'||location.hash.includes('type=recovery');
 const passwordInput=document.getElementById('password'),passwordToggle=document.getElementById('password-toggle');
 passwordToggle.addEventListener('click',()=>{const show=passwordInput.type==='password';passwordInput.type=show?'text':'password';passwordToggle.textContent=show?'Hide':'Show';passwordToggle.setAttribute('aria-pressed',String(show));passwordToggle.setAttribute('aria-label',show?'Hide password':'Show password')});
+// Add accessible Show/Hide controls to recovery password and confirmation fields too.
+document.querySelectorAll('input[type="password"]').forEach(input=>{
+ if(input.closest('.password-control'))return;
+ const wrap=document.createElement('div');wrap.className='password-control dynamic-password';
+ input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='password-toggle';toggle.textContent='Show';toggle.setAttribute('aria-controls',input.id);toggle.setAttribute('aria-pressed','false');toggle.setAttribute('aria-label','Show password');
+ toggle.addEventListener('click',()=>{const show=input.type==='password';input.type=show?'text':'password';toggle.textContent=show?'Hide':'Show';toggle.setAttribute('aria-pressed',String(show));toggle.setAttribute('aria-label',show?'Hide password':'Show password')});
+ wrap.appendChild(toggle);
+});
 const tabs=[document.getElementById('signin-tab'),document.getElementById('signup-tab')];
 function setMode(next){mode=next;tabs[0].setAttribute('aria-selected',String(mode==='signin'));tabs[1].setAttribute('aria-selected',String(mode==='signup'));document.getElementById('form-title').textContent=mode==='signin'?'Welcome back.':'Create your account.';document.getElementById('submit-btn').textContent=mode==='signin'?'Sign in':'Create account';passwordInput.autocomplete=mode==='signin'?'current-password':'new-password';document.getElementById('auth-help').hidden=mode!=='signin';status.textContent=''}
 tabs[0].onclick=()=>setMode('signin');tabs[1].onclick=()=>setMode('signup');

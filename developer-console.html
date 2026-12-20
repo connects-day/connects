@@ -7,14 +7,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script>
+<style id="connects-day-global-shell">
+.cd-site-header,.cd-site-footer{background:#050505;color:#f4f4f4;font-family:Prompt,Arial,sans-serif;box-sizing:border-box}
+.cd-site-header *,.cd-site-footer *{box-sizing:border-box}
+.cd-site-header{position:relative;z-index:1000;width:100%;border-bottom:1px solid #292929}
+.cd-header-inner{width:min(1440px,calc(100% - 48px));min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.cd-wordmark,.cd-footer-brand{font-size:24px;font-weight:700;letter-spacing:-1px;color:#f5f5f5;text-decoration:none;white-space:nowrap}
+.cd-main-nav{display:flex;align-items:center;gap:clamp(22px,3vw,44px);margin-left:auto}
+.cd-main-nav a{font-size:11px;font-weight:300;letter-spacing:.06em;color:#ddd;text-decoration:none;white-space:nowrap;transition:color .2s ease}
+.cd-main-nav a:hover{color:#aeefff}
+.cd-main-nav .cd-join{display:inline-flex;align-items:center;gap:24px;padding:0 20px;min-height:50px;border:1px solid #aeefff;color:#fff;font-weight:500}
+.cd-main-nav .cd-join:hover{background:#aeefff;color:#050505}
+.cd-menu-toggle{display:none;background:transparent;border:0;padding:10px;color:#fff;cursor:pointer}
+.cd-menu-toggle span{display:block;width:22px;height:1px;background:currentColor;margin:5px}
+.cd-site-footer{border-top:1px solid #252b30;margin-top:0;padding:21px clamp(22px,6vw,88px)}
+.cd-footer-inner{width:100%;max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:24px}
+.cd-footer-brand{font-size:15px;letter-spacing:-.3px}
+.cd-footer-copy{font-size:11px;line-height:1.6;letter-spacing:.025em;color:#9da8ae}
+.cd-site-footer nav{display:flex;align-items:center;gap:27px;flex-shrink:0}
+.cd-site-footer nav a{font-size:11px;line-height:1.6;color:#dce3e7;text-decoration:none;white-space:nowrap}
+.cd-site-footer nav a:hover{color:#aeefff}
+@media(max-width:720px){.cd-header-inner{min-height:70px;width:calc(100% - 40px)}.cd-wordmark{font-size:24px}.cd-menu-toggle{display:block;order:2}.cd-main-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#050505;border-bottom:1px solid #292929;padding:12px 20px 20px;flex-direction:column;align-items:stretch;gap:0}.cd-main-nav.cd-open{display:flex}.cd-main-nav a{padding:15px 0;border-bottom:1px solid #222}.cd-main-nav .cd-join{margin-top:12px;justify-content:space-between;padding:0 18px;border:1px solid #aeefff}.cd-footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:0}.cd-footer-copy{font-size:10px;min-width:0;overflow-wrap:anywhere}.cd-site-footer nav{justify-self:end;gap:16px}}
+@media(max-width:520px){.cd-site-footer{padding:18px 20px}.cd-footer-copy{font-size:9px}.cd-site-footer nav a{font-size:10px}}
+body{min-height:100vh}
+</style>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050505;color:#f4f6f7;font-family:Prompt,Arial,sans-serif}
-.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:42px 0 80px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050505;color:#f4f6f7;font-family:Prompt,Arial,sans-serif;display:flex;flex-direction:column}.wrap{flex:1}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:42px 0 64px}
 .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b30;padding-bottom:22px;gap:16px}
 .brand{font-weight:700;font-size:22px;letter-spacing:-.7px}.eyebrow{color:#aeefff;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
 .hero{padding:38px 0 26px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:10px 0}.muted{color:#9ca8ae;font-size:13px;line-height:1.7}
 .panel{border:1px solid #30383c;background:#0d1012;padding:clamp(22px,4vw,34px);max-width:540px}.panel h2{font-size:20px;margin:0 0 8px}
-.label{display:block;color:#cbd2d6;font-size:11px;margin:16px 0 7px}
+.label{display:block;color:#cbd2d6;font-size:11px;margin:16px 0 7px}.owner-access-label{text-align:right;margin-top:20px}.owner-password-control{display:flex;align-items:stretch;width:100%;border:1px solid #3b454b;background:#080b0d}.owner-password-control:focus-within{border-color:#aeefff}.owner-password-control input{flex:1;min-width:0;border:0!important;background:transparent!important}.owner-password-toggle{flex:0 0 auto;min-width:58px;padding:0 13px;border:0;background:transparent;color:#aeefff;font:500 11px Prompt,Arial,sans-serif;cursor:pointer;margin:0}.owner-password-toggle:hover{color:#fff}.owner-password-toggle:focus-visible{outline:2px solid #aeefff;outline-offset:-4px}.cd-site-footer{margin-top:auto}
 input{width:100%;padding:13px;background:#080b0d;border:1px solid #3b454b;color:white;font:13px Prompt}
 button,.action-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#aeefff;border:1px solid #aeefff;color:#050505;font:500 12px Prompt;text-decoration:none;cursor:pointer;margin-top:15px}
 button.secondary,.action-link.secondary{background:transparent;color:#e9f0f2;border-color:#3b454b}
@@ -36,10 +60,13 @@ button.secondary,.action-link.secondary{background:transparent;color:#e9f0f2;bor
 @media(max-width:520px){.activity-row{grid-template-columns:1fr auto;gap:4px}.activity-row span,.activity-row strong{grid-column:1}.activity-row time{grid-column:2;grid-row:1/3}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px);padding-top:28px}.tile{min-height:unset}}
+@media(max-width:720px){.owner-access-label{margin-top:16px}.wrap{padding-top:28px}}
 </style>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="brand">connects.day</div><div class="eyebrow">Private owner access</div></header>
+<body>
+<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Member login <span aria-hidden="true">↗</span></a></nav></div></header>
+<main class="wrap">
+<div class="owner-access-label eyebrow">PRIVATE OWNER ACCESS</div>
 <section class="hero"><div class="eyebrow">Platform operations</div><h1>Owner Console.</h1><p class="muted">One owner identity. One control point. Review every connects.day module from a single secure session.</p></section>
 <section id="auth" class="panel"><h2>Owner / Developer sign in</h2><p class="muted">Use the Supabase account assigned Owner or Developer access. Public member registration does not grant access to this console.</p>
 <form id="login"><label class="label" for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
@@ -83,6 +110,8 @@ button.secondary,.action-link.secondary{background:transparent;color:#e9f0f2;bor
 <div class="warning">Important: Owner access protects this console only. It does not automatically bypass member-role permissions or make unfinished integrations live. Social publishing, payment processing, provider metrics and external services still require their own credentials, server-side functions and provider approvals.</div>
 <p class="note">Private console: noindex / nofollow. Keep the Owner allow-list and Supabase credentials private.</p>
 </section></main>
+<footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
+<script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n||b.dataset.cdBound)return;b.dataset.cdBound='1';const close=()=>{n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(n.classList.contains('cd-open')&&!n.contains(e.target)&&!b.contains(e.target))close()})})();</script>
 <script>
 (()=>{
 const cfg=window.CONNECTCS_CONFIG||{},url=cfg.SUPABASE_URL,key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;
@@ -172,6 +201,15 @@ document.getElementById('recovery-form').addEventListener('submit',async e=>{
 });
 if(client){client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){auth.classList.add('hidden');consoleEl.classList.add('hidden');recovery.classList.remove('hidden');recoveryMessage('Recovery link verified. Set your new password below.')}});if(recoveryRequested){auth.classList.add('hidden');consoleEl.classList.add('hidden');recovery.classList.remove('hidden');recoveryMessage('Checking recovery link…');client.auth.getSession().then(({data,error})=>{if(error||!data?.session){recovery.classList.add('hidden');auth.classList.remove('hidden');message('Recovery link is invalid or expired. Request a new password reset link.');}else recoveryMessage('Recovery link verified. Set your new password below.');});}else { auth.classList.remove('hidden'); consoleEl.classList.add('hidden'); recovery.classList.add('hidden'); }}
 else message('Supabase is not configured yet. Follow docs/OWNER_DEVELOPER_ACCESS_SETUP_TH.md.');
+// Consistent show/hide controls for every password field on Owner Console.
+document.querySelectorAll('input[type="password"]').forEach(input=>{
+ if(input.closest('.owner-password-control'))return;
+ const wrap=document.createElement('div');wrap.className='owner-password-control';
+ input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='owner-password-toggle';toggle.textContent='Show';toggle.setAttribute('aria-controls',input.id);toggle.setAttribute('aria-pressed','false');toggle.setAttribute('aria-label','Show password');
+ toggle.addEventListener('click',()=>{const show=input.type==='password';input.type=show?'text':'password';toggle.textContent=show?'Hide':'Show';toggle.setAttribute('aria-pressed',String(show));toggle.setAttribute('aria-label',show?'Hide password':'Show password')});
+ wrap.appendChild(toggle);
+});
 document.getElementById('signout').addEventListener('click',async()=>{if(client)await client.auth.signOut();consoleEl.classList.add('hidden');auth.classList.remove('hidden');message('Signed out.');document.getElementById('overview-metrics').innerHTML='';document.getElementById('overview-activity').innerHTML=''});
 })();
 </script></body></html>
