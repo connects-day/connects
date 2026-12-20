@@ -1,1 +1,1 @@
-CONNECTS.DAY V1.23 - Unified Reference Theme
+CONNECTS.DAY V1.25 - Account Onboarding + Internal Member Navigation

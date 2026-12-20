@@ -27,6 +27,9 @@ body:has(#app){background:var(--cd-canvas)!important;color:#f4f7f8!important}
 body:has(#app) .cd-site-header{background:#050505!important;color:#f4f7f8!important;border-bottom:1px solid #252d31!important}
 body:has(#app) .cd-wordmark{color:#f4f7f8!important}
 body:has(#app) .cd-main-nav a{color:#dce4e8!important}
+body:has(#app) .cd-main-nav a{padding:10px 13px;border:1px solid #293238;border-radius:10px;background:#101416!important;color:#dce4e8!important;font-size:10px!important}
+body:has(#app) .cd-main-nav a:hover,body:has(#app) .cd-main-nav a[aria-current=page]{border-color:#AEEFFF!important;background:#10232b!important;color:#AEEFFF!important}
+body:has(#app) .cd-main-nav #member-logout{border-color:#354047;color:#aeb8bd!important}
 body:has(#app) .cd-site-footer{background:#050505!important;color:#f4f7f8!important;border-top:1px solid #252d31!important}
 #app .cd-app{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(18px,4vw,32px) 80px;color:#f4f7f8;font-family:inherit}
 #app .cd-kicker{color:#AEEFFF;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
@@ -95,7 +98,7 @@ else {
  const run=async()=>{
   const {data:{session}}=await db.auth.getSession();
   const user=session?.user||null;
-  if(user){document.querySelectorAll('.cd-main-nav a').forEach(link=>{if((link.textContent||'').toLowerCase().includes('join connects')){link.textContent='Log out';link.href='#logout';link.setAttribute('aria-label','Log out');link.addEventListener('click',async e=>{e.preventDefault();const {error}=await db.auth.signOut();if(error){alert('Could not sign out. Please try again.');return;}location.href='/login';});}});}
+  if(user){const memberNav=document.querySelector('.cd-main-nav');if(memberNav){memberNav.setAttribute('aria-label','Member workspace navigation');memberNav.innerHTML='<a href="/member-workspace.html">My Workspace</a><a href="/global-discovery.html">Discover</a><a href="/fan-economy.html">Community</a><a href="/creator-studio.html">Studio</a><a href="/live-experiences.html">Experiences</a><a href="/profile.html">Profile</a><a href="#member-logout" id="member-logout">Log out</a>';const logout=memberNav.querySelector('#member-logout');logout?.addEventListener('click',async e=>{e.preventDefault();logout.setAttribute('aria-disabled','true');const {error}=await db.auth.signOut();if(error){logout.removeAttribute('aria-disabled');alert('Could not sign out. Please try again.');return;}location.href='/login';});}}
   setTimeout(()=>{const out=document.querySelector('#cd-logout');if(out)out.onclick=async()=>{out.disabled=true;const {error}=await db.auth.signOut();if(error){out.disabled=false;alertMsg('Could not sign out. Please try again.');return;}location.href='/login';};},0);
   const title=titles[page]||['Workspace','Your connects.day workspace.'];
   if(page==='global-discovery'||page==='global-entertainment'){
