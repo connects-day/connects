@@ -21,3 +21,158 @@ body :where(.button.alt,.cd-btn.alt,.demo-secondary,.secondary-button){backgroun
 body :where(.button.alt:hover,.cd-btn.alt:hover,.demo-secondary:hover,.secondary-button:hover){border-color:#aeefff!important;color:#aeefff!important}
 body :where(hr,.divider){border-color:#292929!important}
 @media(prefers-reduced-motion:reduce){body *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* CONNECTS.DAY V1.27 — application-wide landing-page design system.
+   Presentation-only layer: preserve routes, markup, scripts, auth and data workflows. */
+:root{
+  color-scheme:dark;
+  --cd-bg:#050505;
+  --cd-panel:#0b0b0b;
+  --cd-surface:#101010;
+  --cd-surface-raised:#151515;
+  --cd-line:#292929;
+  --cd-line-strong:#383838;
+  --cd-white:#f5f5f5;
+  --cd-text:#e9e9e9;
+  --cd-muted:#a6a6a6;
+  --cd-subtle:#858585;
+  --cd-ice:#aeefff;
+  --cd-accent:#aeefff;
+  --cd-radius:2px;
+}
+html{background:var(--cd-bg)!important;color-scheme:dark;scrollbar-color:#353535 var(--cd-bg)}
+body{
+  background:var(--cd-bg)!important;
+  color:var(--cd-white)!important;
+  font-family:"Prompt",Arial,sans-serif!important;
+  -webkit-font-smoothing:antialiased;
+}
+body :where(h1,h2,h3,h4,h5,h6,strong,b){color:var(--cd-white)}
+body :where(p,li,label,.muted,.description,.subtext,.lede,.helper-text,.hint,.field small){color:inherit}
+body :where(a){color:inherit}
+body :where(a:hover){color:var(--cd-ice)!important}
+
+/* Shared navigation and identity */
+body :where(header,.header,.site-header,.cd-site-header,.premium-nav,.home-nav,.topbar,.top-bar){
+  background:#050505!important;color:var(--cd-white)!important;
+  border-color:var(--cd-line)!important;box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+body :where(.brand,.wordmark,.cd-wordmark,.home-wordmark,.cd-footer-brand){
+  color:var(--cd-white)!important;
+}
+body :where(nav a,.internal-nav a,.main-nav a,.cd-main-nav a,.premium-nav a,.header-actions a){
+  color:#dedede!important;
+}
+body :where(nav a:hover,.internal-nav a:hover,.main-nav a:hover,.cd-main-nav a:hover){
+  color:var(--cd-ice)!important;border-color:var(--cd-ice)!important;
+}
+body :where(.eyebrow,.kicker,.cd-kicker,.cd-meta,.status,.type,.section-label,.overline){
+  color:var(--cd-ice)!important;
+}
+
+/* Panels, cards, lists, dashboard modules */
+body :where(.card,.panel,.form-card,.workspace-card,.cd-card,.premium-ecosystem-card,
+.product-card,.feature-panel,.settings-card,.stat-card,.profile,.quick a,.notice-card,
+.module,.module-card,.content-card,.dashboard-card,.metric-card,.report-card,
+.workspace-panel,.section-card,.empty,.empty-state,.notice,.result-card,.discovery-card,
+.creator-card,.experience-card,.listing-card,.settings-panel,.table-wrap,.table-container){
+  background:var(--cd-surface)!important;
+  color:var(--cd-white)!important;
+  border-color:var(--cd-line)!important;
+  box-shadow:none!important;
+}
+body :where(.card:hover,.panel:hover,.workspace-card:hover,.cd-card:hover,.profile:hover,
+.quick a:hover,.content-card:hover,.dashboard-card:hover,.result-card:hover){
+  border-color:#555!important;
+}
+body :where(.card p,.panel p,.profile .handle,.card small,.muted,.description,.helper-text,
+.field small,.hint,.side-note,.empty,.empty-state,.stat-label,.meta){
+  color:var(--cd-muted)!important;
+}
+body :where(hr,.divider,.section-divider){border-color:var(--cd-line)!important}
+
+/* Buttons: white primary, charcoal secondary, ice-blue interaction */
+body :where(button,.button,.btn,.primary,.secondary,.cd-btn,.action-button,
+[role="button"],input[type="submit"],input[type="button"]){
+  font-family:"Prompt",Arial,sans-serif!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease!important;
+}
+body :where(.button,.primary,.cd-btn,.btn.primary,.free-join,
+button.primary,input[type="submit"],input[type="button"].primary){
+  background:#f1f1f1!important;color:#050505!important;
+  border:1px solid #f1f1f1!important;
+}
+body :where(.button:hover,.primary:hover,.cd-btn:hover,.btn.primary:hover,
+.free-join:hover,button.primary:hover,input[type="submit"]:hover){
+  background:var(--cd-ice)!important;color:#050505!important;border-color:var(--cd-ice)!important;
+  transform:none!important;
+}
+body :where(.button.alt,.secondary,.btn:not(.primary),.cd-btn.alt,.demo-secondary,
+.secondary-button,button.secondary){
+  background:#151515!important;color:var(--cd-white)!important;
+  border:1px solid var(--cd-line-strong)!important;
+}
+body :where(.button.alt:hover,.secondary:hover,.btn:not(.primary):hover,.cd-btn.alt:hover,
+.demo-secondary:hover,.secondary-button:hover,button.secondary:hover){
+  background:#101b20!important;color:var(--cd-ice)!important;border-color:var(--cd-ice)!important;
+}
+body :where(button:focus-visible,a:focus-visible,[role="button"]:focus-visible){
+  outline:2px solid var(--cd-ice)!important;outline-offset:3px!important;
+}
+
+/* Inputs, selects, editors and search */
+body :where(input,select,textarea,.cd-field,[contenteditable="true"]){
+  background:#0b0b0b!important;color:var(--cd-white)!important;
+  border:1px solid #353535!important;border-radius:2px!important;
+  box-shadow:none!important;
+}
+body :where(input,select,textarea)::placeholder{color:#858585!important;opacity:1}
+body :where(input,select,textarea):focus,
+body :where([contenteditable="true"]:focus){
+  border-color:var(--cd-ice)!important;outline:0!important;
+  box-shadow:0 0 0 3px #aeefff20!important;
+}
+body :where(label){color:#d9dfe2!important}
+body :where(input[type="checkbox"],input[type="radio"]){accent-color:var(--cd-ice)}
+
+/* Tabs, filters, chips and status labels */
+body :where(.tab,.tabs button,.tab-button,.filter,.filter-button,.chip,.tag,
+.category-chip,.type[aria-pressed="true"],[role="tab"]){
+  background:#101010!important;color:#dedede!important;border-color:#353535!important;
+}
+body :where(.tab.active,.tabs button.active,.tab-button.active,.filter.active,
+.filter-button.active,.chip.active,[role="tab"][aria-selected="true"],
+.type[aria-pressed="true"]){
+  background:#101b20!important;color:var(--cd-ice)!important;border-color:var(--cd-ice)!important;
+}
+
+/* Tables and data surfaces */
+body :where(table){border-color:var(--cd-line)!important;color:var(--cd-text)!important}
+body :where(th){background:#151515!important;color:var(--cd-white)!important;border-color:var(--cd-line)!important}
+body :where(td){background:#0b0b0b!important;color:var(--cd-text)!important;border-color:var(--cd-line)!important}
+body :where(tr:hover td){background:#101010!important}
+
+/* Dialogs, dropdowns, popovers and footer */
+body :where(dialog,.modal,.modal-content,.dropdown-menu,.popover,.menu-panel){
+  background:#101010!important;color:var(--cd-white)!important;border:1px solid var(--cd-line)!important;
+  box-shadow:0 18px 60px #000a!important;
+}
+body :where(.cd-site-footer,.site-footer,.premium-footer,.connects-global-footer,.footer){
+  background:#050505!important;color:var(--cd-muted)!important;border-color:var(--cd-line)!important;
+}
+body :where(.cd-site-footer nav a,.site-footer a,.footer a){color:#dedede!important}
+body :where(.cd-site-footer nav a:hover,.site-footer a:hover,.footer a:hover){color:var(--cd-ice)!important}
+
+@media(max-width:760px){
+  body :where(.container-wide,.wrap,.content,.page-content){max-width:100%;min-width:0}
+  body :where(.card,.panel,.form-card,.workspace-card,.cd-card,.profile,.content-card,
+  .dashboard-card,.module-card,.section-card){min-width:0}
+  body :where(input,select,textarea,button,.button,.btn){max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  body *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
