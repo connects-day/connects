@@ -297,6 +297,36 @@ body.cd-terms-page,body.cd-privacy-page{background:#050505!important}
 .legal-document-content .legal-section{border-radius:0!important;}
 </style>
 
+
+<!-- CONNECTCS legal TOC surface harmonisation -->
+<style id="connects-legal-toc-no-inner-black">
+/* Keep the entire left navigation panel on one consistent surface.
+   Prevent global navigation styles from adding a black inset behind the links. */
+body.cd-terms-page .legal-toc,
+body.cd-privacy-page .legal-toc{
+  background:rgba(13,16,18,.94)!important;
+  background-color:rgba(13,16,18,.94)!important;
+}
+body.cd-terms-page .legal-toc nav,
+body.cd-privacy-page .legal-toc nav,
+body.cd-terms-page .legal-toc nav a,
+body.cd-privacy-page .legal-toc nav a,
+body.cd-terms-page .legal-toc nav a:link,
+body.cd-privacy-page .legal-toc nav a:link,
+body.cd-terms-page .legal-toc nav a:visited,
+body.cd-privacy-page .legal-toc nav a:visited,
+body.cd-terms-page .legal-toc nav a:hover,
+body.cd-privacy-page .legal-toc nav a:hover,
+body.cd-terms-page .legal-toc nav a:focus,
+body.cd-privacy-page .legal-toc nav a:focus,
+body.cd-terms-page .legal-toc nav a:active,
+body.cd-privacy-page .legal-toc nav a:active{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
+</style>
+
 </head>
 <body class="cd-terms-page">
 <header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header><main class="legal-page legal-document-page" id="main-content">
