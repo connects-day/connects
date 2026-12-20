@@ -45,3 +45,10 @@
 - Legal pages เป็นเนื้อหาร่าง ต้องผ่านการตรวจทางกฎหมายก่อนเปิดให้บริการเชิงพาณิชย์
 
 ระบบนี้จึงเป็น functional core ที่เชื่อมฐานข้อมูลจริงในส่วนที่ระบุ ไม่ใช่การรับรองว่าทุก integration ภายนอกพร้อมใช้งานโดยไม่ตั้งค่าเพิ่มเติม
+
+
+## V1.16 — Unified experience and owner operations
+- Unified cross-module member navigation and refreshed workspace UI.
+- Member and Owner password recovery flows added/refined.
+- Owner Console requires explicit sign-in after load and after password reset.
+- Owner-only cross-module overview requires migration 0012.
