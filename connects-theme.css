@@ -259,85 +259,66 @@ body:not(.cd-landing-page) :where(.cd-site-footer nav a:hover,.site-footer a:hov
 @media(prefers-reduced-motion:reduce){body:not(.cd-landing-page) *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 
-/* V1.34 — Social entertainment layout system. Layout-only: existing palette and component styling retained. */
-body:not(.cd-landing-page) .cd-site-header, body:not(.cd-landing-page) .site-header { position:sticky!important;top:0!important;z-index:1100!important; }
-body:not(.cd-landing-page) .cd-header-inner, body:not(.cd-landing-page) .header-inner, body:not(.cd-landing-page) header.header {
- display:grid!important;grid-template-columns:minmax(180px,1fr) auto minmax(180px,1fr)!important;align-items:center!important;
- width:min(1500px,calc(100% - 64px))!important;min-height:78px!important;margin:0 auto!important;gap:24px!important;
-}
-body:not(.cd-landing-page) .cd-wordmark, body:not(.cd-landing-page) .brand {grid-column:1!important;justify-self:start!important;}
-body:not(.cd-landing-page) .cd-main-nav, body:not(.cd-landing-page) .internal-nav, body:not(.cd-landing-page) .main-nav {
- grid-column:2!important;justify-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;
- gap:clamp(18px,2.5vw,38px)!important;margin:0!important;min-width:0!important;
-}
-body:not(.cd-landing-page) .header-actions {grid-column:3!important;justify-self:end!important;margin:0!important;}
-body:not(.cd-landing-page) .cd-menu-toggle {grid-column:3!important;justify-self:end!important;}
-body:not(.cd-landing-page) .cd-main-nav a, body:not(.cd-landing-page) .internal-nav a, body:not(.cd-landing-page) .main-nav a {
- min-height:42px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
- padding:8px 2px!important;white-space:nowrap!important;
-}
-/* App pages use a familiar listening/social platform frame: secondary rail, focused feed, discovery rail. */
-body:not(.cd-landing-page) .cd-social-layout {
- width:min(1500px,calc(100% - 64px));margin:0 auto;display:grid;
- grid-template-columns:210px minmax(0,1fr) 250px;gap:28px;align-items:start;padding:28px 0 70px;
-}
-body:not(.cd-landing-page) .cd-left-rail, body:not(.cd-landing-page) .cd-right-rail {
- position:sticky;top:104px;align-self:start;min-width:0;
-}
-body:not(.cd-landing-page) .cd-rail-label {margin:8px 0 14px;color:#858585;font-size:9px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
-body:not(.cd-landing-page) .cd-rail-nav {display:grid;gap:5px}
-body:not(.cd-landing-page) .cd-rail-nav a {
- display:flex;align-items:center;gap:12px;min-height:42px;padding:9px 12px;border:1px solid transparent;
- color:#c9c9c9;text-decoration:none;font-size:12px;line-height:1.35;transition:background .18s,border-color .18s,color .18s;
-}
-body:not(.cd-landing-page) .cd-rail-nav a:hover,body:not(.cd-landing-page) .cd-rail-nav a[aria-current=page] {
- color:#aeefff!important;background:#101b20;border-color:#263c42;
-}
-body:not(.cd-landing-page) .cd-rail-icon {width:20px;flex:0 0 20px;color:#aeefff;text-align:center;font-size:14px}
-body:not(.cd-landing-page) .cd-rail-card {padding:16px;margin:0 0 12px;border:1px solid #292929;background:#101010;}
-body:not(.cd-landing-page) .cd-rail-card h3 {margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:-.02em;color:#f5f5f5}
-body:not(.cd-landing-page) .cd-rail-card p {margin:0;color:#a6a6a6;font-size:11px;line-height:1.65}
-body:not(.cd-landing-page) .cd-rail-card a {display:inline-flex;margin-top:12px;color:#aeefff;font-size:11px;text-decoration:none}
-body:not(.cd-landing-page) .cd-main-column {min-width:0}
-body:not(.cd-landing-page) #app .cd-app {width:100%!important;max-width:none!important;margin:0!important;padding:8px 0 50px!important}
-body:not(.cd-landing-page) #app .cd-workspace-top {margin-bottom:25px!important;padding-bottom:14px!important}
-body:not(.cd-landing-page) #app .cd-workspace-top .cd-home-link {display:none!important}
-body:not(.cd-landing-page) #app .cd-app h1 {font-size:clamp(34px,4.1vw,56px)!important;line-height:1.02!important;letter-spacing:-.055em!important}
-body:not(.cd-landing-page) #app .cd-lead {max-width:680px!important;margin-bottom:25px!important}
-body:not(.cd-landing-page) #app .cd-global-nav {gap:22px!important;padding-bottom:12px!important;margin-bottom:20px!important;}
-body:not(.cd-landing-page) #app .cd-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;}
-body:not(.cd-landing-page) #app .cd-card {padding:19px!important;}
-/* Workspace and account pages: more breathing room, less dashboard-card clutter. */
-body:not(.cd-landing-page) main.wrap {width:min(1180px,calc(100% - 64px))!important;max-width:1180px!important;margin:0 auto!important;padding:54px 0 78px!important;}
-body:not(.cd-landing-page) .intro {align-items:center!important;gap:30px!important;margin-bottom:30px!important;}
-body:not(.cd-landing-page) .profiles {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;}
-body:not(.cd-landing-page) .profile {min-height:205px!important;padding:24px!important;}
-body:not(.cd-landing-page) .quick {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}
-body:not(.cd-landing-page) .quick a {min-height:112px!important;padding:20px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;}
-body:not(.cd-landing-page) .section-title {margin-top:38px!important;margin-bottom:16px!important;}
-/* Utility and content pages remain focused, centered and readable rather than forcing sidebars onto forms/legal copy. */
-body:not(.cd-landing-page) main:not(#app .cd-app) {min-width:0;}
-@media(max-width:1120px){
- body:not(.cd-landing-page) .cd-social-layout{grid-template-columns:180px minmax(0,1fr);gap:22px;width:calc(100% - 48px)}
- body:not(.cd-landing-page) .cd-right-rail{display:none}
- body:not(.cd-landing-page) .cd-header-inner,body:not(.cd-landing-page) .header-inner,body:not(.cd-landing-page) header.header{width:calc(100% - 48px)!important}
-}
-@media(max-width:760px){
- body:not(.cd-landing-page) .cd-header-inner,body:not(.cd-landing-page) .header-inner,body:not(.cd-landing-page) header.header{display:flex!important;justify-content:space-between!important;gap:12px!important;width:calc(100% - 32px)!important;min-height:68px!important}
- body:not(.cd-landing-page) .cd-main-nav,body:not(.cd-landing-page) .internal-nav,body:not(.cd-landing-page) .main-nav{order:3!important;justify-self:stretch!important;width:100%!important;display:flex!important;justify-content:flex-start!important;gap:20px!important;overflow-x:auto!important;scrollbar-width:none!important;padding:0 0 9px!important}
- body:not(.cd-landing-page) .cd-main-nav::-webkit-scrollbar,body:not(.cd-landing-page) .internal-nav::-webkit-scrollbar{display:none}
- body:not(.cd-landing-page) .cd-social-layout{display:block!important;width:calc(100% - 32px)!important;padding:18px 0 54px!important}
- body:not(.cd-landing-page) .cd-left-rail{position:static!important;margin:0 0 18px!important;overflow:hidden}
- body:not(.cd-landing-page) .cd-left-rail .cd-rail-label{display:none!important}
- body:not(.cd-landing-page) .cd-rail-nav{display:flex!important;gap:7px!important;overflow-x:auto!important;padding-bottom:5px!important;scrollbar-width:none!important}
- body:not(.cd-landing-page) .cd-rail-nav a{flex:0 0 auto!important;min-height:38px!important;padding:8px 11px!important;border-color:#292929!important;font-size:11px!important}
- body:not(.cd-landing-page) .cd-rail-icon{display:none!important}
- body:not(.cd-landing-page) #app .cd-app{padding:0 0 42px!important}
- body:not(.cd-landing-page) #app .cd-grid{grid-template-columns:1fr!important}
- body:not(.cd-landing-page) #app .cd-global-nav{overflow-x:auto!important;flex-wrap:nowrap!important;scrollbar-width:none!important}
- body:not(.cd-landing-page) main.wrap{width:calc(100% - 32px)!important;padding:36px 0 56px!important}
- body:not(.cd-landing-page) .profiles,body:not(.cd-landing-page) .quick{grid-template-columns:1fr!important}
- body:not(.cd-landing-page) .intro{align-items:flex-start!important;flex-direction:column!important}
-}
-@media(prefers-reduced-motion:reduce){body:not(.cd-landing-page) .cd-rail-nav a{transition:none!important}}
+/* V1.35 — simplified social layout: one global navigation, one focused content area, one useful context rail. */
+body:not(.cd-landing-page) .cd-site-header,body:not(.cd-landing-page) .site-header{position:sticky!important;top:0!important;z-index:1100!important}
+body:not(.cd-landing-page) .cd-header-inner,body:not(.cd-landing-page) .header-inner,body:not(.cd-landing-page) header.header{display:grid!important;grid-template-columns:minmax(150px,1fr) auto minmax(120px,1fr)!important;align-items:center!important;width:min(1440px,calc(100% - 56px))!important;min-height:74px!important;margin:0 auto!important;gap:20px!important}
+body:not(.cd-landing-page) .cd-wordmark,body:not(.cd-landing-page) .brand{grid-column:1!important;justify-self:start!important}
+body:not(.cd-landing-page) .cd-main-nav,body:not(.cd-landing-page) .internal-nav,body:not(.cd-landing-page) .main-nav{grid-column:2!important;justify-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(16px,2.1vw,30px)!important;margin:0!important;min-width:0!important}
+body:not(.cd-landing-page) .header-actions{grid-column:3!important;justify-self:end!important;margin:0!important}
+body:not(.cd-landing-page) .cd-menu-toggle{grid-column:3!important;justify-self:end!important}
+body:not(.cd-landing-page) .cd-main-nav a,body:not(.cd-landing-page) .internal-nav a,body:not(.cd-landing-page) .main-nav a{min-height:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:7px 2px!important;white-space:nowrap!important}
+/* No second copy of the global navigation: left rail and page-local duplicate tabs are removed. */
+body:not(.cd-landing-page) .cd-social-layout{width:min(1220px,calc(100% - 56px));margin:0 auto;display:grid;grid-template-columns:minmax(0, min(760px,1fr)) 270px;justify-content:center;gap:30px;align-items:start;padding:30px 0 72px}
+body:not(.cd-landing-page) .cd-left-rail{display:none!important}
+body:not(.cd-landing-page) .cd-main-column{min-width:0;grid-column:1}
+body:not(.cd-landing-page) .cd-right-rail{position:sticky;top:100px;align-self:start;min-width:0;grid-column:2}
+body:not(.cd-landing-page) .cd-rail-card{padding:17px;margin:0 0 14px;border:1px solid #292929;background:#101010}
+body:not(.cd-landing-page) .cd-rail-card h3{margin:0 0 9px;font-size:13px;font-weight:500;letter-spacing:-.02em;color:#f5f5f5}
+body:not(.cd-landing-page) .cd-rail-card p{margin:0;color:#a6a6a6;font-size:11px;line-height:1.65}
+body:not(.cd-landing-page) .cd-rail-card a{display:flex;margin-top:12px;color:#aeefff;font-size:11px;text-decoration:none}
+body:not(.cd-landing-page) #app .cd-app{width:100%!important;max-width:none!important;margin:0!important;padding:4px 0 50px!important}
+body:not(.cd-landing-page) #app .cd-workspace-top{margin:0 0 20px!important;padding:0 0 12px!important}
+body:not(.cd-landing-page) #app .cd-workspace-top .cd-back{display:none!important}
+body:not(.cd-landing-page) #app .cd-workspace-label{font-size:9px!important}
+body:not(.cd-landing-page) #app .cd-app h1{font-size:clamp(32px,3.6vw,48px)!important;line-height:1.04!important;letter-spacing:-.05em!important}
+body:not(.cd-landing-page) #app .cd-lead{max-width:650px!important;margin-bottom:22px!important}
+body:not(.cd-landing-page) #app .cd-global-nav{display:none!important}
+body:not(.cd-landing-page) #app .cd-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+body:not(.cd-landing-page) #app .cd-card{padding:18px!important}
+/* Feed: familiar social rhythm with a lightweight composer, readable posts and a genuinely useful trends panel. */
+body:not(.cd-landing-page) #app .cd-feed-composer{padding:16px!important;margin:18px 0 22px!important;border:1px solid #292929!important;background:#0d0d0d!important}
+body:not(.cd-landing-page) #app .cd-composer-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+body:not(.cd-landing-page) #app .cd-composer-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#101b20;border:1px solid #29414a;color:#aeefff;font-size:15px;flex:0 0 38px}
+body:not(.cd-landing-page) #app .cd-composer-trigger{width:100%;text-align:left;border:1px solid #303030;background:#111;color:#a6a6a6;padding:12px 14px;min-height:44px;cursor:text}
+body:not(.cd-landing-page) #app .cd-feed-composer textarea{min-height:94px;resize:vertical}
+body:not(.cd-landing-page) #app .cd-composer-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}
+body:not(.cd-landing-page) #app .cd-composer-tools label{display:inline-flex;align-items:center;gap:7px;color:#bdbdbd;font-size:11px}
+body:not(.cd-landing-page) #app .cd-feed-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+body:not(.cd-landing-page) #app .cd-feed-toolbar h2{margin:0;font-size:20px}
+body:not(.cd-landing-page) #app .cd-feed-post{padding:18px 0;border-bottom:1px solid #292929}
+body:not(.cd-landing-page) #app .cd-feed-post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+body:not(.cd-landing-page) #app .cd-feed-post-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:#151515;border:1px solid #343434;color:#aeefff;font-size:12px}
+body:not(.cd-landing-page) #app .cd-feed-post-author{font-size:12px;color:#f5f5f5;font-weight:600}
+body:not(.cd-landing-page) #app .cd-feed-post-meta{font-size:10px;color:#858585;margin-top:2px}
+body:not(.cd-landing-page) #app .cd-feed-post h3{font-size:17px;margin:0 0 8px;font-weight:600}
+body:not(.cd-landing-page) #app .cd-feed-post-body{font-size:13px;line-height:1.75;color:#d0d0d0;white-space:pre-wrap;overflow-wrap:anywhere}
+body:not(.cd-landing-page) #app .cd-feed-post-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+body:not(.cd-landing-page) #app .cd-feed-post-media img,body:not(.cd-landing-page) #app .cd-feed-post-media video{width:100%;max-height:360px;object-fit:cover;background:#080808;border:1px solid #292929}
+body:not(.cd-landing-page) #app .cd-feed-post-actions{display:flex;gap:16px;align-items:center;margin-top:13px}
+body:not(.cd-landing-page) #app .cd-feed-post-actions button{background:transparent;border:0;color:#a6a6a6;padding:5px 0;font-size:11px;cursor:pointer}
+body:not(.cd-landing-page) #app .cd-feed-post-actions button:hover{color:#aeefff}
+body:not(.cd-landing-page) #app .cd-trend-item{display:block;padding:10px 0;border-top:1px solid #292929;text-decoration:none}
+body:not(.cd-landing-page) #app .cd-trend-item strong{display:block;color:#eaeaea;font-size:11px;line-height:1.5}
+body:not(.cd-landing-page) #app .cd-trend-item span{display:block;color:#858585;font-size:10px;margin-top:3px}
+body:not(.cd-landing-page) main.wrap{width:min(1180px,calc(100% - 56px))!important;max-width:1180px!important;margin:0 auto!important;padding:46px 0 72px!important}
+body:not(.cd-landing-page) .intro{align-items:center!important;gap:30px!important;margin-bottom:30px!important}
+body:not(.cd-landing-page) .profiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+body:not(.cd-landing-page) .profile{min-height:190px!important;padding:22px!important}
+body:not(.cd-landing-page) .quick{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+body:not(.cd-landing-page) .quick a{min-height:106px!important;padding:18px!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+@media(max-width:1050px){body:not(.cd-landing-page) .cd-social-layout{grid-template-columns:minmax(0,760px)!important;width:calc(100% - 48px)!important}body:not(.cd-landing-page) .cd-right-rail{position:static;grid-column:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}body:not(.cd-landing-page) .cd-right-rail .cd-rail-card{margin:0}}
+@media(max-width:760px){body:not(.cd-landing-page) .cd-header-inner,body:not(.cd-landing-page) .header-inner,body:not(.cd-landing-page) header.header{display:flex!important;justify-content:space-between!important;gap:10px!important;width:calc(100% - 32px)!important;min-height:66px!important}body:not(.cd-landing-page) .cd-main-nav,body:not(.cd-landing-page) .internal-nav,body:not(.cd-landing-page) .main-nav{display:flex!important;order:3!important;width:100%!important;justify-content:flex-start!important;gap:18px!important;overflow-x:auto!important;scrollbar-width:none!important;padding:0 0 7px!important}body:not(.cd-landing-page) .cd-social-layout{display:block!important;width:calc(100% - 32px)!important;padding:18px 0 48px!important}body:not(.cd-landing-page) .cd-right-rail{display:grid!important;grid-template-columns:1fr!important;margin-top:20px!important}body:not(.cd-landing-page) #app .cd-app{padding:0 0 36px!important}body:not(.cd-landing-page) #app .cd-grid{grid-template-columns:1fr!important}body:not(.cd-landing-page) #app .cd-feed-post-media{grid-template-columns:1fr!important}body:not(.cd-landing-page) main.wrap{width:calc(100% - 32px)!important;padding:32px 0 52px!important}body:not(.cd-landing-page) .profiles,body:not(.cd-landing-page) .quick{grid-template-columns:1fr!important}body:not(.cd-landing-page) .intro{align-items:flex-start!important;flex-direction:column!important}}
+@media(prefers-reduced-motion:reduce){body:not(.cd-landing-page) .cd-feed-post-actions button{transition:none!important}}
 
+body:not(.cd-landing-page) .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body:not(.cd-landing-page) #app [data-feed-filter].active{border-color:#aeefff!important;color:#aeefff!important;background:#101b20!important}
