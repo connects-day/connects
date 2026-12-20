@@ -662,6 +662,22 @@ body.cd-terms-page,body.cd-privacy-page{min-height:100vh;display:flex;flex-direc
  .legal-section-heading h2{font-size:29px}
  .legal-side-note{min-height:145px}
 }
+
+/* Legal page visual correction: prevent legacy global styles from painting black blocks behind copy. */
+body.cd-terms-page,body.cd-privacy-page{background:#050505!important;color:#f5f5f5!important}
+body.cd-terms-page .legal-document-page,body.cd-privacy-page .legal-document-page{background:radial-gradient(ellipse at 50% 0%,#15232a 0%,#050505 58%)!important}
+body.cd-terms-page .legal-document-container,body.cd-privacy-page .legal-document-container{width:min(1120px,calc(100% - 64px))!important;max-width:1120px!important;margin-inline:auto!important}
+body.cd-terms-page .legal-document-layout,body.cd-privacy-page .legal-document-layout{display:grid!important;grid-template-columns:minmax(220px,260px) minmax(0,1fr)!important;gap:clamp(24px,4vw,48px)!important;align-items:start!important}
+body.cd-terms-page .legal-document-content,body.cd-privacy-page .legal-document-content{min-width:0!important;max-width:none!important;background:rgba(13,16,18,.94)!important;border:1px solid #30383c!important;padding:clamp(22px,3vw,38px)!important}
+body.cd-terms-page .legal-document-content .legal-section,body.cd-privacy-page .legal-document-content .legal-section{display:block!important;background:transparent!important;background-color:transparent!important;border:0!important;border-bottom:1px solid #30383c!important;border-radius:0!important;box-shadow:none!important;padding:0 0 26px!important;margin:0 0 27px!important;color:#aab2b8!important}
+body.cd-terms-page .legal-document-content .legal-section:last-child,body.cd-privacy-page .legal-document-content .legal-section:last-child{border-bottom:0!important;margin-bottom:0!important;padding-bottom:0!important}
+body.cd-terms-page .legal-document-content .legal-section h2,body.cd-privacy-page .legal-document-content .legal-section h2{display:block!important;background:transparent!important;background-color:transparent!important;color:#f2f5f6!important;margin:0 0 13px!important;padding:0!important;font:600 clamp(19px,2.1vw,23px)/1.4 Prompt,Arial,sans-serif!important;letter-spacing:-.02em!important;box-shadow:none!important}
+body.cd-terms-page .legal-document-content .legal-section-copy,body.cd-privacy-page .legal-document-content .legal-section-copy{display:block!important;max-width:none!important;background:transparent!important;background-color:transparent!important;color:#aab2b8!important;font:300 13px/1.95 Prompt,Arial,sans-serif!important;margin:0!important;padding:0!important;box-shadow:none!important}
+body.cd-terms-page .legal-document-content .legal-section-copy p,body.cd-privacy-page .legal-document-content .legal-section-copy p,body.cd-terms-page .legal-document-content .legal-section-copy li,body.cd-privacy-page .legal-document-content .legal-section-copy li{background:transparent!important;background-color:transparent!important;color:inherit!important;font:inherit!important}
+body.cd-terms-page .legal-document-content .legal-section-copy strong,body.cd-privacy-page .legal-document-content .legal-section-copy strong{color:#e8edef!important;font-weight:500!important}
+body.cd-terms-page .legal-toc,body.cd-privacy-page .legal-toc{background:rgba(13,16,18,.94)!important;border:1px solid #30383c!important;box-shadow:0 18px 55px #0005!important}
+@media(max-width:760px){body.cd-terms-page .legal-document-container,body.cd-privacy-page .legal-document-container{width:calc(100% - 32px)!important}body.cd-terms-page .legal-document-layout,body.cd-privacy-page .legal-document-layout{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}body.cd-terms-page .legal-toc,body.cd-privacy-page .legal-toc{position:static!important}body.cd-terms-page .legal-document-content,body.cd-privacy-page .legal-document-content{padding:22px 18px!important}}
+@media(max-width:480px){body.cd-terms-page .legal-document-content,body.cd-privacy-page .legal-document-content{padding:19px 16px!important}body.cd-terms-page .legal-document-content .legal-section,body.cd-privacy-page .legal-document-content .legal-section{padding-bottom:21px!important;margin-bottom:22px!important}body.cd-terms-page .legal-document-content .legal-section-copy,body.cd-privacy-page .legal-document-content .legal-section-copy{font-size:12.5px!important;line-height:1.9!important}}
 </style>
 
 </body>
