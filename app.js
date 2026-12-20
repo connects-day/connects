@@ -2,7 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
 const cfg = window.CONNECTCS_CONFIG || {};
 const root = document.querySelector('#app');
-const path = location.pathname.split('/').pop() || 'home.html';
+const path = location.pathname.split('/').pop() || 'home';
 const page = path.replace('.html','');
 const url = cfg.SUPABASE_URL;
 const key = cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_ANON_KEY;
@@ -74,15 +74,15 @@ body:has(#app) .cd-site-footer{background:#050505!important;color:#f4f7f8!import
 </style>`;
 function shell(title,desc,body=''){
  const groups={
-  discovery:[['global-discovery.html','Discover'],['global-entertainment.html','Entertainment'],['network-workspace.html','Network'],['fan-economy.html','Fan Space']],
-  creator:[['creator-studio.html','Studio'],['network-workspace.html','Network'],['live-experiences.html','Events'],['home.html','My Space']],
-  business:[['commerce-ip-market.html','Market'],['listing-manager.html','Listings'],['live-experiences.html','Events'],['home.html','My Space']],
-  account:[['home.html','My Space'],['profile.html','Profile'],['fan-economy.html','Fan Space'],['network-workspace.html','Feed'],['creator-studio.html','Studio']]
+  discovery:[['global-discovery','Discover'],['global-entertainment','Entertainment'],['network-workspace','Network'],['fan-economy','Fan Space']],
+  creator:[['creator-studio','Studio'],['network-workspace','Network'],['live-experiences','Events'],['home','My Space']],
+  business:[['commerce-ip-market','Market'],['listing-manager','Listings'],['live-experiences','Events'],['home','My Space']],
+  account:[['home','My Space'],['profile','Profile'],['fan-economy','Fan Space'],['network-workspace','Feed'],['creator-studio','Studio']]
  };
  const group=['global-discovery','global-entertainment'].includes(page)?'discovery':['creator-studio','network-workspace'].includes(page)?'creator':['commerce-ip-market','listing-manager'].includes(page)?'business':'account';
  const nav=groups[group].map(([href,label])=>[href,({ 'global-discovery':'Explore','global-entertainment':'Entertainment','network-workspace':'Feed','fan-economy':'Community','creator-studio':'My Profile','live-experiences':'Events','home':'Workspace','commerce-ip-market':'Marketplace','listing-manager':'My Listings' })[href.replace('.html','')]||label]);
  return `${css}<main class="cd-app">
- <div class="cd-workspace-top"><button class="cd-back" type="button" onclick="if(history.length>1){history.back()}else{location.href='/index.html'}" aria-label="Go back">← <span>Back</span></button><span class="cd-workspace-label">CONNECTS.DAY · ${group.toUpperCase()} SPACE</span><a class="cd-home-link" href="/home.html">My Space</a><a class="cd-home-link" href="/profile.html">Profile</a><button class="cd-home-link" id="cd-logout" type="button">Log out</button></div>
+ <div class="cd-workspace-top"><button class="cd-back" type="button" onclick="if(history.length>1){history.back()}else{location.href='/'}" aria-label="Go back">← <span>Back</span></button><span class="cd-workspace-label">CONNECTS.DAY · ${group.toUpperCase()} SPACE</span><a class="cd-home-link" href="/home">My Space</a><a class="cd-home-link" href="/profile">Profile</a><button class="cd-home-link" id="cd-logout" type="button">Log out</button></div>
  <div class="cd-kicker">YOUR CONNECTED NETWORK</div><h1>${esc(title)}</h1><p class="cd-lead">${esc(desc)}</p>
  <nav class="cd-global-nav" aria-label="${group} workspace navigation">${nav.map(([href,label])=>`<a href="/${href}" ${page===href.replace('.html','')?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
  <div id="cd-alert" class="cd-status" role="status" aria-live="polite">Connecting to platform services…</div>${body}</main>`;
@@ -98,7 +98,7 @@ else {
  const run=async()=>{
   const {data:{session}}=await db.auth.getSession();
   const user=session?.user||null;
-  if(user){const memberNav=document.querySelector('.cd-main-nav');if(memberNav){memberNav.setAttribute('aria-label','Member workspace navigation');memberNav.innerHTML='<a href="/member-workspace.html">My Workspace</a><a href="/global-discovery.html">Discover</a><a href="/fan-economy.html">Community</a><a href="/creator-studio.html">Studio</a><a href="/live-experiences.html">Experiences</a><a href="/profile.html">Profile</a><a href="#member-logout" id="member-logout">Log out</a>';const logout=memberNav.querySelector('#member-logout');logout?.addEventListener('click',async e=>{e.preventDefault();logout.setAttribute('aria-disabled','true');const {error}=await db.auth.signOut();if(error){logout.removeAttribute('aria-disabled');alert('Could not sign out. Please try again.');return;}location.href='/login';});}}
+  if(user){const memberNav=document.querySelector('.cd-main-nav');if(memberNav){memberNav.setAttribute('aria-label','Member workspace navigation');memberNav.innerHTML='<a href="/member-workspace">My Workspace</a><a href="/global-discovery">Discover</a><a href="/fan-economy">Community</a><a href="/creator-studio">Studio</a><a href="/live-experiences">Experiences</a><a href="/profile">Profile</a><a href="#member-logout" id="member-logout">Log out</a>';const logout=memberNav.querySelector('#member-logout');logout?.addEventListener('click',async e=>{e.preventDefault();logout.setAttribute('aria-disabled','true');const {error}=await db.auth.signOut();if(error){logout.removeAttribute('aria-disabled');alert('Could not sign out. Please try again.');return;}location.href='/login';});}}
   setTimeout(()=>{const out=document.querySelector('#cd-logout');if(out)out.onclick=async()=>{out.disabled=true;const {error}=await db.auth.signOut();if(error){out.disabled=false;alertMsg('Could not sign out. Please try again.');return;}location.href='/login';};},0);
   const title=titles[page]||['Workspace','Your connects.day workspace.'];
   if(page==='global-discovery'||page==='global-entertainment'){
@@ -159,7 +159,7 @@ else {
    root.innerHTML=shell(title[0],title[1],`<div class="cd-bar"><input id="cd-q" class="cd-field cd-search" placeholder="Search published listings"><button id="cd-search" class="cd-btn">Search</button></div><div id="cd-market"></div>`);const {data,error}=await db.from('marketplace_listings').select('id,title,description,category,currency,price_minor,created_at').eq('status','published').order('created_at',{ascending:false}).limit(100);if(error){alertMsg('Marketplace is unavailable.');return;}const draw=()=>{const q=document.querySelector('#cd-q').value.toLowerCase();const rows=(data||[]).filter(x=>`${x.title} ${x.description||''} ${x.category}`.toLowerCase().includes(q));document.querySelector('#cd-market').innerHTML=cards(rows,x=>card(x.title,x.description,`MARKETPLACE · ${x.category}`,money(x.price_minor,x.currency)));};document.querySelector('#cd-search').onclick=draw;document.querySelector('#cd-q').oninput=draw;draw();alertMsg(`${data?.length||0} published listing(s) loaded.`);return;
   }
   if(page==='platform-control'){
-   root.innerHTML=shell(title[0],title[1],`<section class="cd-section"><h2>Authorised platform access</h2><div id="cd-admin" class="cd-empty">Verifying platform developer access…</div></section>`);const {data,error}=await db.rpc('is_platform_developer');if(error||!data){document.querySelector('#cd-admin').textContent='This account does not have verified platform developer access, or the access-check function is unavailable.';return;}document.querySelector('#cd-admin').innerHTML=`<p>Platform developer access verified for <strong>${esc(user.email)}</strong>.</p><p>Use the operational modules below. Administrative actions are only enabled where the database grants the required permission.</p><div class="cd-actions"><a class="cd-link" href="/developer-console.html">Owner Console ↗</a><a class="cd-link" href="/performance-reports.html">Performance Reports ↗</a><a class="cd-link" href="/publishing.html">Publishing Studio ↗</a></div>`;alertMsg('Platform access verified by Supabase.');return;
+   root.innerHTML=shell(title[0],title[1],`<section class="cd-section"><h2>Authorised platform access</h2><div id="cd-admin" class="cd-empty">Verifying platform developer access…</div></section>`);const {data,error}=await db.rpc('is_platform_developer');if(error||!data){document.querySelector('#cd-admin').textContent='This account does not have verified platform developer access, or the access-check function is unavailable.';return;}document.querySelector('#cd-admin').innerHTML=`<p>Platform developer access verified for <strong>${esc(user.email)}</strong>.</p><p>Use the operational modules below. Administrative actions are only enabled where the database grants the required permission.</p><div class="cd-actions"><a class="cd-link" href="/developer-console">Owner Console ↗</a><a class="cd-link" href="/performance-reports">Performance Reports ↗</a><a class="cd-link" href="/publishing">Publishing Studio ↗</a></div>`;alertMsg('Platform access verified by Supabase.');return;
   }
   root.innerHTML=shell(title[0],title[1],`<div class="cd-empty">This module has no dedicated live workflow in this build yet. Its page shell is not presented as a completed service. Use the Network Hub, Creator Studio, Listing Manager and Live Experiences modules for the currently implemented workflows.</div>`);alertMsg('Module status: workflow not yet implemented.');
  };

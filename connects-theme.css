@@ -176,3 +176,7 @@ body :where(.cd-site-footer nav a:hover,.site-footer a:hover,.footer a:hover){co
 @media(prefers-reduced-motion:reduce){
   body *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* V1.28 — preserve the landing page's original pill CTA geometry. */
+body.cd-landing-page :where(.primary){border-radius:30px!important}

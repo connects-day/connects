@@ -1,19 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://connects.day/commerce-ip-market</loc></url>
+  <url><loc>https://connects.day/creator-studio</loc></url>
+  <url><loc>https://connects.day/developer-console</loc></url>
+  <url><loc>https://connects.day/fan-economy</loc></url>
+  <url><loc>https://connects.day/global-discovery</loc></url>
+  <url><loc>https://connects.day/global-entertainment</loc></url>
+  <url><loc>https://connects.day/home</loc></url>
   <url><loc>https://connects.day/</loc></url>
-  <url><loc>https://connects.day/global-entertainment.html</loc></url>
-  <url><loc>https://connects.day/discover/</loc></url>
-  <url><loc>https://connects.day/fan/</loc></url>
-  <url><loc>https://connects.day/creator/</loc></url>
-  <url><loc>https://connects.day/business/</loc></url>
-  <url><loc>https://connects.day/events/</loc></url>
-  <url><loc>https://connects.day/market/</loc></url>
-  <url><loc>https://connects.day/about/</loc></url>
-  <url><loc>https://connects.day/privacy/</loc></url>
-  <url><loc>https://connects.day/terms/</loc></url>
-  <url><loc>https://connects.day/ExploreNetwork/</loc></url>
-  <url><loc>https://connects.day/CentralHub/</loc></url>
-  <url><loc>https://connects.day/social-connections.html</loc></url>
-  <url><loc>https://connects.day/publishing.html</loc></url>
-  <url><loc>https://connects.day/performance-reports.html</loc></url>
+  <url><loc>https://connects.day/listing-manager</loc></url>
+  <url><loc>https://connects.day/live-experiences</loc></url>
+  <url><loc>https://connects.day/login</loc></url>
+  <url><loc>https://connects.day/member-workspace</loc></url>
+  <url><loc>https://connects.day/network-workspace</loc></url>
+  <url><loc>https://connects.day/onboarding</loc></url>
+  <url><loc>https://connects.day/performance-reports</loc></url>
+  <url><loc>https://connects.day/platform-control</loc></url>
+  <url><loc>https://connects.day/privacy-center</loc></url>
+  <url><loc>https://connects.day/profile</loc></url>
+  <url><loc>https://connects.day/publishing</loc></url>
+  <url><loc>https://connects.day/social-connections</loc></url>
+  <url><loc>https://connects.day/terms-of-use</loc></url>
 </urlset>

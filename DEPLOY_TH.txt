@@ -40,3 +40,11 @@ AUDIENCE INTELLIGENCE / PRIVACY UPDATE
 6. Review and complete the Privacy Notice, controller contact, data retention schedule and applicable legal basis before production launch.
 
 Developer Console: /developer-console.html
+
+
+อัปเดต V1.28 — Unified Theme + Clean URL
+- ทุกหน้ามี URL แบบไม่แสดง .html เช่น /login, /global-discovery, /member-workspace
+- เพิ่ม directory index aliases เพื่อรองรับ static hosting
+- Cloudflare Pages ใช้ public/_redirects เพื่อ redirect URL เก่า .html เป็น URL ใหม่ และ rewrite URL ใหม่ไปยังไฟล์ HTML เดิม
+- หากยัง deploy ผ่าน GitHub Pages โดยตรง ไฟล์ _redirects จะไม่ถูกประมวลผล; clean URL ใช้งานผ่าน directory aliases ได้ แต่การ redirect URL เก่าแบบ 301 ต้องตั้งค่าที่ CDN/hosting เพิ่มเติม
+- หน้าแรกเรียกใช้ connects-theme.css ร่วมกับทุกหน้าแล้ว
