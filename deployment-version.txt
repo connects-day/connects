@@ -1,2 +1,2 @@
-CONNECTS.DAY V1.37
-Ecosystem navigation cards and clean public-facing status messages.
+CONNECTS.DAY V1.15
+Artist Studio dedicated Supabase workflows: profile, releases, portfolio, credits and opportunity applications.

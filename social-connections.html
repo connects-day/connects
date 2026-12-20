@@ -98,7 +98,7 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script>
 (async()=>{
  const notice=document.getElementById('notice'), cards=[...document.querySelectorAll('[data-provider]')];
- const cfg=window.connects.day_CONFIG||{}; const url=cfg.SUPABASE_URL; const key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;
+ const cfg=window.CONNECTCS_CONFIG||{}; const url=cfg.SUPABASE_URL; const key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;
  if(!url||!key||url.includes('YOUR_')||key.includes('YOUR_')||!window.supabase?.createClient){notice.textContent='Account connections are temporarily unavailable. Please try again later.';notice.classList.add('alert');return;}
  const client=window.supabase.createClient(url,key); const {data:{session}}=await client.auth.getSession();
  if(!session){notice.innerHTML='Please <a href="/login.html" style="color:#aeefff;text-decoration:underline">sign in</a> before connecting an account.';cards.forEach(c=>c.querySelector('button').disabled=true);return;}
