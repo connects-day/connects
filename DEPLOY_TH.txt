@@ -38,3 +38,5 @@ AUDIENCE INTELLIGENCE / PRIVACY UPDATE
 4. Audience insights include only members who explicitly opt in to audience insights. Groups smaller than 10 are suppressed; known under-18 profiles are excluded. Marketing communications consent is separate from audience-insights consent.
 5. Social OAuth members default to no optional consent and can manage choices in Central Hub → Audience Profile & Privacy.
 6. Review and complete the Privacy Notice, controller contact, data retention schedule and applicable legal basis before production launch.
+
+Developer Console: /developer-console.html

@@ -165,3 +165,11 @@ See `PUBLISHING_METRICS_SETUP_TH.md` for migration, deployment, provider capabil
 - Publishing Studio now links to Performance & Reports.
 - Metrics remain provider-reported; unsupported/missing metrics are represented as zero for aggregate arithmetic while each post separately flags whether a real provider snapshot exists. Provider metric definitions can differ, so totals are not a substitute for a provider-specific audited analytics export.
 - Apply migration 0009 after confirming 0001–0008 are already applied, then redeploy the `social-publishing` Edge Function and publish the updated `public/` directory. No live deployment or provider-account test is performed by creating this ZIP.
+
+## Private Developer / Owner access
+
+A private `/developer-console.html` entry point has been added. It uses the same Supabase Auth account as the member login, then checks the private `platform_developers` allow-list through the `is_platform_developer()` database function. It is deny-by-default; public signup cannot grant developer privileges.
+
+Setup instructions and the one-time Owner bootstrap SQL are in `docs/OWNER_DEVELOPER_ACCESS_SETUP_TH.md`. Apply migration `0011_platform_developer_access.sql` after the existing migrations, configure `public/config.js` with the Supabase project URL and publishable/anon key, create and verify the owner account, then grant it in Supabase SQL Editor. Never place a service-role key or password in the public repository.
+
+The Developer Console is an authenticated access hub and test navigation page, not a claim that all product integrations are production-ready. Payment, social provider execution, automated publishing and external metrics still depend on separate credentials, server-side functions and provider approvals.
