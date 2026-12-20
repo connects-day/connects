@@ -21,3 +21,17 @@ on conflict (user_id) do update set access_level = excluded.access_level;
 - ก่อนตั้งค่า Supabase และ bootstrap อีเมล Owner หน้า Developer Console จะแสดงสถานะยังไม่ได้ตั้งค่า/ยังไม่มีสิทธิ์ ไม่ได้เปิดให้ทุกคนเข้าได้
 - การให้สิทธิ์ Owner ต้องทำจาก Supabase SQL Editor โดยผู้มีสิทธิ์เข้าถึงโปรเจกต์เท่านั้น
 - Developer Console เป็นจุดเริ่มต้นสำหรับทดสอบสถานะบัญชีและทางลัดไปยัง workspace/pages ที่มีอยู่ ไม่ได้ทำให้ API integrations, publishing automation, payments หรือ analytics pipelines ที่ยังไม่เชื่อมต่อกลายเป็นระบบ production โดยอัตโนมัติ
+
+
+## เมนูทดสอบใน Owner Console
+หลังเข้าสู่ระบบที่ `/developer-console.html` จะพบทางลัดไปยังพื้นที่หลัก:
+- Discover: `/global-discovery.html`
+- Fan: `/fan-economy.html`
+- Artist: `/onboarding.html` (ทดสอบขั้นตอนเลือกบทบาทและสร้างโปรไฟล์)
+- Creator: `/creator-studio.html`
+- Experiences: `/live-experiences.html`
+- Brand & Business: `/listing-manager.html`
+
+และเมนูระบบประกอบด้วย Network Workspace, Global Entertainment, Commerce & IP Market, Social Connections, Publishing Studio, Performance & Reports และ Platform Control
+
+หมายเหตุ: Owner Console เป็นศูนย์รวมทางเข้าและตรวจสอบสิทธิ์ ไม่ได้ทำให้ฟังก์ชันที่ยังต้องพึ่ง API ภายนอกหรือการตั้งค่า Supabase/Provider ทำงานจริงโดยอัตโนมัติ

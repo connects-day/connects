@@ -1,13 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050505"><meta name="robots" content="noindex,nofollow"><title>connects.day — Developer Console</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505"><meta name="robots" content="noindex,nofollow">
+<title>connects.day — Owner Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050505;color:#f4f6f7;font-family:Prompt,Arial,sans-serif}.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:54px 0 80px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b30;padding-bottom:22px}.brand{font-weight:700;font-size:22px;letter-spacing:-.7px}.eyebrow{color:#aeefff;font-size:10px;letter-spacing:.18em;text-transform:uppercase}.hero{padding:42px 0 30px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:10px 0}.muted{color:#9ca8ae;font-size:13px;line-height:1.7}.panel{border:1px solid #30383c;background:#0d1012;padding:clamp(22px,4vw,34px);max-width:540px}.panel h2{font-size:20px;margin:0 0 8px}.label{display:block;color:#cbd2d6;font-size:11px;margin:16px 0 7px}input{width:100%;padding:13px;background:#080b0d;border:1px solid #3b454b;color:white;font:13px Prompt}button,.link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#aeefff;border:1px solid #aeefff;color:#050505;font:500 12px Prompt;text-decoration:none;cursor:pointer;margin-top:15px}button.secondary,.link.secondary{background:transparent;color:#e9f0f2;border-color:#3b454b}.status{min-height:24px;color:#aeefff;font-size:12px;margin-top:12px}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}.tile{border:1px solid #293238;padding:20px;background:#0b0e10;min-height:142px}.tile strong{display:block;font-size:14px;margin-bottom:8px}.tile p{font-size:11px;color:#9ca8ae;line-height:1.6;margin:0}.actions{display:flex;gap:10px;flex-wrap:wrap}.warning{border-left:2px solid #c8a96b;padding:12px 15px;background:#11100d;color:#c6bda9;font-size:11px;line-height:1.7;margin-top:22px}@media(max-width:700px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;gap:12px;flex-direction:column}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand">connects.day</div><div class="eyebrow">Private developer access</div></header><section class="hero"><div class="eyebrow">Platform operations</div><h1>Developer Console.</h1><p class="muted">A private workspace for the platform owner and authorised developers.</p></section>
-<section id="auth" class="panel"><h2>Owner / Developer sign in</h2><p class="muted">Use the same Supabase account registered for connects.day. Access is granted separately by the platform owner.</p><form id="login"><label class="label" for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label class="label" for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button id="submit" type="submit">Sign in securely</button></form><div id="status" class="status" role="status" aria-live="polite"></div><a class="link secondary" href="/login.html">Go to member login</a></section>
-<section id="console" class="hidden"><div class="panel" style="max-width:none"><div class="eyebrow">Authenticated session</div><h2 id="identity">Developer</h2><p class="muted" id="access">Access verified.</p><div class="actions"><button id="signout" class="secondary">Sign out</button><a class="link secondary" href="/">Open public site</a></div></div><div class="grid"><a class="tile link secondary" href="/member-workspace.html"><strong>Member Workspace</strong><p>Account and member experience.</p></a><a class="tile link secondary" href="/network-workspace.html"><strong>Network Workspace</strong><p>Connections and network tools.</p></a><a class="tile link secondary" href="/platform-control.html"><strong>Platform Control</strong><p>Existing platform moderation area.</p></a><a class="tile link secondary" href="/global-discovery.html"><strong>Discover</strong><p>Discovery ecosystem page.</p></a><a class="tile link secondary" href="/creator-studio.html"><strong>Creator Studio</strong><p>Creator ecosystem page.</p></a><a class="tile link secondary" href="/performance-reports.html"><strong>Performance & Reports</strong><p>Reporting workspace.</p></a></div><div class="warning">Production readiness note: this console verifies access only. External social publishing, payment processing, provider metrics and other integrations still require their own credentials, server functions and provider approvals.</div></section>
-</main><script>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#f4f6f7;font-family:Prompt,Arial,sans-serif}
+.wrap{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:42px 0 80px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b30;padding-bottom:22px;gap:16px}
+.brand{font-weight:700;font-size:22px;letter-spacing:-.7px}.eyebrow{color:#aeefff;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.hero{padding:38px 0 26px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.1;margin:10px 0}.muted{color:#9ca8ae;font-size:13px;line-height:1.7}
+.panel{border:1px solid #30383c;background:#0d1012;padding:clamp(22px,4vw,34px);max-width:540px}.panel h2{font-size:20px;margin:0 0 8px}
+.label{display:block;color:#cbd2d6;font-size:11px;margin:16px 0 7px}
+input{width:100%;padding:13px;background:#080b0d;border:1px solid #3b454b;color:white;font:13px Prompt}
+button,.action-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;background:#aeefff;border:1px solid #aeefff;color:#050505;font:500 12px Prompt;text-decoration:none;cursor:pointer;margin-top:15px}
+button.secondary,.action-link.secondary{background:transparent;color:#e9f0f2;border-color:#3b454b}
+.status{min-height:24px;color:#aeefff;font-size:12px;margin-top:12px}.hidden{display:none!important}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:30px 0 13px}.section-head h2{font-size:19px;margin:0}.section-head p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.tile{display:block;border:1px solid #293238;padding:19px;background:#0b0e10;min-height:142px;color:#f4f6f7;text-decoration:none;transition:border-color .2s,background .2s}
+.tile:hover,.tile:focus-visible{border-color:#aeefff;background:#101619;outline:none}
+.tile .tag{display:block;color:#aeefff;font-size:9px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:12px}
+.tile strong{display:block;font-size:14px;margin-bottom:7px}.tile p{font-size:11px;color:#9ca8ae;line-height:1.6;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.warning{border-left:2px solid #c8a96b;padding:12px 15px;background:#11100d;color:#c6bda9;font-size:11px;line-height:1.7;margin-top:24px}
+.note{color:#7f8b91;font-size:10px;line-height:1.7;margin-top:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 32px);padding-top:28px}.tile{min-height:unset}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">connects.day</div><div class="eyebrow">Private owner access</div></header>
+<section class="hero"><div class="eyebrow">Platform operations</div><h1>Owner Console.</h1><p class="muted">Private access to review and test the CONNECTCS platform experience.</p></section>
+<section id="auth" class="panel"><h2>Owner / Developer sign in</h2><p class="muted">Use the Supabase account assigned Owner or Developer access. Public member registration does not grant access to this console.</p>
+<form id="login"><label class="label" for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
+<label class="label" for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button id="submit" type="submit">Sign in securely</button></form><div id="status" class="status" role="status" aria-live="polite"></div>
+<a class="action-link secondary" href="/login.html">Go to member login</a></section>
+<section id="console" class="hidden">
+<div class="panel" style="max-width:none"><div class="eyebrow">Authenticated private session</div><h2 id="identity">Owner account</h2><p class="muted" id="access">Access verified.</p><div class="actions"><button id="signout" class="secondary">Sign out</button><a class="action-link secondary" href="/">Open public site</a></div></div>
+<div class="section-head"><div><div class="eyebrow">Core product areas</div><h2>Feature testing</h2></div><p class="muted">Open each area and review its current flows.</p></div>
+<div class="grid">
+<a class="tile" href="/global-discovery.html"><span class="tag">01 · Discover</span><strong>Discover</strong><p>Explore discovery, search and entertainment content.</p></a>
+<a class="tile" href="/fan-economy.html"><span class="tag">02 · Fan</span><strong>Fan</strong><p>Review the fan account and member workspace experience.</p></a>
+<a class="tile" href="/onboarding.html?role=artist"><span class="tag">03 · Artist</span><strong>Artist</strong><p>Test role onboarding and artist profile setup.</p></a>
+<a class="tile" href="/creator-studio.html"><span class="tag">04 · Creator</span><strong>Creator</strong><p>Review creator tools and studio experience.</p></a>
+<a class="tile" href="/live-experiences.html"><span class="tag">05 · Experiences</span><strong>Experiences</strong><p>Review events and live experience flows.</p></a>
+<a class="tile" href="/listing-manager.html"><span class="tag">06 · Brand & Business</span><strong>Brand & Business</strong><p>Test business listings and management workflows.</p></a>
+</div>
+<div class="section-head"><div><div class="eyebrow">Platform operations</div><h2>System workspaces</h2></div></div>
+<div class="grid">
+<a class="tile" href="/network-workspace.html"><span class="tag">Network</span><strong>Network Workspace</strong><p>Connections, publishing and network tools.</p></a>
+<a class="tile" href="/global-entertainment.html"><span class="tag">Ecosystem</span><strong>Global Entertainment</strong><p>Explore the wider entertainment ecosystem.</p></a>
+<a class="tile" href="/commerce-ip-market.html"><span class="tag">Commerce</span><strong>Commerce & IP Market</strong><p>Review marketplace and intellectual property surfaces.</p></a>
+<a class="tile" href="/social-connections.html"><span class="tag">Integrations</span><strong>Social Connections</strong><p>Review social account connection setup.</p></a>
+<a class="tile" href="/publishing.html"><span class="tag">Operations</span><strong>Publishing Studio</strong><p>Review publishing workflows and job status.</p></a>
+<a class="tile" href="/performance-reports.html"><span class="tag">Analytics</span><strong>Performance & Reports</strong><p>Review reporting screens and available metrics.</p></a>
+<a class="tile" href="/platform-control.html"><span class="tag">Administration</span><strong>Platform Control</strong><p>Open existing platform moderation and controls.</p></a>
+</div>
+<div class="warning">Important: Owner access protects this console only. It does not automatically bypass member-role permissions or make unfinished integrations live. Social publishing, payment processing, provider metrics and external services still require their own credentials, server-side functions and provider approvals.</div>
+<p class="note">Private console: noindex / nofollow. Keep the Owner allow-list and Supabase credentials private.</p>
+</section></main>
+<script>
 (()=>{const cfg=window.CONNECTCS_CONFIG||{},url=cfg.SUPABASE_URL,key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;const auth=document.getElementById('auth'),consoleEl=document.getElementById('console'),status=document.getElementById('status');let client=null;
 if(window.supabase&&url&&key&&!url.includes('YOUR_')&&!key.includes('YOUR_'))client=window.supabase.createClient(url,key);
 function message(s){status.textContent=s}
-async function verify(){if(!client)return;const {data:{session}}=await client.auth.getSession();if(!session)return;const {data, error}=await client.rpc('is_platform_developer');if(error){message('Developer access check unavailable. Apply migration 0011 and try again.');return}if(!data){await client.auth.signOut();message('This account is not authorised for Developer / Owner access.');return}auth.classList.add('hidden');consoleEl.classList.remove('hidden');document.getElementById('identity').textContent=session.user.email||'Developer account';document.getElementById('access').textContent='Access verified by Supabase. Your private platform session is active.'}
-document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();if(!client){message('Supabase is not configured. Set the public URL and publishable key in /config.js.');return}message('Signing in…');const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error){message('Sign-in failed. Check your credentials and try again.');return}await verify()});document.getElementById('signout').addEventListener('click',async()=>{if(client)await client.auth.signOut();consoleEl.classList.add('hidden');auth.classList.remove('hidden');message('Signed out.')});if(!client)message('Supabase is not configured yet. Follow docs/OWNER_DEVELOPER_ACCESS_SETUP_TH.md.');else verify();
-})();</script></body></html>
+async function verify(){if(!client)return;const {data:{session}}=await client.auth.getSession();if(!session)return;const {data,error}=await client.rpc('is_platform_developer');if(error){message('Owner access check unavailable. Confirm migration 0011 is applied.');return}if(!data){await client.auth.signOut();message('This account is not authorised for Owner / Developer access.');return}auth.classList.add('hidden');consoleEl.classList.remove('hidden');document.getElementById('identity').textContent=session.user.email||'Owner account';document.getElementById('access').textContent='Access verified by Supabase. Your private platform session is active.'}
+document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();if(!client){message('Supabase is not configured. Add the public project URL and publishable key in /config.js.');return}message('Signing in…');const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error){message('Sign-in failed. Check your credentials and try again.');return}await verify()});
+document.getElementById('signout').addEventListener('click',async()=>{if(client)await client.auth.signOut();consoleEl.classList.add('hidden');auth.classList.remove('hidden');message('Signed out.')});
+if(!client)message('Supabase is not configured yet. Follow docs/OWNER_DEVELOPER_ACCESS_SETUP_TH.md.');else verify();
+})();
+</script></body></html>
