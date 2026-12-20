@@ -1,18 +1,15 @@
-CONNECTS.DAY V1.28 — UNIFIED THEME + CLEAN URL UPDATE
+CONNECTS.DAY V1.29 — NON-LANDING THEME ALIGNMENT + CLEAN URL
 
-WHAT CHANGED
-- Loaded the shared connects-theme.css design system on the root landing page as well as the existing application pages.
-- Bumped the shared stylesheet cache version to 1.28.
-- Updated internal page links and app navigation route references to extensionless URLs.
-- Added extensionless directory aliases (for example /login/index.html) for static-host compatibility.
-- Added Cloudflare Pages _redirects rules: legacy .html URLs permanently redirect to clean paths; clean paths rewrite to the existing HTML documents.
-- Updated canonical tags and sitemap entries to clean URLs.
-- Kept page content, authentication, Supabase logic, and existing application workflows unchanged.
+SCOPE
+- Restored cday_patch/public/index.html byte-for-byte from the supplied V1.27 source archive. The landing page is the untouched visual/design reference.
+- Kept the V1.28 shared theme integration on the other application pages; the root landing page does not load the shared theme stylesheet.
+- Kept extensionless route aliases and Cloudflare Pages redirects for legacy .html URLs. Existing landing-page links can remain as originally authored; Cloudflare Pages redirects those legacy URLs to their clean paths.
+- Kept application logic and existing workflows from V1.28.
 
-DEPLOYMENT NOTE
-The _redirects file is processed by Cloudflare Pages, not standard GitHub Pages. Directory aliases are included so clean URLs also work on GitHub Pages-style static hosting. For old .html URLs to issue an HTTP 301 on GitHub Pages, configure equivalent redirects at the hosting/CDN layer.
+DEPLOYMENT
+- Deploy the contents of cday_patch/public.
+- Cloudflare Pages processes _redirects for permanent redirects and clean-path rewrites.
+- On GitHub Pages, extensionless directory aliases provide clean paths; configure equivalent CDN redirects if you require HTTP 301 behavior for legacy .html paths.
 
-EXAMPLES
-/login.html -> /login
-/global-discovery.html -> /global-discovery
-/member-workspace.html -> /member-workspace
+IMPORTANT
+- Do not overwrite or redesign public/index.html in future theme passes. Use it as the master visual reference and adjust the other pages to match it.

@@ -302,11 +302,9 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 }
 </style>
 
-  <link rel="stylesheet" href="/connects-theme.css?v=1.28">
-  <link rel="canonical" href="https://connects.day/">
 </head>
-<body class="cd-landing-page">
-<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment#discover">Discover</a><a class="cd-join" href="/login">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header>
+<body>
+<header class="cd-site-header"><div class="cd-header-inner"><a class="cd-wordmark" href="/" aria-label="connects.day home">connects.day</a><button class="cd-menu-toggle" type="button" aria-expanded="false" aria-controls="cd-main-nav" aria-label="Open navigation menu"><span></span><span></span><span></span></button><nav class="cd-main-nav" id="cd-main-nav" aria-label="Main navigation"><a href="/global-entertainment.html#discover">Discover</a><a class="cd-join" href="/login.html">Join connects.day <span aria-hidden="true"><span class="cd-arrow-circle" aria-hidden="true">↗</span></span></a></nav></div></header>
 
 <main>
 <section class="shell" id="ecosystem">
@@ -388,7 +386,7 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
   $("counter").textContent=num+" / "+String(total).padStart(2,"0");
   $("kicker").textContent=x.kicker;$("hero-title").textContent=x.name.toUpperCase();$("hero-sub").textContent=x.desc;$("hero-number").textContent=num;
   $("side-title").textContent=x.name;$("side-category").textContent=x.cat;$("side-intro").textContent=x.intro;
-  $("primary-link").href="/global-entertainment#"+x.anchor;$("primary-link").innerHTML="Explore "+x.name+" <span><span class=\'cd-arrow-circle\' aria-hidden=\'true\'>↗</span></span>";
+  $("primary-link").href="/global-entertainment.html#"+x.anchor;$("primary-link").innerHTML="Explore "+x.name+" <span><span class=\'cd-arrow-circle\' aria-hidden=\'true\'>↗</span></span>";
   thumbs.forEach((b,i)=>b.classList.toggle("active",i===current));
  }
  function restart(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&$("preview").hidden)step(current+1)},6800)}
@@ -399,13 +397,13 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
   $("preview-kicker").textContent="GLOBAL ENTERTAINMENT ECOSYSTEM";
   $("preview-number").textContent=String(n+1).padStart(2,"0")+" / 06";
   const list=x.roles.map((role)=>`<span class="demo-chip">${role}</span>`).join("");
-  $("preview-content").innerHTML=`<h2>${x.name}</h2><p class="preview-lede">${x.intro}</p><div class="demo-board"><div class="demo-board-head"><b>${x.cat.toUpperCase()}</b><span class="demo-chip">CONNECTED DOMAIN</span></div><div class="tags">${list}</div><p class="demo-message">All six areas share connected profiles, discovery and relevant information with appropriate permissions.</p></div><div class="demo-actions"><a class="preview-join" href="/global-entertainment#${x.anchor}">Explore this ecosystem <span class="cd-arrow-circle" aria-hidden="true">↗</span></a><a class="demo-secondary" href="/login">Join connects.day <span class="cd-arrow-circle" aria-hidden="true">↗</span></a></div>`;
+  $("preview-content").innerHTML=`<h2>${x.name}</h2><p class="preview-lede">${x.intro}</p><div class="demo-board"><div class="demo-board-head"><b>${x.cat.toUpperCase()}</b><span class="demo-chip">CONNECTED DOMAIN</span></div><div class="tags">${list}</div><p class="demo-message">All six areas share connected profiles, discovery and relevant information with appropriate permissions.</p></div><div class="demo-actions"><a class="preview-join" href="/global-entertainment.html#${x.anchor}">Explore this ecosystem <span class="cd-arrow-circle" aria-hidden="true">↗</span></a><a class="demo-secondary" href="/login.html">Join connects.day <span class="cd-arrow-circle" aria-hidden="true">↗</span></a></div>`;
  }
  $("prev").onclick=()=>go(current-1);$("next").onclick=()=>go(current+1);
  thumbs.forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));
  cards.forEach((c,i)=>{c.onclick=()=>openPreview(i);c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openPreview(i)}}});
  $("primary-link").onclick=e=>{e.preventDefault();GenUIFallback();};
- function GenUIFallback(){window.location.href="/global-entertainment#"+data[current].anchor}
+ function GenUIFallback(){window.location.href="/global-entertainment.html#"+data[current].anchor}
  $("preview-close").onclick=()=>{$("preview").hidden=true;restart()};
  $("preview").onclick=e=>{if(e.target===$("preview")){$("preview").hidden=true;restart()}};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("preview").hidden){$("preview").hidden=true;restart()}});
@@ -419,7 +417,7 @@ body footer.cd-site-footer nav a:hover{color:#aeefff!important}
 </script>
 
 
-<footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center">Privacy</a><a href="/terms-of-use">Terms</a></nav></div></footer>
+<footer class="cd-site-footer"><div class="cd-footer-inner"><a class="cd-footer-brand" href="/">connects.day</a><span class="cd-footer-copy">by T POP ENTERTAINMENT CONNECTS CO., LTD.</span><nav aria-label="Legal navigation"><a href="/privacy-center.html">Privacy</a><a href="/terms-of-use.html">Terms</a></nav></div></footer>
 
 <script id="connects-day-global-shell-js">(()=>{const b=document.querySelector('.cd-menu-toggle'),n=document.getElementById('cd-main-nav');if(!b||!n||b.dataset.cdBound)return;b.dataset.cdBound='1';const close=()=>{n.classList.remove('cd-open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')};b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');n.classList.toggle('cd-open',open)});n.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.addEventListener('click',e=>{if(n.classList.contains('cd-open')&&!n.contains(e.target)&&!b.contains(e.target))close()})})();</script>
 
