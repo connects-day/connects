@@ -1,1 +1,1 @@
-CONNECTS.DAY V1.26 - Landing Page Reference Exact
+CONNECTS.DAY V1.33 — in-place landing-page master theme override

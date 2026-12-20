@@ -181,3 +181,12 @@ The Developer Console is an authenticated access hub and test navigation page, n
 - Flattened workspace forms and reduced nested panel framing.
 - Run migration `0014_private_birthday_profile_setup.sql` after `0013`.
 - Mission module is not present in the inspected V1.18/V1.21 source packages; it was not silently removed by this release.
+
+
+## V1.32 — unified page theme
+
+- The existing `public/index.html` is preserved unchanged as the master visual reference.
+- All other HTML routes load `public/connects-theme.css` last in the document head.
+- App-rendered routes also receive the same theme override after their legacy injected CSS.
+- The ZIP contains the repository contents directly at its root; there is no extra `cday_patch/` wrapper directory.
+- Presentation-only changes: routes, auth, Supabase calls, database schema and business logic are retained.
