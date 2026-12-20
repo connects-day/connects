@@ -35,3 +35,29 @@ on conflict (user_id) do update set access_level = excluded.access_level;
 และเมนูระบบประกอบด้วย Network Workspace, Global Entertainment, Commerce & IP Market, Social Connections, Publishing Studio, Performance & Reports และ Platform Control
 
 หมายเหตุ: Owner Console เป็นศูนย์รวมทางเข้าและตรวจสอบสิทธิ์ ไม่ได้ทำให้ฟังก์ชันที่ยังต้องพึ่ง API ภายนอกหรือการตั้งค่า Supabase/Provider ทำงานจริงโดยอัตโนมัติ
+
+
+## ตรวจสอบเมื่อ Owner เข้าสู่ระบบไม่ได้
+
+ถ้าเข้าไม่ได้ ให้ตรวจสอบสถานะบัญชีใน SQL Editor ของ **โปรเจกต์เดียวกับที่ตั้งค่าไว้ใน `public/config.js`** ด้วยคำสั่งอ่านข้อมูลนี้ก่อน (ไม่แก้ไขข้อมูล):
+
+```sql
+select
+  id,
+  email,
+  email_confirmed_at,
+  confirmed_at,
+  banned_until,
+  deleted_at,
+  created_at,
+  last_sign_in_at
+from auth.users
+where lower(email) = lower('connectsday@gmail.com');
+```
+
+- ถ้า `email_confirmed_at` เป็น `null` ให้กด **Resend confirmation email** บน Owner Console แล้วเปิดลิงก์ยืนยันในอีเมล
+- ถ้ามีค่า `email_confirmed_at` แล้ว แต่เข้าสู่ระบบไม่ได้ ให้ใช้ **Reset password** บน Owner Console และตั้งรหัสผ่านใหม่ผ่านลิงก์ที่ได้รับ
+- ถ้าล็อกอินสำเร็จแต่แจ้งว่าไม่มีสิทธิ์ ให้ตรวจสอบว่า `auth.users.id` ตรงกับ `platform_developers.user_id` และ `access_level` เป็น `owner` หรือ `developer`
+- Owner Console จะแสดงข้อความผิดพลาดจาก Supabase Auth/RPC ให้เห็นตรงขึ้น เพื่อแยกปัญหารหัสผ่าน การยืนยันอีเมล และสิทธิ์ Owner
+
+อย่าแชร์รหัสผ่าน, service-role key หรือ recovery link ให้ผู้อื่น และอย่ารันคำสั่ง UPDATE/DELETE กับ `auth.users` เพื่อแก้ปัญหานี้

@@ -38,7 +38,11 @@ button.secondary,.action-link.secondary{background:transparent;color:#e9f0f2;bor
 <form id="login"><label class="label" for="email">Email address</label><input id="email" type="email" autocomplete="username" required>
 <label class="label" for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="submit" type="submit">Sign in securely</button></form><div id="status" class="status" role="status" aria-live="polite"></div>
-<a class="action-link secondary" href="/login.html">Go to member login</a></section>
+<div class="actions" style="margin-top:4px">
+<button id="reset-password" type="button" class="secondary">Reset password</button>
+<button id="resend-confirmation" type="button" class="secondary">Resend confirmation email</button>
+</div><a class="action-link secondary" href="/login.html">Go to member login</a></section>
+<section id="recovery" class="panel hidden"><h2>Set a new Owner password</h2><p class="muted">Enter a new password for this Supabase account.</p><form id="recovery-form"><label class="label" for="new-password">New password</label><input id="new-password" type="password" minlength="8" autocomplete="new-password" required><label class="label" for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required><button type="submit">Save new password</button></form><div id="recovery-status" class="status" role="status" aria-live="polite"></div></section>
 <section id="console" class="hidden">
 <div class="panel" style="max-width:none"><div class="eyebrow">Authenticated private session</div><h2 id="identity">Owner account</h2><p class="muted" id="access">Access verified.</p><div class="actions"><button id="signout" class="secondary">Sign out</button><a class="action-link secondary" href="/">Open public site</a></div></div>
 <div class="section-head"><div><div class="eyebrow">Core product areas</div><h2>Feature testing</h2></div><p class="muted">Open each area and review its current flows.</p></div>
@@ -64,12 +68,76 @@ button.secondary,.action-link.secondary{background:transparent;color:#e9f0f2;bor
 <p class="note">Private console: noindex / nofollow. Keep the Owner allow-list and Supabase credentials private.</p>
 </section></main>
 <script>
-(()=>{const cfg=window.CONNECTCS_CONFIG||{},url=cfg.SUPABASE_URL,key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;const auth=document.getElementById('auth'),consoleEl=document.getElementById('console'),status=document.getElementById('status');let client=null;
+(()=>{
+const cfg=window.CONNECTCS_CONFIG||{},url=cfg.SUPABASE_URL,key=cfg.SUPABASE_PUBLISHABLE_KEY||cfg.SUPABASE_ANON_KEY;
+const auth=document.getElementById('auth'),consoleEl=document.getElementById('console'),status=document.getElementById('status'),recovery=document.getElementById('recovery'),recoveryStatus=document.getElementById('recovery-status');
+let client=null,busy=false;
 if(window.supabase&&url&&key&&!url.includes('YOUR_')&&!key.includes('YOUR_'))client=window.supabase.createClient(url,key);
 function message(s){status.textContent=s}
-async function verify(){if(!client)return;const {data:{session}}=await client.auth.getSession();if(!session)return;const {data,error}=await client.rpc('is_platform_developer');if(error){message('Owner access check unavailable. Confirm migration 0011 is applied.');return}if(!data){await client.auth.signOut();message('This account is not authorised for Owner / Developer access.');return}auth.classList.add('hidden');consoleEl.classList.remove('hidden');document.getElementById('identity').textContent=session.user.email||'Owner account';document.getElementById('access').textContent='Access verified by Supabase. Your private platform session is active.'}
-document.getElementById('login').addEventListener('submit',async e=>{e.preventDefault();if(!client){message('Supabase is not configured. Add the public project URL and publishable key in /config.js.');return}message('Signing in…');const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error){message('Sign-in failed. Check your credentials and try again.');return}await verify()});
+function recoveryMessage(s){recoveryStatus.textContent=s}
+function explainAuthError(error){
+ const code=String(error?.code||'').toLowerCase(),msg=String(error?.message||'').toLowerCase();
+ if(code==='email_not_confirmed'||msg.includes('email not confirmed'))return 'This email address has not been confirmed. Click “Resend confirmation email”, then open the confirmation link sent by Supabase.';
+ if(code==='invalid_credentials'||msg.includes('invalid login credentials'))return 'The email or password is incorrect. Check the email address, or use “Reset password” to create a new password.';
+ if(code==='user_banned'||msg.includes('banned'))return 'This Supabase account is currently blocked. Check the account status in Supabase Authentication > Users.';
+ if(code==='over_request_rate_limit'||code==='too_many_requests'||msg.includes('rate limit'))return 'Too many attempts. Wait a while before trying again.';
+ if(msg.includes('failed to fetch')||msg.includes('network'))return 'Could not reach Supabase. Check the project URL, publishable key, and network connection.';
+ return `Supabase sign-in error${error?.code?` (${error.code})`:''}: ${error?.message||'Unknown error'}`;
+}
+async function verify(){
+ if(!client)return;
+ try{
+  const {data:{session},error:sessionError}=await client.auth.getSession();
+  if(sessionError){message(`Session check failed: ${sessionError.message}`);return}
+  if(!session)return;
+  const {data,error}=await client.rpc('is_platform_developer');
+  if(error){message(`Owner access check failed (${error.code||'RPC'}): ${error.message}. Confirm migration 0011 is applied to this Supabase project.`);return}
+  if(!data){await client.auth.signOut();message('Sign-in succeeded, but this account is not on the Owner / Developer allow-list.');return}
+  auth.classList.add('hidden');recovery.classList.add('hidden');consoleEl.classList.remove('hidden');
+  document.getElementById('identity').textContent=session.user.email||'Owner account';
+  document.getElementById('access').textContent='Access verified by Supabase. Your private platform session is active.';
+ }catch(error){message(`Owner verification failed: ${error.message||error}`)}
+}
+document.getElementById('login').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;
+ if(!client){message('Supabase is not configured. Add the public project URL and publishable key in /config.js.');return}
+ busy=true;const submit=document.getElementById('submit');submit.disabled=true;message('Signing in…');
+ try{const {data,error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
+  if(error){message(explainAuthError(error));return}
+  if(!data?.session){message('Supabase did not return an active session. Try signing in again.');return}
+  await verify();
+ }catch(error){message(`Sign-in request failed: ${error.message||error}`)}finally{busy=false;submit.disabled=false}
+});
+document.getElementById('reset-password').addEventListener('click',async()=>{
+ if(!client){message('Supabase is not configured.');return}
+ const email=document.getElementById('email').value.trim();if(!email){message('Enter your Owner email address first, then click Reset password.');document.getElementById('email').focus();return}
+ message('Requesting password reset…');
+ try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:`${location.origin}/developer-console.html?mode=recovery`});
+  if(error){message(`Password reset request failed: ${error.message}`);return}
+  message('If this account can receive recovery emails, Supabase has sent a password reset link. Check your inbox and spam folder.');
+ }catch(error){message(`Password reset request failed: ${error.message||error}`)}
+});
+document.getElementById('resend-confirmation').addEventListener('click',async()=>{
+ if(!client){message('Supabase is not configured.');return}
+ const email=document.getElementById('email').value.trim();if(!email){message('Enter your Owner email address first, then click Resend confirmation email.');document.getElementById('email').focus();return}
+ message('Requesting confirmation email…');
+ try{const {error}=await client.auth.resend({type:'signup',email, options:{emailRedirectTo:`${location.origin}/developer-console.html`}});
+  if(error){message(`Confirmation email request failed: ${error.message}`);return}
+  message('If the account is still unconfirmed, Supabase has sent a new confirmation email. Check your inbox and spam folder.');
+ }catch(error){message(`Confirmation email request failed: ${error.message||error}`)}
+});
+document.getElementById('recovery-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(!client)return;
+ const password=document.getElementById('new-password').value,confirm=document.getElementById('confirm-password').value;
+ if(password.length<8){recoveryMessage('Use at least 8 characters.');return}
+ if(password!==confirm){recoveryMessage('The passwords do not match.');return}
+ const button=e.currentTarget.querySelector('button');button.disabled=true;recoveryMessage('Saving new password…');
+ try{const {error}=await client.auth.updateUser({password});if(error){recoveryMessage(`Could not update password: ${error.message}`);return}
+  document.getElementById('password').value=password;recovery.classList.add('hidden');auth.classList.remove('hidden');message('Password updated successfully. Sign in with your new password.');history.replaceState({},'',`${location.pathname}`);
+ }catch(error){recoveryMessage(`Could not update password: ${error.message||error}`)}finally{button.disabled=false}
+});
+if(client){client.auth.onAuthStateChange((event)=>{if(event==='PASSWORD_RECOVERY'){auth.classList.add('hidden');consoleEl.classList.add('hidden');recovery.classList.remove('hidden');recoveryMessage('Recovery link verified. Set your new password below.')}});verify();}
+else message('Supabase is not configured yet. Follow docs/OWNER_DEVELOPER_ACCESS_SETUP_TH.md.');
 document.getElementById('signout').addEventListener('click',async()=>{if(client)await client.auth.signOut();consoleEl.classList.add('hidden');auth.classList.remove('hidden');message('Signed out.')});
-if(!client)message('Supabase is not configured yet. Follow docs/OWNER_DEVELOPER_ACCESS_SETUP_TH.md.');else verify();
 })();
 </script></body></html>
