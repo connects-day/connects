@@ -460,3 +460,145 @@ body.cd-workspace-ui #app .cd-static-startup p,body.cd-workspace-ui #app .cd-sta
 body.cd-workspace-ui #app .cd-static-startup-links{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:20px 0!important}
 body.cd-workspace-ui #app .cd-static-startup-links a{padding:10px 13px!important;border:1px solid #383838!important;border-radius:999px!important;color:#eee!important;font-size:10px!important;text-decoration:none!important}
 body.cd-workspace-ui #app .cd-static-startup-links a:hover{background:#eee!important;color:#050505!important}
+
+
+/* CONNECTS.DAY V1.41 — editorial, media-led My Workspace inspired by the supplied references.
+   All content remains database-driven; this layer changes presentation only. */
+body.cd-workspace-ui:has(.cd-home-welcome){
+  background:#080808!important;
+  background-image:none!important;
+  --app-border:rgba(255,255,255,.10);
+}
+body.cd-workspace-ui:has(.cd-home-welcome)::before{display:none!important}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome){
+  grid-template-columns:minmax(0,850px) 250px!important;
+  gap:28px!important;
+  width:min(1160px,calc(100% - 56px))!important;
+  padding-top:26px!important;
+}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-app-topbar{margin-bottom:18px!important}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-app-topbar form{
+  min-height:44px!important;border-radius:999px!important;background:#111!important;border:1px solid #292929!important;
+}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-app-topbar input{background:transparent!important;border:0!important;min-height:42px!important}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-topbar-profile{
+  width:42px!important;height:42px!important;display:grid!important;place-items:center!important;
+  overflow:hidden!important;border-radius:14px!important;background:#171717!important;border:1px solid #333!important;color:#fff!important;
+}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-workspace-top,
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-kicker{display:none!important}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-main-column>main.cd-app>h1{
+  margin:0 0 7px!important;font-size:clamp(28px,3.4vw,42px)!important;line-height:1.04!important;letter-spacing:-.055em!important;
+}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-main-column>main.cd-app>.cd-lead{
+  max-width:560px!important;margin:0 0 18px!important;color:#929292!important;font-size:12px!important;line-height:1.65!important;
+}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) #cd-alert{margin:0 0 18px!important;padding:8px 11px!important;background:#101010!important;border-color:#242424!important;color:#777!important}
+body.cd-workspace-ui #app .cd-home-welcome{
+  min-height:0!important;display:flex!important;align-items:flex-end!important;justify-content:space-between!important;
+  margin:0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+}
+body.cd-workspace-ui #app .cd-home-welcome h2{margin:0 0 7px!important;font-size:clamp(22px,2.6vw,30px)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+body.cd-workspace-ui #app .cd-home-welcome h2 em{color:#a9a9a9!important}
+body.cd-workspace-ui #app .cd-home-welcome p{max-width:520px!important;color:#858585!important;font-size:11px!important}
+body.cd-workspace-ui #app .cd-home-welcome-link{padding:9px 12px!important;border-radius:999px!important;background:#151515!important;border-color:#303030!important;color:#eee!important}
+/* Story-like shortcuts: compact portrait circles with clear labels. */
+body.cd-workspace-ui #app .cd-home-spaces{
+  gap:17px!important;margin:0 -2px 25px!important;padding:3px 2px 9px!important;scrollbar-width:none!important;
+}
+body.cd-workspace-ui #app .cd-home-spaces::-webkit-scrollbar{display:none!important}
+body.cd-workspace-ui #app .cd-home-spaces a{flex:0 0 64px!important;gap:8px!important}
+body.cd-workspace-ui #app .cd-home-spaces a>span{
+  width:54px!important;height:54px!important;border:1px solid #3b3b3b!important;
+  background:linear-gradient(145deg,#242424,#101010)!important;color:#f7f7f7!important;font-size:22px!important;
+  box-shadow:0 5px 16px #0007!important;
+}
+body.cd-workspace-ui #app .cd-home-spaces small{font-size:9px!important;color:#c5c5c5!important}
+/* Composer becomes a restrained one-line action, not a large dashboard panel. */
+body.cd-workspace-ui #app .cd-home-composer{margin-bottom:22px!important;padding:11px 13px!important;background:#101010!important;border:1px solid #292929!important;border-radius:14px!important}
+body.cd-workspace-ui #app .cd-home-composer-avatar{width:36px!important;height:36px!important;background:#222!important;border:1px solid #444!important}
+body.cd-workspace-ui #app .cd-home-composer>a{background:#eee!important;color:#080808!important}
+/* Editorial action tiles. */
+body.cd-workspace-ui #app .cd-home-feature-grid{gap:10px!important;margin-bottom:27px!important}
+body.cd-workspace-ui #app .cd-home-feature{min-height:128px!important;padding:15px!important;border-radius:14px!important;background:linear-gradient(145deg,#1a1a1a,#0e0e0e)!important;border-color:#292929!important}
+body.cd-workspace-ui #app .cd-home-feature strong{font-size:14px!important}
+body.cd-workspace-ui #app .cd-home-feature-index{color:#8c8c8c!important}
+/* Recap-style metric strip. */
+body.cd-workspace-ui #app .cd-home-section{margin-top:27px!important}
+body.cd-workspace-ui #app .cd-home-section-head{margin-bottom:12px!important}
+body.cd-workspace-ui #app .cd-home-section-head h2{font-size:19px!important}
+body.cd-workspace-ui #app .cd-home-metrics{gap:9px!important}
+body.cd-workspace-ui #app .cd-home-metrics article{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:7px!important;
+  min-height:104px!important;padding:14px 15px!important;border:1px solid #292929!important;border-radius:14px!important;background:#151515!important;
+}
+body.cd-workspace-ui #app .cd-home-metrics .metric-symbol{display:none!important}
+body.cd-workspace-ui #app .cd-home-metrics strong{font-size:clamp(24px,3vw,34px)!important;font-weight:800!important;letter-spacing:-.06em!important;line-height:1!important}
+body.cd-workspace-ui #app .cd-home-metrics small{font-size:9px!important;color:#aaa!important}
+/* Horizontal content shelves, with actual uploaded media kept in its natural colour. */
+body.cd-workspace-ui #app .cd-home-records:has(.cd-home-feed-record),
+body.cd-workspace-ui #app .cd-home-records:has(.cd-home-event-record){
+  display:grid!important;grid-auto-flow:column!important;grid-auto-columns:minmax(220px,32%)!important;grid-template-columns:none!important;
+  gap:11px!important;overflow-x:auto!important;padding:1px 1px 9px!important;scroll-snap-type:x mandatory!important;scrollbar-width:thin!important;
+}
+body.cd-workspace-ui #app .cd-home-feed-record,body.cd-workspace-ui #app .cd-home-event-record{
+  min-width:0!important;min-height:220px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;
+  padding:10px!important;border:1px solid #292929!important;border-radius:14px!important;background:#111!important;scroll-snap-align:start!important;
+}
+body.cd-workspace-ui #app .cd-home-feed-cover{flex:0 0 auto!important;width:100%!important;height:150px!important;border-radius:9px!important}
+body.cd-workspace-ui #app .cd-home-feed-cover img{filter:none!important}
+body.cd-workspace-ui #app .cd-home-feed-record .record-mark{width:100%!important;height:150px!important;flex:0 0 150px!important;border-radius:9px!important;font-size:28px!important}
+body.cd-workspace-ui #app .cd-home-feed-record .record-copy,
+body.cd-workspace-ui #app .cd-home-event-record .record-copy{width:100%!important;min-width:0!important}
+body.cd-workspace-ui #app .cd-home-feed-record .record-copy strong,
+body.cd-workspace-ui #app .cd-home-event-record .record-copy strong{font-size:12px!important;line-height:1.4!important}
+body.cd-workspace-ui #app .cd-home-feed-record .record-copy p,
+body.cd-workspace-ui #app .cd-home-event-record .record-copy p{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+body.cd-workspace-ui #app .cd-home-feed-record .cd-record-open,
+body.cd-workspace-ui #app .cd-home-event-record .cd-record-open{align-self:flex-start!important}
+body.cd-workspace-ui #app .cd-home-event-record .cd-event-date{width:100%!important;height:150px!important;flex:0 0 150px!important;border:0!important;border-radius:9px!important;background:#202020!important;font-size:28px!important}
+body.cd-workspace-ui #app .cd-home-record:not(.cd-home-feed-record):not(.cd-home-event-record){background:#111!important;border-radius:12px!important}
+body.cd-workspace-ui #app .cd-home-create{background:#111!important;border-color:#292929!important}
+body.cd-workspace-ui #app .cd-home-create h2{font-size:20px!important}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-right-rail{gap:12px!important}
+body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-right-rail .cd-rail-card{background:#101010!important;border-color:#292929!important;border-radius:14px!important}
+@media(max-width:1100px){body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome){grid-template-columns:minmax(0,1fr)!important;width:calc(100% - 44px)!important}body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-right-rail{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:760px){
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome){display:block!important;width:100%!important;padding:15px 0 100px!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-app-topbar{display:flex!important;align-items:center!important;gap:10px!important;margin:0 16px 20px!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-app-topbar form{flex:1!important;width:auto!important;min-width:0!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-app-topbar form button{min-width:42px!important;padding:0 10px!important;font-size:10px!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-main-column{padding:0 16px!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-main-column>main.cd-app{padding:0!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-main-column>main.cd-app>h1{font-size:27px!important;margin-bottom:5px!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-main-column>main.cd-app>.cd-lead{font-size:10px!important;margin-bottom:15px!important}
+ body.cd-workspace-ui #app .cd-home-welcome{margin-bottom:17px!important}
+ body.cd-workspace-ui #app .cd-home-welcome h2{font-size:22px!important}
+ body.cd-workspace-ui #app .cd-home-welcome p{font-size:10px!important}
+ body.cd-workspace-ui #app .cd-home-welcome-link{font-size:9px!important;white-space:nowrap!important}
+ body.cd-workspace-ui #app .cd-home-spaces{margin:0 -1px 20px!important;gap:13px!important}
+ body.cd-workspace-ui #app .cd-home-spaces a{flex-basis:61px!important}
+ body.cd-workspace-ui #app .cd-home-spaces a>span{width:50px!important;height:50px!important}
+ body.cd-workspace-ui #app .cd-home-composer{grid-template-columns:34px minmax(0,1fr) auto!important;gap:9px!important;padding:10px!important}
+ body.cd-workspace-ui #app .cd-home-composer-avatar{width:34px!important;height:34px!important}
+ body.cd-workspace-ui #app .cd-home-composer p{font-size:9px!important}
+ body.cd-workspace-ui #app .cd-home-composer>a{grid-column:auto!important;padding:8px 10px!important;font-size:9px!important}
+ body.cd-workspace-ui #app .cd-home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.cd-workspace-ui #app .cd-home-feature{min-height:116px!important}
+ body.cd-workspace-ui #app .cd-home-feature:last-child{grid-column:1/-1!important}
+ body.cd-workspace-ui #app .cd-home-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ body.cd-workspace-ui #app .cd-home-metrics article{min-height:86px!important;padding:11px 9px!important;gap:6px!important}
+ body.cd-workspace-ui #app .cd-home-metrics strong{font-size:25px!important}
+ body.cd-workspace-ui #app .cd-home-metrics small{font-size:8px!important;line-height:1.35!important}
+ body.cd-workspace-ui #app .cd-home-records:has(.cd-home-feed-record),body.cd-workspace-ui #app .cd-home-records:has(.cd-home-event-record){grid-auto-columns:minmax(0,78%)!important;margin-right:-16px!important;padding-right:16px!important}
+ body.cd-workspace-ui #app .cd-home-feed-record,body.cd-workspace-ui #app .cd-home-event-record{min-height:210px!important}
+ body.cd-workspace-ui #app .cd-home-feed-cover,body.cd-workspace-ui #app .cd-home-feed-record .record-mark,body.cd-workspace-ui #app .cd-home-event-record .cd-event-date{height:145px!important;flex-basis:145px!important}
+ body.cd-workspace-ui #app .cd-home-create{align-items:flex-start!important;flex-direction:column!important}
+ body.cd-workspace-ui .cd-social-layout:has(.cd-home-welcome) .cd-right-rail{display:none!important}
+}
+@media(max-width:390px){
+ body.cd-workspace-ui #app .cd-home-composer{grid-template-columns:32px minmax(0,1fr)!important}
+ body.cd-workspace-ui #app .cd-home-composer>a{grid-column:1/-1!important;justify-content:center!important}
+ body.cd-workspace-ui #app .cd-home-metrics strong{font-size:22px!important}
+ body.cd-workspace-ui #app .cd-home-metrics small{font-size:7.5px!important}
+}

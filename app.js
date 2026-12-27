@@ -457,6 +457,8 @@ else {
       const avatar=rail.querySelector('.cd-rail-avatar');
       const name=profile.display_name||profile.username||user.email||'Member';
       if(avatar){avatar.innerHTML=profile.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc((name.trim()[0]||'C').toUpperCase());}
+      const topAvatar=document.querySelector('.cd-topbar-profile');
+      if(topAvatar){topAvatar.innerHTML=profile.avatar_url?`<img src="${esc(profile.avatar_url)}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc((name.trim()[0]||'C').toUpperCase());topAvatar.setAttribute('aria-label',`Open ${name} profile`);}
       const heading=rail.querySelector('h3');if(heading)heading.textContent=name;
       const role=profile.profile_type||profile.role||'Member';
       const detail=rail.querySelector('p');if(detail)detail.textContent=`${role}${profile.username?' · @'+profile.username:''}`;

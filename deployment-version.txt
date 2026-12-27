@@ -1,1 +1,1 @@
-CONNECTS.DAY V1.40 - stable monochrome app shell, reference-led home UX, resilient module startup and unified member identity
+CONNECTS.DAY V1.41

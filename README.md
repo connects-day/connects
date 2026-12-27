@@ -199,6 +199,12 @@ The Developer Console is an authenticated access hub and test navigation page, n
 - Added Global Discovery search handoff and data-backed community/event previews on My Workspace.
 - Existing database schema, RLS, account roles, routes and workflows are retained. No migration is required for this UI update.
 
+## V1.41 — Reference-led My Workspace visual refinement (27 Dec 2026)
+- Refined My Workspace using the supplied mobile app and recap references: story-like space shortcuts, compact profile action, editorial feature tiles, a bold three-metric strip and horizontal community / experience shelves.
+- Retained connects.day monochrome CI and uses only existing Supabase-backed content; community media stays in natural colour.
+- The top profile action now resolves the active member avatar or initial from the same profile identity as the account rail.
+- No database, authentication, RLS, migration or public landing/login changes.
+
 ## V1.40 — Connected monochrome workspace repair (27 Dec 2026)
 - Rebuilt the authenticated workspace frame with a persistent monochrome desktop sidebar, centered working column, contextual right rail and mobile bottom navigation.
 - Reworked My Workspace around the supplied mobile app references: connected-space shortcuts, post composer handoff, feature tiles, live activity, community feed and upcoming experiences.

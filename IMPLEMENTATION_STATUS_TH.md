@@ -1,3 +1,8 @@
+# V1.41 — My Workspace visual refinement
+- Updated My Workspace layout to follow the supplied editorial mobile references while retaining connects.day monochrome CI.
+- Added active-profile avatar to the top shortcut and horizontal media shelves using live Supabase content.
+- No database or authentication changes.
+
 # CONNECTS.DAY — Functional core repair status
 
 วันที่ตรวจและปรับปรุง: 20 December 2026  
