@@ -190,3 +190,11 @@ The Developer Console is an authenticated access hub and test navigation page, n
 - App-rendered routes also receive the same theme override after their legacy injected CSS.
 - The ZIP contains the repository contents directly at its root; there is no extra `cday_patch/` wrapper directory.
 - Presentation-only changes: routes, auth, Supabase calls, database schema and business logic are retained.
+
+## V1.39 — Reference-led monochrome workspace repair
+- Rebuilt the authenticated workspace shell around the supplied app references: desktop left navigation, mobile bottom navigation, top-level search, main content and contextual tool rail.
+- Unified internal UI chrome to the black/white language of the public homepage; public landing and login files remain unchanged.
+- Fixed the blank content defect caused by the nested workspace `<main>` inheriting the fixed sidebar's left margin in addition to the root app offset.
+- Added visible loading, connection-timeout and retry states around the Supabase client/session startup.
+- Added Global Discovery search handoff and data-backed community/event previews on My Workspace.
+- Existing database schema, RLS, account roles, routes and workflows are retained. No migration is required for this UI update.

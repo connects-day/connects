@@ -1,4 +1,5 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// Load Supabase dynamically after the page shell exists so a CDN failure never leaves a blank app.
+let createClient = null;
 
 const cfg = window.CONNECTCS_CONFIG || {};
 const root = document.querySelector('#app');
@@ -400,11 +401,12 @@ function shell(title,desc,body=''){
  const group=['global-discovery','global-entertainment'].includes(page)?'DISCOVERY':['creator-studio','network-workspace'].includes(page)?'CREATOR':['commerce-ip-market','listing-manager'].includes(page)?'BUSINESS':'MEMBER';
  const rightLinks=[['/global-discovery','Discover people & content'],['/global-entertainment','Explore entertainment'],['/live-experiences','Find experiences']];
  return `${css}<div class="cd-social-layout">
+ <div class="cd-app-topbar"><form id="cd-global-search" role="search"><span aria-hidden="true">⌕</span><input id="cd-global-search-input" type="search" placeholder="Search creators, events, projects or keywords…" aria-label="Search connects.day"><button type="submit" aria-label="Search">Search</button></form><a class="cd-topbar-profile" href="/profile" aria-label="Open profile">◎</a></div>
  <section class="cd-main-column"><main class="cd-app">
  <div class="cd-workspace-top"><span class="cd-workspace-label">CONNECTS.DAY · ${group} SPACE</span></div>
  <div class="cd-kicker">YOUR CONNECTED NETWORK</div><h1>${esc(title)}</h1><p class="cd-lead">${esc(desc)}</p>
  <div id="cd-alert" class="cd-status" role="status" aria-live="polite">Connecting to platform services…</div>${body}</main></section>
- <aside class="cd-right-rail" aria-label="Explore connects.day"><div class="cd-rail-card"><h3>Explore connects.day</h3><p>Find people, creative work and opportunities across the network.</p>${rightLinks.map(([href,label])=>`<a href="${href}">${label} ↗</a>`).join('')}</div><div class="cd-rail-card"><h3>Join the conversation</h3><p>Share an update and discover what the community is creating.</p><a href="/network-workspace">Open community feed ↗</a></div><div class="cd-rail-card"><h3>Coming together</h3><p>Discover events and experiences from across the connects.day community.</p><a href="/live-experiences">Explore experiences ↗</a></div></aside>
+ <aside class="cd-right-rail" aria-label="Your connects.day workspace"><section class="cd-rail-card cd-rail-profile"><span class="cd-rail-avatar" aria-hidden="true">◎</span><div><h3>Your connects.day account</h3><p>Manage your member identity and connected profiles.</p></div><a href="/profile">View profile ↗</a></section><section class="cd-rail-card"><h3>Explore the ecosystem</h3><p>Move between the platform's connected workspaces.</p>${rightLinks.map(([href,label])=>`<a href="${href}">${label} ↗</a>`).join('')}<a href="/fan-economy">Fan Space ↗</a><a href="/commerce-ip-market">Commerce & IP Market ↗</a></section><section class="cd-rail-card"><h3>Creator & business tools</h3><a href="/creator-studio">Artist / Creator Studio ↗</a><a href="/publishing">Publishing Studio ↗</a><a href="/performance-reports">Performance & Reports ↗</a><a href="/social-connections">Social Connections ↗</a><a href="/listing-manager">Listing Manager ↗</a></section></aside>
  </div>`;
 }
 function alertMsg(s){const el=document.querySelector('#cd-alert');if(el)el.textContent=s;}
@@ -412,13 +414,22 @@ function cards(items,render){return items?.length?`<div class="cd-grid">${items.
 function card(title,desc,meta='',extra=''){return `<article class="cd-card"><div class="cd-meta">${esc(meta)}</div><h3>${esc(title)}</h3><p>${esc(desc||'')}</p>${extra}</article>`}
 function signInPrompt(){return `<section class="cd-section cd-empty">Sign in to access this workspace. <a class="cd-link" href="/login">Go to member login ↗</a></section>`}
 if(!root) throw new Error('App mount #app is missing');
-if(!url||!key){root.innerHTML=shell('Service configuration required','The public Supabase project URL and publishable key must be configured before live data can load.');alertMsg('Supabase is not configured. Check public/config.js.');}
+root.innerHTML=shell('Opening your workspace','Connecting your account and loading the right workspace for you.',`<section class="cd-section cd-empty cd-loading-state"><span class="cd-loading-mark" aria-hidden="true">C</span><strong>Preparing your workspace</strong><p>Your pages and records will appear here in a moment.</p></section>`);
+document.addEventListener('submit',e=>{if(e.target?.id!=='cd-global-search')return;e.preventDefault();const q=document.querySelector('#cd-global-search-input')?.value.trim()||'';location.href='/global-discovery'+(q?'?q='+encodeURIComponent(q):'');});
+let importFailure=null;
+try{({createClient}=await import('https://esm.sh/@supabase/supabase-js@2'));}catch(error){importFailure=error;}
+if(importFailure){root.innerHTML=shell('Workspace connection unavailable','The app could not load its secure data client. Your account and saved information have not been changed.',`<section class="cd-section cd-empty"><strong>Unable to load the platform connection.</strong><p>Please refresh the page. If the issue continues, check the network connection or the Supabase client CDN.</p><a class="cd-btn" href="${esc(location.pathname)}">Try again</a></section>`);alertMsg('The Supabase client could not be loaded.');}
+else if(!url||!key){root.innerHTML=shell('Service configuration required','The public Supabase project URL and publishable key must be configured before live data can load.',`<section class="cd-section cd-empty">Check the public Supabase configuration. No private key should be placed in this file.</section>`);alertMsg('Supabase is not configured. Check public/config.js.');}
 else {
  const db=createClient(url,key);
  const run=async()=>{
-  const {data:{session}}=await db.auth.getSession();
-  const user=session?.user||null;
-  if(user){const memberNav=document.querySelector('.cd-main-nav');if(memberNav){memberNav.setAttribute('aria-label','Member workspace navigation');memberNav.innerHTML='<a href="/home" data-nav="home">My Workspace</a><a href="/global-discovery" data-nav="discover">Discover</a><a href="/network-workspace" data-nav="community">Community</a><a href="/creator-studio" data-nav="studio">Studio</a><a href="/live-experiences" data-nav="experiences">Experiences</a><a href="/profile" data-nav="profile">Profile</a><a href="#member-logout" id="member-logout" data-nav="logout">Log out</a>';const currentPath=location.pathname.replace(/\/$/,'')||'/';memberNav.querySelectorAll('a[data-nav]').forEach(a=>{const href=new URL(a.href,location.origin).pathname.replace(/\/$/,'')||'/';if(href===currentPath)a.setAttribute('aria-current','page');});const logout=memberNav.querySelector('#member-logout');logout?.addEventListener('click',async e=>{e.preventDefault();logout.setAttribute('aria-disabled','true');const {error}=await db.auth.signOut();if(error){logout.removeAttribute('aria-disabled');alert('Could not sign out. Please try again.');return;}location.href='/login';});}}
+  const sessionRequest=db.auth.getSession();
+  const sessionResult=await Promise.race([sessionRequest,new Promise(resolve=>setTimeout(()=>resolve({data:{session:null},error:{message:'Account session check timed out.'},timedOut:true}),12000))]);
+  if(sessionResult.timedOut){root.innerHTML=shell('Account connection timed out','The workspace could not confirm your sign-in session. Your data has not been changed.',`<section class="cd-section cd-empty"><strong>We could not confirm your account.</strong><p>Refresh this page to retry your secure session check.</p><a class="cd-btn" href="${esc(location.pathname)}">Retry connection</a></section>`);alertMsg('Account session check timed out.');return;}
+  if(sessionResult.error)throw sessionResult.error;
+  const user=sessionResult.data?.session?.user||null;
+  if(user){const memberNav=document.querySelector('.cd-main-nav');if(memberNav){memberNav.setAttribute('aria-label','Member workspace navigation');memberNav.innerHTML='<span class="cd-nav-label">WORKSPACE</span><a href="/home" data-nav="home">My Workspace</a><a href="/global-discovery" data-nav="discover">Discover</a><a href="/network-workspace" data-nav="community">Community</a><a href="/creator-studio" data-nav="studio">Studio</a><a href="/live-experiences" data-nav="experiences">Experiences</a><a href="/profile" data-nav="profile">Profile</a><span class="cd-nav-label cd-nav-label-tools">TOOLS</span><a href="/fan-economy" data-nav="fan">Fan Space</a><a href="/commerce-ip-market" data-nav="market">Commerce & IP</a><a href="/publishing" data-nav="publishing">Publishing</a><a href="/performance-reports" data-nav="reports">Analytics</a><a href="/social-connections" data-nav="connections">Connections</a><a href="/listing-manager" data-nav="listings">Listing Manager</a><a href="#member-logout" id="member-logout" data-nav="logout">Log out</a>';const currentPath=location.pathname.replace(/\/$/,'')||'/';memberNav.querySelectorAll('a[data-nav]').forEach(a=>{const href=new URL(a.href,location.origin).pathname.replace(/\/$/,'')||'/';if(a.dataset.nav!=='logout'&&href===currentPath)a.setAttribute('aria-current','page');});const logout=memberNav.querySelector('#member-logout');logout?.addEventListener('click',async e=>{e.preventDefault();logout.setAttribute('aria-disabled','true');const {error}=await db.auth.signOut();if(error){logout.removeAttribute('aria-disabled');alert('Could not sign out. Please try again.');return;}location.href='/login';});}}
+  
   setTimeout(()=>{const out=document.querySelector('#cd-logout');if(out)out.onclick=async()=>{out.disabled=true;const {error}=await db.auth.signOut();if(error){out.disabled=false;alertMsg('Could not sign out. Please try again.');return;}location.href='/login';};},0);
   const title=titles[page]||['Workspace','Your connects.day workspace.'];
   if(page==='global-discovery'||page==='global-entertainment'){
@@ -434,7 +445,7 @@ else {
    window.__cdDiscovery=rows;draw();alertMsg(`${rows.length} live public record(s) loaded from the connects.day database.`);
    };
    const draw=()=>{const q=document.querySelector('#cd-q').value.toLowerCase(),kind=document.querySelector('#cd-kind').value;const rows=(window.__cdDiscovery||[]).filter(x=>(kind==='all'||x._kind===kind)&&`${x.title} ${x.body||x._body||''} ${x._meta} ${x._extra||''}`.toLowerCase().includes(q));document.querySelector('#cd-results').innerHTML=cards(rows,x=>card(x.title,x.body||x._body||'',x._meta,`<p>${esc(x._price||x._extra||'')}</p>`));};
-   document.querySelector('#cd-q').addEventListener('input',draw);document.querySelector('#cd-kind').addEventListener('change',draw);document.querySelector('#cd-refresh').addEventListener('click',load);await load();return;
+   document.querySelector('#cd-q').value=new URLSearchParams(location.search).get('q')||'';document.querySelector('#cd-q').addEventListener('input',draw);document.querySelector('#cd-kind').addEventListener('change',draw);document.querySelector('#cd-refresh').addEventListener('click',load);await load();return;
   }
   if(!user && !['live-experiences','commerce-ip-market'].includes(page)){root.innerHTML=shell(title[0],title[1],signInPrompt());alertMsg('Sign in is required for this member workspace.');return;}
   if(page==='profile'){
@@ -499,6 +510,8 @@ else {
     </section>
     <section class="cd-home-section"><div class="cd-home-section-head"><div><span class="cd-home-eyebrow">YOUR ACTIVITY</span><h2>Workspace activity</h2></div><a href="/member-workspace">Open workspace ↗</a></div><div class="cd-home-metrics"><article><span class="metric-symbol mint">◫</span><strong id="cd-home-project-count">—</strong><small>Workspace records</small></article><article><span class="metric-symbol pink">✳</span><strong id="cd-home-active-count">—</strong><small>Active items</small></article><article><span class="metric-symbol violet">◷</span><strong id="cd-home-recent-count">—</strong><small>Added this month</small></article></div></section>
     <section class="cd-home-section"><div class="cd-home-section-head"><div><span class="cd-home-eyebrow">RECENT WORK</span><h2>Your projects & records</h2></div><a href="/member-workspace">View all ↗</a></div><div id="cd-records" class="cd-home-records"><div class="cd-home-loading">Loading your workspace…</div></div></section>
+    <section class="cd-home-section cd-home-community"><div class="cd-home-section-head"><div><span class="cd-home-eyebrow">FROM THE NETWORK</span><h2>Community Feed</h2></div><a href="/network-workspace">Open community ↗</a></div><div id="cd-home-feed" class="cd-home-records"><div class="cd-home-loading">Loading public community posts…</div></div></section>
+    <section class="cd-home-section cd-home-events"><div class="cd-home-section-head"><div><span class="cd-home-eyebrow">WHAT’S HAPPENING</span><h2>Upcoming Experiences</h2></div><a href="/live-experiences">Explore all ↗</a></div><div id="cd-home-events" class="cd-home-records"><div class="cd-home-loading">Loading published events…</div></div></section>
     <section class="cd-home-create"><div><span class="cd-home-eyebrow">KEEP THINGS MOVING</span><h2>Start something new.</h2><p>Create a project, campaign, opportunity or event and keep your work organised.</p></div><a href="/member-workspace">Create a record <span>＋</span></a></section>`);
    const load=async()=>{
     const {data,error}=await db.from('workspace_records').select('id,record_type,title,description,status,created_at').eq('owner_id',user.id).order('created_at',{ascending:false}).limit(100);
@@ -506,6 +519,14 @@ else {
     const rows=data||[];const active=rows.filter(x=>x.status==='active').length;const month=rows.filter(x=>{const d=new Date(x.created_at);const n=new Date();return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()}).length;
     document.querySelector('#cd-home-project-count').textContent=rows.length;document.querySelector('#cd-home-active-count').textContent=active;document.querySelector('#cd-home-recent-count').textContent=month;
     document.querySelector('#cd-records').innerHTML=rows.length?rows.slice(0,4).map(x=>`<article class="cd-home-record"><span class="record-mark">${esc((x.record_type||'item').slice(0,1).toUpperCase())}</span><div class="record-copy"><strong>${esc(x.title)}</strong><small>${esc(x.record_type)} · ${esc(x.status)} · ${new Date(x.created_at).toLocaleDateString()}</small>${x.description?`<p>${esc(x.description)}</p>`:''}</div><span class="record-status ${x.status==='active'?'is-active':''}">${esc(x.status)}</span></article>`).join(''):'<div class="cd-home-empty">No projects yet. Your new workspace records will appear here when you create them.</div>';
+    const [feedResult,eventResult]=await Promise.all([
+      db.from('hub_posts').select('id,title,body,post_type,created_at').eq('status','published').eq('visibility','public').order('created_at',{ascending:false}).limit(3),
+      db.from('events').select('id,title,description,venue,starts_at,country_code').eq('status','published').gte('starts_at',new Date().toISOString()).order('starts_at',{ascending:true}).limit(3)
+    ]);
+    const feed=document.querySelector('#cd-home-feed');
+    if(feed)feed.innerHTML=feedResult.error?'<div class="cd-home-empty">Community Feed is temporarily unavailable. Open Community to retry.</div>':(feedResult.data||[]).length?feedResult.data.map(x=>`<article class="cd-home-record"><span class="record-mark">${esc((x.post_type||'post').slice(0,1).toUpperCase())}</span><div class="record-copy"><strong>${esc(x.title)}</strong><small>${esc(x.post_type)} · ${new Date(x.created_at).toLocaleDateString()}</small><p>${esc(x.body||'')}</p></div><a class="cd-record-open" href="/network-workspace">Open ↗</a></article>`).join(''):'<div class="cd-home-empty">No public community posts have been published yet.</div>';
+    const events=document.querySelector('#cd-home-events');
+    if(events)events.innerHTML=eventResult.error?'<div class="cd-home-empty">Published experiences are temporarily unavailable.</div>':(eventResult.data||[]).length?eventResult.data.map(x=>`<article class="cd-home-record"><span class="record-mark">E</span><div class="record-copy"><strong>${esc(x.title)}</strong><small>${x.starts_at?new Date(x.starts_at).toLocaleString(): 'Date to be announced'} · ${esc(x.country_code||'')}</small><p>${esc(x.venue||x.description||'')}</p></div><a class="cd-record-open" href="/live-experiences">Details ↗</a></article>`).join(''):'<div class="cd-home-empty">No upcoming published experiences yet.</div>';
     alertMsg(`Workspace connected for ${user.email}.`);
    };await load();return;
   }
@@ -525,6 +546,6 @@ else {
   }
   root.innerHTML=shell(title[0],title[1],`<div class="cd-empty">This module has no dedicated live workflow in this build yet. Its page shell is not presented as a completed service. Use the Network Hub, Creator Studio, Listing Manager and Live Experiences modules for the currently implemented workflows.</div>`);alertMsg('Module status: workflow not yet implemented.');
  };
- run().catch(err=>{root.innerHTML=shell('Service temporarily unavailable','The module could not connect to its data service.');alertMsg(err?.message||'Unexpected platform error.');});
+ run().catch(err=>{root.innerHTML=shell('Workspace temporarily unavailable','This page could not finish loading its data. Your account and saved records have not been changed.',`<section class="cd-section cd-empty"><strong>We could not load this workspace.</strong><p>${esc(err?.message||'Unexpected platform error.')}</p><a class="cd-btn" href="${esc(location.pathname)}">Try again</a></section>`);alertMsg('Workspace loading failed. Use Try again to reload this page.');});
 }
 

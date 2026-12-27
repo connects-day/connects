@@ -1,1 +1,1 @@
-CONNECTS.DAY V1.38 - reference-led workspace layout and blank content fix
+CONNECTS.DAY V1.39 - monochrome reference workspace and content offset repair
