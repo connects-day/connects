@@ -1,1 +1,3 @@
-CONNECTS.DAY V1.43
+CONNECTS.DAY V1.44
+Build date: 2026-12-27
+Focus: Supabase SDK resilience, member workspace layout isolation, runtime integrity checks.

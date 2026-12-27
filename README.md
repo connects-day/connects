@@ -223,3 +223,7 @@ The Developer Console is an authenticated access hub and test navigation page, n
 - Added `supabase/migrations/0016_workspace_integrity_and_privacy.sql` after migrations 0001–0015. This migration protects listing moderation, member verification fields, active-profile ownership, booking participants and poll voter privacy.
 - See `SYSTEM_AUDIT_V1_42_TH.md` for audit findings, validation boundaries and deployment steps.
 - Static checks do not replace staging tests against the deployed Supabase project and real provider credentials.
+
+## Latest engineering patch
+
+See `V1_44_RELEASE_NOTES_TH.md` and `V1_44_QA_REPORT_TH.md` for the detailed runtime/layout repairs and verified test scope. Run `npm run check` before deployment.
