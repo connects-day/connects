@@ -1,9 +1,9 @@
 {
   "name": "connects-day-global-platform",
-  "version": "1.14.0",
+  "version": "1.43.0",
   "private": true,
   "description": "connects.day Universal Account, Multiple Profiles, global entertainment platform and Supabase migrations",
   "scripts": {
-    "check": "node scripts/check-inline-scripts.mjs"
+    "check": "node scripts/check-inline-scripts.mjs && node scripts/check-runtime.mjs"
   }
 }

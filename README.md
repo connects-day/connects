@@ -213,3 +213,13 @@ The Developer Console is an authenticated access hub and test navigation page, n
 - Added a static startup shell and runtime failsafe so a failed app module download does not leave the workspace as an empty black canvas.
 - Added bounded Supabase client loading with a second ESM CDN fallback and cache-busted asset versions.
 - No SQL migration is included. Landing page and login remain unchanged. Existing feature gaps and third-party API requirements remain documented in `FEATURE_ACCESS_MODEL.md` and the provider setup guides.
+
+
+## V1.42 — Full system audit and integrity repair
+
+- Added a scoped final layout guard for the legacy Member Workspace sidebar and mobile navigation.
+- Hardened session and sign-out error handling on the member profile switcher.
+- Made currency formatting resilient to invalid stored values.
+- Added `supabase/migrations/0016_workspace_integrity_and_privacy.sql` after migrations 0001–0015. This migration protects listing moderation, member verification fields, active-profile ownership, booking participants and poll voter privacy.
+- See `SYSTEM_AUDIT_V1_42_TH.md` for audit findings, validation boundaries and deployment steps.
+- Static checks do not replace staging tests against the deployed Supabase project and real provider credentials.

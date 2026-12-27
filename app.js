@@ -10,7 +10,7 @@ document.body.dataset.page = page;
 const url = cfg.SUPABASE_URL;
 const key = cfg.SUPABASE_PUBLISHABLE_KEY || cfg.SUPABASE_ANON_KEY;
 const esc = (v='') => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money = (minor,currency='USD') => minor == null ? 'Price on request' : new Intl.NumberFormat(undefined,{style:'currency',currency}).format(Number(minor)/100);
+const money = (minor,currency='USD') => { if (minor == null) return 'Price on request'; const amount=Number(minor); const code=/^[A-Z]{3}$/.test(String(currency||''))?String(currency):'USD'; if (!Number.isFinite(amount)) return 'Price unavailable'; try { return new Intl.NumberFormat(undefined,{style:'currency',currency:code}).format(amount/100); } catch { return `${(amount/100).toFixed(2)} ${code}`; } };
 const titles = {
  'global-discovery':['Global Discovery','Discover people, releases, opportunities and ideas across the connects.day network.'],
  'fan-economy':['Fan Space','Follow the people you care about and keep your community connections in one place.'],
@@ -418,10 +418,11 @@ window.__CONNECTS_DAY_APP_STARTED = true;
 root.innerHTML=shell('Opening your workspace','Connecting your account and loading the right workspace for you.',`<section class="cd-section cd-empty cd-loading-state"><span class="cd-loading-mark" aria-hidden="true">C</span><strong>Preparing your workspace</strong><p>Your pages and records will appear here in a moment.</p></section>`);
 document.addEventListener('submit',e=>{if(e.target?.id!=='cd-global-search')return;e.preventDefault();const q=document.querySelector('#cd-global-search-input')?.value.trim()||'';location.href='/global-discovery'+(q?'?q='+encodeURIComponent(q):'');});
 let importFailure=null;
-const loadWithTimeout=(url,ms=10000)=>Promise.race([
-  import(url),
-  new Promise((_,reject)=>setTimeout(()=>reject(new Error('The secure data client took too long to load.')),ms))
-]);
+const withTimeout=(promise,ms,message)=>new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(new Error(message)),ms);
+  Promise.resolve(promise).then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});
+});
+const loadWithTimeout=(url,ms=10000)=>withTimeout(import(url),ms,'The secure data client took too long to load.');
 try{
   try { ({createClient}=await loadWithTimeout('https://esm.sh/@supabase/supabase-js@2')); }
   catch(firstError) { ({createClient}=await loadWithTimeout('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')); }
@@ -431,14 +432,35 @@ else if(!url||!key){root.innerHTML=shell('Service configuration required','The p
 else {
  const db=createClient(url,key);
  const run=async()=>{
-  const sessionRequest=db.auth.getSession();
-  const sessionResult=await Promise.race([sessionRequest,new Promise(resolve=>setTimeout(()=>resolve({data:{session:null},error:{message:'Account session check timed out.'},timedOut:true}),12000))]);
-  if(sessionResult.timedOut){root.innerHTML=shell('Account connection timed out','The workspace could not confirm your sign-in session. Your data has not been changed.',`<section class="cd-section cd-empty"><strong>We could not confirm your account.</strong><p>Refresh this page to retry your secure session check.</p><a class="cd-btn" href="${esc(location.pathname)}">Retry connection</a></section>`);alertMsg('Account session check timed out.');return;}
+  let sessionResult;
+  try { sessionResult=await withTimeout(db.auth.getSession(),12000,'Account session check timed out.'); }
+  catch(sessionError) {
+    if(sessionError?.message==='Account session check timed out.') {
+      root.innerHTML=shell('Account connection timed out','The workspace could not confirm your sign-in session. Your data has not been changed.',`<section class="cd-section cd-empty"><strong>We could not confirm your account.</strong><p>Refresh this page to retry your secure session check.</p><a class="cd-btn" href="${esc(location.pathname)}">Retry connection</a></section>`);
+      alertMsg('Account session check timed out.');return;
+    }
+    throw sessionError;
+  }
   if(sessionResult.error)throw sessionResult.error;
   const user=sessionResult.data?.session?.user||null;
-  if(user){const memberNav=document.querySelector('.cd-main-nav');if(memberNav){memberNav.setAttribute('aria-label','Member workspace navigation');memberNav.innerHTML='<span class="cd-nav-label">WORKSPACE</span><a href="/home" data-nav="home">My Workspace</a><a href="/global-discovery" data-nav="discover">Discover</a><a href="/network-workspace" data-nav="community">Community</a><a href="/creator-studio" data-nav="studio">Studio</a><a href="/live-experiences" data-nav="experiences">Experiences</a><a href="/profile" data-nav="profile">Profile</a><span class="cd-nav-label cd-nav-label-tools">TOOLS</span><a href="/fan-economy" data-nav="fan">Fan Space</a><a href="/commerce-ip-market" data-nav="market">Commerce & IP</a><a href="/publishing" data-nav="publishing">Publishing</a><a href="/performance-reports" data-nav="reports">Analytics</a><a href="/social-connections" data-nav="connections">Connections</a><a href="/listing-manager" data-nav="listings">Listing Manager</a><a href="#member-logout" id="member-logout" data-nav="logout">Log out</a>';const currentPath=location.pathname.replace(/\/$/,'')||'/';memberNav.querySelectorAll('a[data-nav]').forEach(a=>{const href=new URL(a.href,location.origin).pathname.replace(/\/$/,'')||'/';if(a.dataset.nav!=='logout'&&href===currentPath)a.setAttribute('aria-current','page');});const logout=memberNav.querySelector('#member-logout');logout?.addEventListener('click',async e=>{e.preventDefault();logout.setAttribute('aria-disabled','true');const {error}=await db.auth.signOut();if(error){logout.removeAttribute('aria-disabled');alert('Could not sign out. Please try again.');return;}location.href='/login';});}}
-  
-  setTimeout(()=>{const out=document.querySelector('#cd-logout');if(out)out.onclick=async()=>{out.disabled=true;const {error}=await db.auth.signOut();if(error){out.disabled=false;alertMsg('Could not sign out. Please try again.');return;}location.href='/login';};},0);
+  if(user){const memberNav=document.querySelector('.cd-main-nav');if(memberNav){memberNav.setAttribute('aria-label','Member workspace navigation');memberNav.innerHTML='<span class="cd-nav-label">WORKSPACE</span><a href="/home" data-nav="home">My Workspace</a><a href="/global-discovery" data-nav="discover">Discover</a><a href="/network-workspace" data-nav="community">Community</a><a href="/creator-studio" data-nav="studio">Studio</a><a href="/live-experiences" data-nav="experiences">Experiences</a><a href="/profile" data-nav="profile">Profile</a><span class="cd-nav-label cd-nav-label-tools">TOOLS</span><a href="/fan-economy" data-nav="fan">Fan Space</a><a href="/commerce-ip-market" data-nav="market">Commerce & IP</a><a href="/publishing" data-nav="publishing">Publishing</a><a href="/performance-reports" data-nav="reports">Analytics</a><a href="/social-connections" data-nav="connections">Connections</a><a href="/listing-manager" data-nav="listings">Listing Manager</a><a href="#member-logout" id="member-logout" data-nav="logout">Log out</a>';const currentPath=location.pathname.replace(/\/$/,'')||'/';memberNav.querySelectorAll('a[data-nav]').forEach(a=>{const href=new URL(a.href,location.origin).pathname.replace(/\/$/,'')||'/';if(a.dataset.nav!=='logout'&&href===currentPath)a.setAttribute('aria-current','page');});const logout=memberNav.querySelector('#member-logout');logout?.addEventListener('click',async e=>{e.preventDefault();await signOutAndRedirect(logout);});}}
+
+  const signOutAndRedirect=async(control)=>{
+    if(!control||control.getAttribute('aria-busy')==='true')return;
+    control.setAttribute('aria-busy','true');control.setAttribute('aria-disabled','true');
+    if('disabled' in control)control.disabled=true;
+    try {
+      const result=await withTimeout(db.auth.signOut(),12000,'Sign out request timed out.');
+      if(result?.error)throw result.error;
+      location.replace('/login');
+    } catch(error) {
+      control.removeAttribute('aria-busy');control.removeAttribute('aria-disabled');
+      if('disabled' in control)control.disabled=false;
+      alertMsg(error?.message==='Sign out request timed out.'?'Sign out timed out. Check your connection and try again.':'Could not sign out. Please try again.');
+    }
+  };
+  const headerLogout=document.querySelector('#cd-logout');
+  if(headerLogout)headerLogout.addEventListener('click',e=>{e.preventDefault();signOutAndRedirect(headerLogout);});
   if(user){
     // Resolve the active public-facing identity from the universal multi-profile layer.
     // Keep the legacy account profile as a safe fallback for projects without migration 0010/0015.
