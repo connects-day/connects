@@ -198,3 +198,12 @@ The Developer Console is an authenticated access hub and test navigation page, n
 - Added visible loading, connection-timeout and retry states around the Supabase client/session startup.
 - Added Global Discovery search handoff and data-backed community/event previews on My Workspace.
 - Existing database schema, RLS, account roles, routes and workflows are retained. No migration is required for this UI update.
+
+## V1.40 — Connected monochrome workspace repair (27 Dec 2026)
+- Rebuilt the authenticated workspace frame with a persistent monochrome desktop sidebar, centered working column, contextual right rail and mobile bottom navigation.
+- Reworked My Workspace around the supplied mobile app references: connected-space shortcuts, post composer handoff, feature tiles, live activity, community feed and upcoming experiences.
+- The active member identity is resolved from `member_profiles` and `account_settings.preferred_profile_id`, with legacy `profiles` fallback. Profile switching and profile editing update the existing account/profile records.
+- Community posts created from the workspace store the active `member_profile_id` inside the existing `hub_posts.metadata` JSONB field; the feed uses it for author display, with account-profile fallback.
+- Added a static startup shell and runtime failsafe so a failed app module download does not leave the workspace as an empty black canvas.
+- Added bounded Supabase client loading with a second ESM CDN fallback and cache-busted asset versions.
+- No SQL migration is included. Landing page and login remain unchanged. Existing feature gaps and third-party API requirements remain documented in `FEATURE_ACCESS_MODEL.md` and the provider setup guides.
