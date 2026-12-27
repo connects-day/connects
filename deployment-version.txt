@@ -1,1 +1,1 @@
-CONNECTS.DAY V1.35 — COMMUNITY FEED & SIMPLIFIED NAVIGATION
+CONNECTS.DAY V1.38 - reference-led workspace layout and blank content fix
